@@ -5,7 +5,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 import json,math
 import mujoco,numpy as np,yaml
-ROOT=Path(__file__).resolve().parents[1];SCENE=ROOT/'ros2_handoff_v3/src/temi_mujoco/models/temi.xml';OUT=ROOT/'results/camera_fov'
+ROOT=Path(__file__).resolve().parents[1];SCENE=ROOT/'ros2_workspace/src/temi_mujoco/models/temi.xml';OUT=ROOT/'results/camera_fov'
 old=ET.parse(OUT/'before/temi.xml').getroot();old.find('compiler').set('meshdir',str(SCENE.parent))
 a=mujoco.MjModel.from_xml_string(ET.tostring(old,encoding='unicode'));b=mujoco.MjModel.from_xml_path(str(SCENE));d=mujoco.MjData(b)
 assert (a.nbody,a.njnt,a.nu,a.nq,a.nv)==(b.nbody,b.njnt,b.nu,b.nq,b.nv)
@@ -15,13 +15,13 @@ for i in range(a.ngeom):
  name=a.geom(i).name;j=b.geom(name).id
  for attr in ['geom_pos','geom_quat','geom_size','geom_contype','geom_conaffinity','geom_friction','geom_group']:
   assert np.allclose(getattr(a,attr)[i],getattr(b,attr)[j],atol=1e-12),name+' '+attr
-uold=ET.parse(OUT/'before/temi.urdf').getroot();unew=ET.parse(ROOT/'ros2_handoff_v3/src/temi_description/urdf/temi.urdf').getroot()
+uold=ET.parse(OUT/'before/temi.urdf').getroot();unew=ET.parse(ROOT/'ros2_workspace/src/temi_description/urdf/temi.urdf').getroot()
 for l in unew.findall('link'):
  for v in list(l):
   if v.get('name','').startswith('fov_'):l.remove(v)
 def structure(e):return (e.tag,sorted(e.attrib.items()),[structure(c) for c in e])
 assert structure(uold)==structure(unew),'URDF changed outside visualization'
-cfg=yaml.safe_load((ROOT/'ros2_handoff_v3/src/temi_description/config/camera_fovs.yaml').read_text());checks=[]
+cfg=yaml.safe_load((ROOT/'ros2_workspace/src/temi_description/config/camera_fovs.yaml').read_text());checks=[]
 opt=mujoco.MjvOption();opt.geomgroup[1]=0
 with mujoco.Renderer(b,360,640) as renderer:
  for name,c in cfg['cameras'].items():

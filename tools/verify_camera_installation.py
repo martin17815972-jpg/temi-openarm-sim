@@ -6,7 +6,7 @@ import mujoco
 from camera_geometry import read_stl
 from verify_d405_mounts import mesh_world,mesh_edges,urdf_frames,transform
 from verify_d405_adapter import surface_crossings
-ROOT=Path(__file__).resolve().parents[1];W=ROOT/'ros2_handoff_v3';OUT=ROOT/'results/camera_installation'
+ROOT=Path(__file__).resolve().parents[1];W=ROOT/'ros2_workspace';OUT=ROOT/'results/camera_installation'
 scene=W/'src/temi_mujoco/models/temi.xml';desc=W/'src/temi_description'
 m=mujoco.MjModel.from_xml_path(str(scene));d=mujoco.MjData(m)
 before=ET.parse(OUT/'before/temi.xml').getroot();before.find('compiler').set('meshdir',str(scene.parent))
@@ -165,7 +165,7 @@ for source,target in ((first,second),(second,first)):
    residual=min(abs(local[1]-(z['pivot_xyz_m'][1]-.005)),abs(local[1]-(z['pivot_xyz_m'][1]+.005)))
    assert residual<5e-6,('Non-mating bar/base crossing',local,residual)
    contact_count+=1;largest_contact_residual=max(largest_contact_residual,float(residual))
-result={'passed':True,'model':'ros2_handoff_v3','links':50,'active_joints':29,'actuators':m.nu,'fixed_camera_frames':frames,
+result={'passed':True,'model':'ros2_workspace','links':50,'active_joints':29,'actuators':m.nu,'fixed_camera_frames':frames,
  'urdf_mjcf_poses':len(poses),'max_frame_error':max_frame,'max_mesh_bounds_error_m':max_mesh,
  'd455_optical_downward_deg':pitch,'vertical_arrow_distance_mm':137,'nominal_mechanical_assembly_present':True,'physical_fit_certified':False,'custom_receiver_removed':True,'robot_clearance_mesh_pairs':clearance_pairs,'slot_nut_gap_mm':float(nut_gap*1000),'column_hole_pitch_mm':30,'column_screws_same_height':True,'camera_center_y_m':float(z['camera_xyz_m'][1]),'camera_pose_change_from_user_137mm_review':camera_pose_error,'base_extension_upward_mm':40,'column_holes_shifted_up_mm':40,'old_column_holes_filled':True,'fastener_clearance_checks':fastener_clearance_checks,'bar_clevis_planar_contacts':contact_count,'largest_bearing_plane_contact_residual_m':largest_contact_residual,'existing_mass_inertia_collision_retained':True,
  'actual_mesh_surface_checks':len(checks),'finger_openings_m':[0,.044],

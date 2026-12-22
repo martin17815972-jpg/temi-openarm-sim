@@ -68,19 +68,19 @@ git push -u origin main
 
 這是初次設定。若提示 origin 已存在，先用 `git remote -v` 確認，不要重複執行 add。若 push 提示遠端已有提交，先確認網頁是否建立了額外 README，不要直接 force push。
 
-上傳後重新整理 GitHub 網頁，應看到 README、docs、mechanical、ros2_handoff_v3、tools、results 與 validation。原始碼和模型的單檔目前均小於 100 MiB，這一版不需要先設定 Git LFS；模型後續若持續新增或變大，再評估 LFS。GitHub 的一般 Git 單檔上限與 Releases 用法見 [大型檔案說明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)。
+上傳後重新整理 GitHub 網頁，應看到 README、docs、mechanical、ros2_workspace、tools、results 與 validation。原始碼和模型的單檔目前均小於 100 MiB，這一版不需要先設定 Git LFS；模型後續若持續新增或變大，再評估 LFS。GitHub 的一般 Git 單檔上限與 Releases 用法見 [大型檔案說明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)。
 
 ## 5. 放上可直接下載的交付版
 
 原本已驗收的附件位於這台電腦桌面「組裝」：
 
-- `temi_ros2_camera_v3_ubuntu22_20261222.zip`
-- `temi_ros2_camera_v3_ubuntu22_20261222.zip.sha256`
+- `temi_openarm_camera_ubuntu22.zip`
+- `temi_openarm_camera_ubuntu22.zip.sha256`
 
 到儲存庫的 Releases → Draft a new release：
 
-1. 建立 tag：`v3.0.0-camera`，Target 選 main。
-2. 標題填 `Ubuntu 22.04 相機版 v3.0.0`。
+1. 建立 tag：`camera-ubuntu22`，Target 選 main。
+2. 標題填 `Ubuntu 22.04 相機模型與控制程式`。
 3. 說明寫清楚含 D455／雙 D405、Ubuntu 22.04／ROS 2 Humble、離線 Python 套件與驗收紀錄。
 4. 附上上述 ZIP 與 `.sha256` 兩個檔案。
 5. 確認附件上傳完成，再按 Publish release。
@@ -107,7 +107,7 @@ git push
 
 ```bash
 git pull --ff-only
-cd ros2_handoff_v3
+cd ros2_workspace
 bash build.sh
 ```
 

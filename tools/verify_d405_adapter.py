@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from verify_d405_mounts import mesh_world, mesh_edges, urdf_frames, transform
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT/'ros2_handoff_v3'
+WORK = ROOT/'ros2_workspace'
 OUT = ROOT/'results/d405_mount'
 CAD = ROOT/'model_sources/d405_wrist_adapter'
 

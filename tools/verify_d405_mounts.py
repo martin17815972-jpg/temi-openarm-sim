@@ -1,4 +1,4 @@
-"""Check the v3 D405 bracket placement and optionally render the actual model.
+"""Check the D405 bracket placement and optionally render the actual model.
 
 Run from the project using .venv/bin/python. No ROS imports or live robot commands.
 The bracket is a fixed visual: mechanical bolt fit and sensor physics are excluded.
@@ -17,7 +17,7 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKSPACE = ROOT / 'ros2_handoff_v3'
+WORKSPACE = ROOT / 'ros2_workspace'
 DESCRIPTION = WORKSPACE / 'src/temi_description'
 SCENE = WORKSPACE / 'src/temi_mujoco/models/temi.xml'
 OUT = ROOT / 'results/d405_mount'

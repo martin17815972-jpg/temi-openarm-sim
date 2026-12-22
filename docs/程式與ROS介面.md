@@ -39,7 +39,7 @@
 
 六組標準控制器：joint_state_broadcaster、arms_controller、left_gripper_controller、right_gripper_controller、lift_controller、base_controller。雙臂／夾爪／升降使用 JointTrajectoryController，底盤使用 DiffDriveController。
 
-使用 ROS CLI 前，進入 `ros2_handoff_v3`：
+使用 ROS CLI 前，進入 `ros2_workspace`：
 
 ```bash
 source /opt/ros/humble/setup.bash

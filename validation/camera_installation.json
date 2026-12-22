@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "model": "ros2_handoff_v3",
+  "model": "ros2_workspace",
   "links": 50,
   "active_joints": 29,
   "actuators": 19,

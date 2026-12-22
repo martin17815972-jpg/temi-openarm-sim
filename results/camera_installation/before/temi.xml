@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="Temi standard ros2_control backend">
-  <compiler angle="radian" meshdir="../../../ros2_handoff_v3/src/temi_mujoco/models" inertiafromgeom="false" fusestatic="false" />
+  <compiler angle="radian" meshdir="../../../ros2_workspace/src/temi_mujoco/models" inertiafromgeom="false" fusestatic="false" />
   <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast" iterations="100" tolerance="1e-9" />
   <default>
     <joint stiffness="0" ref="0.0" />

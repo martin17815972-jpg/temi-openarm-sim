@@ -7,7 +7,7 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / 'ros2_handoff_v3'
+WORK = ROOT / 'ros2_workspace'
 DESC = WORK / 'src/temi_description'
 MODEL = WORK / 'src/temi_mujoco/models/temi.xml'
 

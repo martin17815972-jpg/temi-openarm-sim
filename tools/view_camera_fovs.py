@@ -6,7 +6,7 @@ import time,queue
 import mujoco,mujoco.viewer
 ROOT=Path(__file__).resolve().parents[1]
 def main():
- m=mujoco.MjModel.from_xml_path(str(ROOT/'ros2_handoff_v3/src/temi_mujoco/models/temi.xml'));d=mujoco.MjData(m)
+ m=mujoco.MjModel.from_xml_path(str(ROOT/'ros2_workspace/src/temi_mujoco/models/temi.xml'));d=mujoco.MjData(m)
  for side,sign in [('left',-1),('right',1)]:
   for k,value in [(2,sign*.32),(4,.55),(6,.22)]:d.qpos[m.joint(f'openarm_{side}_joint{k}').qposadr]=value
   for k in (1,2):d.qpos[m.joint(f'openarm_{side}_finger_joint{k}').qposadr]=.025

@@ -2,6 +2,8 @@
 
 [下載完整交付版（含離線 Python 套件）](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest)
 
+[資料夾內容與程式入口](docs/資料夾說明.md)
+
 交付日期：2026-12-22。適用於原生 Ubuntu 22.04 桌面版、Intel／AMD x86_64 電腦、Python 3.10。模型包含 temi 底盤、升降柱、雙臂、中央 D455 與左右手腕 D405，控制環境使用 ROS 2 Humble。
 
 以下指令都在 Ubuntu 的 Bash 終端執行。第一次使用請依序完成環境準備、模型預覽、ROS 安裝及控制測試。只想看模型可做到第 3 節；要讓手臂動起來，繼續完成第 4～7 節。本文操作的是模擬器。
@@ -36,11 +38,11 @@ git clone https://github.com/martin17815972-jpg/temi-openarm-sim.git ~/temi_proj
 cd ~/temi_projects/temi-openarm-sim
 ```
 
-後文「專案根目錄」指 `~/temi_projects/temi-openarm-sim`；「控制目錄」指它裡面的 `ros2_handoff_v3`。安裝完成後不要直接搬動資料夾，Python 環境及編譯結果會記錄安裝路徑。
+後文「專案根目錄」指 `~/temi_projects/temi-openarm-sim`；「控制目錄」指它裡面的 `ros2_workspace`。安裝完成後不要直接搬動資料夾，Python 環境及編譯結果會記錄安裝路徑。
 
 ### 使用已交付的完整版本
 
-到 [Releases](https://github.com/martin17815972-jpg/temi-openarm-sim/releases) 下載維護者附上的 `temi_ros2_camera_v3_ubuntu22_20261222.zip` 與 `.zip.sha256`，依 ZIP 裡的 README 操作。完整 ZIP 附有離線 Python 安裝套件與 SHA256SUMS；GitHub 自動產生的 Source code ZIP 不包含這些安裝套件。首次安裝 Ubuntu／ROS 的系統套件仍需連網。
+到 [Releases](https://github.com/martin17815972-jpg/temi-openarm-sim/releases) 下載維護者附上的 `temi_openarm_camera_ubuntu22.zip` 與 `.zip.sha256`，依 ZIP 裡的 README 操作。完整 ZIP 附有離線 Python 安裝套件與 SHA256SUMS；GitHub 自動產生的 Source code ZIP 不包含這些安裝套件。首次安裝 Ubuntu／ROS 的系統套件仍需連網。
 
 ## 3. 先開模型與相機預覽
 
@@ -122,7 +124,7 @@ ros2 --help
 ## 5. 安裝並編譯控制程式
 
 ```bash
-cd ~/temi_projects/temi-openarm-sim/ros2_handoff_v3
+cd ~/temi_projects/temi-openarm-sim/ros2_workspace
 bash install.sh --system
 bash run.sh check --headless
 ```
@@ -138,7 +140,7 @@ bash run.sh check --headless
 在終端 A 執行：
 
 ```bash
-cd ~/temi_projects/temi-openarm-sim/ros2_handoff_v3
+cd ~/temi_projects/temi-openarm-sim/ros2_workspace
 bash run.sh auto
 ```
 
@@ -147,7 +149,7 @@ bash run.sh auto
 另開終端 B（Ctrl+Alt+T），檢查控制器與狀態：
 
 ```bash
-cd ~/temi_projects/temi-openarm-sim/ros2_handoff_v3
+cd ~/temi_projects/temi-openarm-sim/ros2_workspace
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 export ROS_DOMAIN_ID=80 ROS_LOCALHOST_ONLY=1
@@ -178,7 +180,7 @@ bash run.sh manual
 如果終端 B 是新開的，先載入環境：
 
 ```bash
-cd ~/temi_projects/temi-openarm-sim/ros2_handoff_v3
+cd ~/temi_projects/temi-openarm-sim/ros2_workspace
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 export ROS_DOMAIN_ID=80 ROS_LOCALHOST_ONLY=1
@@ -238,7 +240,7 @@ bash run.sh client mission 0.60 0.00 --lift -0.02 --arm left
 在另一個控制終端執行：
 
 ```bash
-cd ~/temi_projects/temi-openarm-sim/ros2_handoff_v3
+cd ~/temi_projects/temi-openarm-sim/ros2_workspace
 bash run.sh client stop
 ```
 
@@ -264,7 +266,7 @@ bash verify_model.sh
 控制驗收會自行啟動和關閉測試模擬器，預設使用獨立 domain 175。先關閉前面的模擬器，再進入控制目錄執行：
 
 ```bash
-cd ~/temi_projects/temi-openarm-sim/ros2_handoff_v3
+cd ~/temi_projects/temi-openarm-sim/ros2_workspace
 bash verify.sh --gui
 ```
 
@@ -276,16 +278,25 @@ bash verify.sh --gui
 
 ## 9. 專案內容與後續開發
 
+專案根目錄各資料夾的用途如下；更細的子資料夾與修改入口見 [資料夾說明](docs/資料夾說明.md)。
+
 | 路徑 | 內容 |
 |---|---|
-| `ros2_handoff_v3/src/temi_description` | 共用 URDF、網格、關節限制、相機座標與視角參數 |
-| `ros2_handoff_v3/src/temi_interfaces` | Action、Service、Message 定義 |
-| `ros2_handoff_v3/src/temi_control` | 任務協調、標準控制器轉接、方向鍵與 client |
-| `ros2_handoff_v3/src/temi_mujoco` | 後端模型、致動器設定與啟動程式 |
-| `ros2_handoff_v3/src/temi_mujoco_plugins` | 底盤、被動關節與接觸回授 |
-| `mechanical` | D455 基座與 D405 安裝件 STEP／STL |
-| `vendor/wheels`（選用） | 從完整 Release 取得的離線套件，不加入 Git |
-| `validation` | 交付時的本機測試紀錄與環境 |
+| `docs/` | 安裝排錯、資料夾導覽、ROS 介面、相機機構、驗收與 GitHub 操作說明 |
+| `ros2_workspace/` | ROS 2 控制工作區，包含五個套件、安裝／編譯／啟動腳本及控制驗證 |
+| `ros2_workspace/src/temi_description` | 共用 URDF、網格、關節限制、相機座標與視角參數 |
+| `ros2_workspace/src/temi_interfaces` | Action、Service、Message 定義 |
+| `ros2_workspace/src/temi_control` | 任務協調、標準控制器轉接、方向鍵與 client |
+| `ros2_workspace/src/temi_mujoco` | 後端模型、致動器設定與啟動程式 |
+| `ros2_workspace/src/temi_mujoco_plugins` | 底盤、被動關節與接觸回授 |
+| `mechanical/` | D455 基座與 D405 安裝件的 STEP／STL，供機構檢視與製作參考 |
+| `model_sources/` | 驗證組裝位置時使用的相機原始幾何參考檔 |
+| `tools/` | 不依賴 ROS 的模型預覽、相機幾何、投影與模型引用檢查工具 |
+| `results/` | 相機組裝與視角預覽圖、檢查結果，以及驗證需要的基準模型 |
+| `validation/` | 交付時的測試結果、環境紀錄與操作指令驗收紀錄 |
+| `vendor/` | 離線套件使用說明；完整下載包另附 `wheels/` 與套件版本清單 |
+
+根目錄的 `setup_preview.sh`、`preview.sh`、`verify_model.sh` 分別用於安裝預覽環境、開啟模型、檢查模型。控制程式的 `install.sh`、`build.sh`、`run.sh`、`verify.sh` 放在 `ros2_workspace/`。
 
 介面細節見 [程式與 ROS 介面](docs/程式與ROS介面.md)，相機框架與機構見 [相機與機構](docs/相機與機構.md)，錯誤處理見 [安裝與排錯](docs/安裝與排錯.md)，檢查項目見 [驗收方式](docs/驗收方式.md)。GitHub 首次上傳、Releases 和邀請同學見 [GitHub 建置與更新](docs/GitHub建置與更新.md)。Windows／WSL 的補充操作放在安裝與排錯文件末尾。
 

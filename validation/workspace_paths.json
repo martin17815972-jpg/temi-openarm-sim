@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "workspace": "ros2_workspace",
+  "source_paths_updated": true,
+  "model_geometry_and_projection": true,
+  "preview_gui_ready": true,
+  "ros_packages_rebuilt": 5,
+  "ros_preflight": true,
+  "control_acceptance": true,
+  "keyboard_gui_events": true,
+  "documentation_links_and_shell_syntax": true,
+  "test_environment": "Ubuntu 22.04 under WSL; existing project Python and ROS dependencies"
+}
