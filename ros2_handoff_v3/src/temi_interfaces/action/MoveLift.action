@@ -1,0 +1,14 @@
+string request_id
+float64 position
+float64 timeout
+---
+bool success
+string code
+string message
+float64 final_position
+---
+string phase
+float64 current_position
+float64 target_position
+float64 velocity
+float64 progress

@@ -1,0 +1,571 @@
+units:
+  linear_position: m
+  angular_position: rad
+  mass: kg
+  inertia: kg*m^2
+  time: s
+convention:
+  axes: right-handed; +x forward, +y left, +z up
+  root: base_footprint
+  odom: odom
+  base_origin_height_m: 0.212
+  navigation_reference:
+    frame: temi_base_link
+    xyz_m:
+    - 0.203459
+    - 0
+    - 0
+parameter_provenance:
+  visuals: user CAD and existing OpenArm description; assembled placement preserved
+  mass_inertia: inherited simulation parameters; rack uniform-density estimate and
+    lift placeholder are not manufacturer ratings
+  collision: convex decompositions and simple boxes/cylinders; not full CAD solid
+    collision
+  lift_limits: tested simulation preview envelope, not rated hardware stroke
+  joint_command_limits: Simulation command caps aligned with existing manual/waypoint
+    settings; lift effort=5000N is a virtual actuator setting, NOT a manufacturer
+    load rating.
+  cameras: Official RealSense meshes; D455 pose preserved from user 137mm review at
+    47deg; actual user base extended upward 40mm with 30mm horizontal fixed-hole pitch;
+    M5x25 pivot and M5x12 column screws. Nominal visual assembly; original robot dynamics
+    retained.
+joints:
+  base_footprint_to_temi:
+    type: fixed
+    parent: base_footprint
+    child: temi_base_link
+    origin:
+      xyz: 0 0 0.21199999999999999
+      rpy: 0 -0 0
+  temi_left_wheel_joint:
+    type: continuous
+    parent: temi_base_link
+    child: temi_left_wheel
+    origin:
+      xyz: -0.046540999999999999 0.24001 -0.13700000000000001
+      rpy: -1.5708 0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '10.0'
+      velocity: '16.0'
+  temi_right_wheel_joint:
+    type: continuous
+    parent: temi_base_link
+    child: temi_right_wheel
+    origin:
+      xyz: -0.046540999999999999 -0.24001 -0.13700000000000001
+      rpy: -1.5708 0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '10.0'
+      velocity: '16.0'
+  temi_caster1_joint:
+    type: continuous
+    parent: temi_base_link
+    child: temi_caster1
+    origin:
+      xyz: 0.11196 0.082000000000000003 -0.12409000000000001
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '1.0'
+      velocity: '10'
+  temi_caster_wheel1_joint:
+    type: continuous
+    parent: temi_caster1
+    child: temi_caster_wheel1
+    origin:
+      xyz: 0.026346999999999999 0 -0.050410000000000003
+      rpy: -1.5708 0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '1.0'
+      velocity: '10'
+  temi_caster2_joint:
+    type: continuous
+    parent: temi_base_link
+    child: temi_caster2
+    origin:
+      xyz: 0.11196 -0.082000000000000003 -0.12409000000000001
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '1.0'
+      velocity: '10'
+  temi_caster_wheel2_joint:
+    type: continuous
+    parent: temi_caster2
+    child: temi_caster_wheel2
+    origin:
+      xyz: 0.02664 -0.00012799999999999999 -0.050410000000000003
+      rpy: -1.5708 0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '1.0'
+      velocity: '10'
+  temi_caster3_joint:
+    type: continuous
+    parent: temi_base_link
+    child: temi_caster3
+    origin:
+      xyz: -0.21654000000000001 0.089999999999999997 -0.12409000000000001
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '1.0'
+      velocity: '10'
+  temi_caster_wheel3_joint:
+    type: continuous
+    parent: temi_caster3
+    child: temi_caster_wheel3
+    origin:
+      xyz: 0.026415000000000001 0 -0.050410000000000003
+      rpy: -1.5708 0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '1.0'
+      velocity: '10'
+  temi_caster4_joint:
+    type: continuous
+    parent: temi_base_link
+    child: temi_caster4
+    origin:
+      xyz: -0.21654000000000001 -0.089999999999999997 -0.12409000000000001
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '1.0'
+      velocity: '10'
+  temi_caster_wheel4_joint:
+    type: continuous
+    parent: temi_caster4
+    child: temi_caster_wheel4
+    origin:
+      xyz: 0.026342000000000001 0 -0.050410000000000003
+      rpy: -1.5708 0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '1.0'
+      velocity: '10'
+  temi_upper_rack_fixed_joint:
+    type: fixed
+    parent: temi_base_link
+    child: temi_upper_rack
+    origin:
+      xyz: 0 0 0
+      rpy: 0 -0 0
+  temi_lidar_fixed_joint:
+    type: fixed
+    parent: temi_base_link
+    child: temi_lidar
+    origin:
+      xyz: 0 0 -0.016299999999999999
+      rpy: 0 -0 0
+  lift_mount_alignment_fixed_joint:
+    type: fixed
+    parent: temi_base_link
+    child: lift_mount_alignment
+    origin:
+      xyz: -0.046540999999999999 0 -0.14099999999999999
+      rpy: 0 -0 1.5707963267948966
+  lift_preview_joint:
+    type: prismatic
+    parent: lift_mount_alignment
+    child: lift_moving_preview
+    origin:
+      xyz: 0 0 0
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '5000.0'
+      velocity: '.008'
+      lower: '-0.17'
+      upper: '0.008'
+  original_arm_alignment_fixed_joint:
+    type: fixed
+    parent: lift_moving_preview
+    child: original_arm_alignment
+    origin:
+      xyz: 4.3337530167257797e-12 -0.17900000000125699 0.178596635069455
+      rpy: -2.4200129733586837e-16 9.6103680569115074e-16 -1.5707963267948952
+  openarm_body_link0_fixed_joint:
+    type: fixed
+    parent: original_arm_alignment
+    child: openarm_body_link0
+    origin:
+      xyz: 0 0 0
+      rpy: 0 -0 0
+  openarm_left_link0_fixed_joint:
+    type: fixed
+    parent: openarm_body_link0
+    child: openarm_left_link0
+    origin:
+      xyz: -1.25802840367228e-12 0.029999999995666202 0.88510336493054498
+      rpy: -1.5708 0 0
+  openarm_left_joint1:
+    type: revolute
+    parent: openarm_left_link0
+    child: openarm_left_link1
+    origin:
+      xyz: 0 0 0.0625
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '40.0'
+      velocity: '1.0'
+      lower: '-3.490659'
+      upper: '1.3962629999999998'
+  openarm_left_joint2:
+    type: revolute
+    parent: openarm_left_link1
+    child: openarm_left_link2
+    origin:
+      xyz: -0.030099999999999998 0 0.059999999999999998
+      rpy: -1.57079632679 0 0
+    axis:
+      xyz: -1 0 0
+    limit:
+      effort: '40.0'
+      velocity: '.35'
+      lower: '-3.3161253267948965'
+      upper: '0.17453267320510335'
+  openarm_left_joint3:
+    type: revolute
+    parent: openarm_left_link2
+    child: openarm_left_link3
+    origin:
+      xyz: 0.030099999999999998 0 0.066250000000000003
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '27.0'
+      velocity: '.35'
+      lower: '-1.570796'
+      upper: '1.570796'
+  openarm_left_joint4:
+    type: revolute
+    parent: openarm_left_link3
+    child: openarm_left_link4
+    origin:
+      xyz: -0 0.0315 0.15375
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 1 0
+    limit:
+      effort: '27.0'
+      velocity: '1.0'
+      lower: '0.0'
+      upper: '2.443461'
+  openarm_left_joint5:
+    type: revolute
+    parent: openarm_left_link4
+    child: openarm_left_link5
+    origin:
+      xyz: 0 -0.0315 0.095500000000000002
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '7.0'
+      velocity: '.35'
+      lower: '-1.570796'
+      upper: '1.570796'
+  openarm_left_joint6:
+    type: revolute
+    parent: openarm_left_link5
+    child: openarm_left_link6
+    origin:
+      xyz: 0.037499999999999999 0 0.1205
+      rpy: 0 -0 0
+    axis:
+      xyz: 1 0 0
+    limit:
+      effort: '7.0'
+      velocity: '.35'
+      lower: '-0.785398'
+      upper: '0.785398'
+  openarm_left_joint7:
+    type: revolute
+    parent: openarm_left_link6
+    child: openarm_left_link7
+    origin:
+      xyz: -0.037499999999999999 0 0
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 -1 0
+    limit:
+      effort: '7.0'
+      velocity: '.35'
+      lower: '-1.570796'
+      upper: '1.570796'
+  openarm_left_link8_fixed_joint:
+    type: fixed
+    parent: openarm_left_link7
+    child: openarm_left_link8
+    origin:
+      xyz: 9.9999999999999995e-07 0.020500000000000001 0
+      rpy: 0 -0 0
+  openarm_left_hand_fixed_joint:
+    type: fixed
+    parent: openarm_left_link8
+    child: openarm_left_hand
+    origin:
+      xyz: 0 -0.025000000000000001 0.10009999999999999
+      rpy: 0 -0 0
+  openarm_left_hand_tcp_fixed_joint:
+    type: fixed
+    parent: openarm_left_hand
+    child: openarm_left_hand_tcp
+    origin:
+      xyz: 0 -0 0.080000000000000002
+      rpy: 0 -0 0
+  openarm_left_finger_joint1:
+    type: prismatic
+    parent: openarm_left_hand
+    child: openarm_left_right_finger
+    origin:
+      xyz: 0 0 0.014999999999999999
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 -1 0
+    limit:
+      effort: '333.0'
+      velocity: '0.015'
+      lower: '0.0'
+      upper: '0.044'
+  openarm_left_finger_joint2:
+    type: prismatic
+    parent: openarm_left_hand
+    child: openarm_left_left_finger
+    origin:
+      xyz: 0 0.012 0.014999999999999999
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 1 0
+    limit:
+      effort: '333.0'
+      velocity: '0.015'
+      lower: '0.0'
+      upper: '0.044'
+    mimic:
+      joint: openarm_left_finger_joint1
+      multiplier: '1'
+      offset: '0'
+  openarm_right_link0_fixed_joint:
+    type: fixed
+    parent: openarm_body_link0
+    child: openarm_right_link0
+    origin:
+      xyz: -1.25800064809667e-12 -0.030000000004334199 0.88510336493054498
+      rpy: 1.5708 -0 0
+  openarm_right_joint1:
+    type: revolute
+    parent: openarm_right_link0
+    child: openarm_right_link1
+    origin:
+      xyz: 0 0 0.0625
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '40.0'
+      velocity: '1.0'
+      lower: '-1.396263'
+      upper: '3.490659'
+  openarm_right_joint2:
+    type: revolute
+    parent: openarm_right_link1
+    child: openarm_right_link2
+    origin:
+      xyz: -0.030099999999999998 0 0.059999999999999998
+      rpy: 1.57079632679 -0 0
+    axis:
+      xyz: -1 0 0
+    limit:
+      effort: '40.0'
+      velocity: '.35'
+      lower: '-0.17453267320510335'
+      upper: '3.3161253267948965'
+  openarm_right_joint3:
+    type: revolute
+    parent: openarm_right_link2
+    child: openarm_right_link3
+    origin:
+      xyz: 0.030099999999999998 0 0.066250000000000003
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '27.0'
+      velocity: '.35'
+      lower: '-1.570796'
+      upper: '1.570796'
+  openarm_right_joint4:
+    type: revolute
+    parent: openarm_right_link3
+    child: openarm_right_link4
+    origin:
+      xyz: -0 0.0315 0.15375
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 1 0
+    limit:
+      effort: '27.0'
+      velocity: '1.0'
+      lower: '0.0'
+      upper: '2.443461'
+  openarm_right_joint5:
+    type: revolute
+    parent: openarm_right_link4
+    child: openarm_right_link5
+    origin:
+      xyz: 0 -0.0315 0.095500000000000002
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 0 1
+    limit:
+      effort: '7.0'
+      velocity: '.35'
+      lower: '-1.570796'
+      upper: '1.570796'
+  openarm_right_joint6:
+    type: revolute
+    parent: openarm_right_link5
+    child: openarm_right_link6
+    origin:
+      xyz: 0.037499999999999999 0 0.1205
+      rpy: 0 -0 0
+    axis:
+      xyz: 1 0 0
+    limit:
+      effort: '7.0'
+      velocity: '1.2'
+      lower: '-0.785398'
+      upper: '0.785398'
+  openarm_right_joint7:
+    type: revolute
+    parent: openarm_right_link6
+    child: openarm_right_link7
+    origin:
+      xyz: -0.037499999999999999 0 0
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 1 0
+    limit:
+      effort: '7.0'
+      velocity: '.35'
+      lower: '-1.570796'
+      upper: '1.570796'
+  openarm_right_link8_fixed_joint:
+    type: fixed
+    parent: openarm_right_link7
+    child: openarm_right_link8
+    origin:
+      xyz: 9.9999999999999995e-07 0.020500000000000001 0
+      rpy: 0 -0 0
+  openarm_right_hand_fixed_joint:
+    type: fixed
+    parent: openarm_right_link8
+    child: openarm_right_hand
+    origin:
+      xyz: 0 -0.025000000000000001 0.10009999999999999
+      rpy: 0 -0 0
+  openarm_right_hand_tcp_fixed_joint:
+    type: fixed
+    parent: openarm_right_hand
+    child: openarm_right_hand_tcp
+    origin:
+      xyz: 0 -0 0.080000000000000002
+      rpy: 0 -0 0
+  openarm_right_finger_joint1:
+    type: prismatic
+    parent: openarm_right_hand
+    child: openarm_right_right_finger
+    origin:
+      xyz: 0 0 0.014999999999999999
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 -1 0
+    limit:
+      effort: '333.0'
+      velocity: '0.015'
+      lower: '0.0'
+      upper: '0.044'
+  openarm_right_finger_joint2:
+    type: prismatic
+    parent: openarm_right_hand
+    child: openarm_right_left_finger
+    origin:
+      xyz: 0 0.012 0.014999999999999999
+      rpy: 0 -0 0
+    axis:
+      xyz: 0 1 0
+    limit:
+      effort: '333.0'
+      velocity: '0.015'
+      lower: '0.0'
+      upper: '0.044'
+    mimic:
+      joint: openarm_right_finger_joint1
+      multiplier: '1'
+      offset: '0'
+  left_d405_link_joint:
+    type: fixed
+    parent: openarm_left_hand
+    child: left_d405_link
+    origin:
+      xyz: 0.0685511593227615 0.00504499997965801 0.0110170843268918
+      rpy: 3.14159265240581 -0.930260449637715 -3.14159265211309
+  left_d405_optical_frame_joint:
+    type: fixed
+    parent: left_d405_link
+    child: left_d405_optical_frame
+    origin:
+      xyz: 0 0 0
+      rpy: -1.5707963267949 -0 -1.5707963267949
+  right_d405_link_joint:
+    type: fixed
+    parent: openarm_right_hand
+    child: right_d405_link
+    origin:
+      xyz: 0.0685511593227615 0.005044999979658 0.0110170843268919
+      rpy: 3.14159265240581 -0.930260449637715 -3.14159265211309
+  right_d405_optical_frame_joint:
+    type: fixed
+    parent: right_d405_link
+    child: right_d405_optical_frame
+    origin:
+      xyz: 0 0 0
+      rpy: -1.5707963267949 -0 -1.5707963267949
+  central_d455_link_joint:
+    type: fixed
+    parent: openarm_body_link0
+    child: central_d455_link
+    origin:
+      xyz: 0.0742109417822187 0 0.778140398610053
+      rpy: 0 0.820304748437334 0
+  central_d455_optical_frame_joint:
+    type: fixed
+    parent: central_d455_link
+    child: central_d455_optical_frame
+    origin:
+      xyz: 0 0 0
+      rpy: -1.5707963267949 -0 -1.5707963267949
+drive_geometry:
+  wheel_radius_m: 0.075
+  wheel_separation_m: 0.38702
+  source: assembled collision cylinder geometry used by existing simulator; simulation
+    setting, not measured hardware calibration

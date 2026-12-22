@@ -1,0 +1,31 @@
+# Python environments and caches
+.venv/
+.preview_venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ROS build and machine-specific dependencies
+build/
+install/
+build_common/
+install_common/
+log/
+log_common/
+.deps/
+.runtime_python
+*.log
+
+# Offline dependencies and release archives
+/vendor/wheels/
+/dist/
+*.zip
+*.zip.sha256
+/SHA256SUMS
+
+# Local settings
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

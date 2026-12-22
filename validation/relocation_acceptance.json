@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "archive_extracted_to_different_path": true,
+  "path_contains_spaces": true,
+  "all_manifest_files_verified_before_execution": 1299,
+  "bundled_python_dependencies_offline_install": true,
+  "model_check_with_bundled_dependencies": true,
+  "preview_gui_with_bundled_dependencies": true,
+  "camera_installation_geometry": true,
+  "camera_fov_projection": true,
+  "full_ros_source_rebuild_packages": 5,
+  "ros_preflight": true,
+  "full_action_acceptance": true,
+  "fresh_os_installation_tested": false,
+  "second_physical_computer_tested": false
+}

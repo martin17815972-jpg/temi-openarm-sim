@@ -1,0 +1,129 @@
+source: https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf
+source_table: 3-49, printed page 65, March 2026
+calibrated: false
+convention: Nominal HD pinhole FOV, optical +X right +Y down +Z forward; origins from
+  official realsense-ros xacros.
+caveat: Per-device CameraInfo, distortion/cropping and depth stereo overlap vary with
+  mode and distance; this is not an occlusion or valid-depth guarantee.
+display: Depth and RGB together. D405 has coincident shared-imager nominal frusta,
+  drawn once per wrist.
+display_length_note: Frustum lengths are illustration lengths, not the maximum measurement
+  ranges.
+cameras:
+  central_d455:
+    model: d455
+    depth:
+      hfov_deg: 87
+      vfov_deg: 58
+      resolution:
+      - 1280
+      - 720
+      focalpixel:
+      - 674.4192801798159
+      - 649.4571918977125
+      principalpixel:
+      - 0
+      - 0
+      origin_in_nominal_optical_frame_m:
+      - -0.0475
+      - 0
+      - -0.00465
+    rgb:
+      hfov_deg: 90
+      vfov_deg: 65
+      resolution:
+      - 1280
+      - 800
+      focalpixel:
+      - 640.0000000000001
+      - 627.8742308469962
+      principalpixel:
+      - 0
+      - 0
+      origin_in_nominal_optical_frame_m:
+      - 0.0115
+      - 0
+      - -0.00465
+    display_length_m: 0.8
+    color:
+    - 1
+    - 0.53
+    - 0.08
+  left_d405:
+    model: d405
+    depth:
+      hfov_deg: 84
+      vfov_deg: 58
+      resolution:
+      - 1280
+      - 720
+      focalpixel:
+      - 710.7920094906834
+      - 649.4571918977125
+      principalpixel:
+      - 0
+      - 0
+      origin_in_nominal_optical_frame_m:
+      - -0.009
+      - 0
+      - -0.0038
+    rgb:
+      hfov_deg: 84
+      vfov_deg: 58
+      resolution:
+      - 1280
+      - 720
+      focalpixel:
+      - 710.7920094906834
+      - 649.4571918977125
+      principalpixel:
+      - 0
+      - 0
+      origin_in_nominal_optical_frame_m:
+      - -0.009
+      - 0
+      - -0.0038
+    display_length_m: 0.35
+    color:
+    - 0.1
+    - 0.8
+    - 1
+  right_d405:
+    model: d405
+    depth:
+      hfov_deg: 84
+      vfov_deg: 58
+      resolution:
+      - 1280
+      - 720
+      focalpixel:
+      - 710.7920094906834
+      - 649.4571918977125
+      principalpixel:
+      - 0
+      - 0
+      origin_in_nominal_optical_frame_m:
+      - -0.009
+      - 0
+      - -0.0038
+    rgb:
+      hfov_deg: 84
+      vfov_deg: 58
+      resolution:
+      - 1280
+      - 720
+      focalpixel:
+      - 710.7920094906834
+      - 649.4571918977125
+      principalpixel:
+      - 0
+      - 0
+      origin_in_nominal_optical_frame_m:
+      - -0.009
+      - 0
+      - -0.0038
+    display_length_m: 0.35
+    color:
+    - 0.2
+    - 1
+    - 0.4

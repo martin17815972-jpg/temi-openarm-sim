@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "common_only_install": true,
+  "engine_imports_blocked": true,
+  "links": 50,
+  "active_joints": 29,
+  "mesh_paths_resolve": true,
+  "engine_tags_in_shared_urdf": false
+}

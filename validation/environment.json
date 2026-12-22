@@ -1,0 +1,14 @@
+{
+  "os": "Ubuntu 22.04.5 LTS",
+  "architecture": "x86_64",
+  "python": "3.10.12",
+  "mujoco": "3.17.0",
+  "numpy": "2.2.6",
+  "ros_distribution": "humble",
+  "mujoco_ros2_control": "0.1.2-1jammy.20261005.225319",
+  "test_environment": "Existing Ubuntu-22.04 WSL installation; clean source build in delivery directory. ROS dependencies were already installed; local diff-drive dependency overlay was used for validation. No fresh OS installation or second physical computer was tested.",
+  "python_wheels_offline_install_passed": true,
+  "bundled_python_wheels_model_load_passed": true,
+  "full_build_packages": 5,
+  "common_build_packages": 3
+}

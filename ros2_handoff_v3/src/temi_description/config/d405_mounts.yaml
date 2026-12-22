@@ -1,0 +1,65 @@
+scheme: official OpenArm wrist-camera_base plus supplied D405 case
+source_unit: mm
+mesh_scale_to_m:
+- 0.001
+- 0.001
+- 0.001
+mounts:
+  left:
+    parent: openarm_left_hand
+    base_xyz_m:
+    - 1.0000000000078278e-06
+    - 0.0050000000000000044
+    - -0.005499450000000053
+    base_rpy_rad:
+    - 0.0
+    - -0.0
+    - 1.5707963267948966
+    camera_xyz_m:
+    - 0.06855115932276147
+    - 0.005044999979658013
+    - 0.011017084326891814
+    camera_rpy_rad:
+    - 3.1415926524058073
+    - -0.9302604496377154
+    - -3.1415926521130886
+    case_fit: &id001
+      inner_back_plane_point_mm:
+      - -8.828391739868874e-16
+      - -82.3254197307685
+      - -1.9643936988709285
+      inner_normal:
+      - -8.825158488975147e-10
+      - 0.5976251803897308
+      - 0.8017756193375686
+      back_clearance_mm: 0.05
+    old_rail_faces_removed: 11344
+    hardware_faces_retained: 8768
+  right:
+    parent: openarm_right_hand
+    base_xyz_m:
+    - 1.000000000007827e-06
+    - 0.0049999999999999906
+    - -0.005499449999999982
+    base_rpy_rad:
+    - 0.0
+    - -0.0
+    - 1.5707963267948966
+    camera_xyz_m:
+    - 0.06855115932276147
+    - 0.005044999979657999
+    - 0.011017084326891885
+    camera_rpy_rad:
+    - 3.1415926524058073
+    - -0.9302604496377154
+    - -3.1415926521130886
+    case_fit: *id001
+    old_rail_faces_removed: 11344
+    hardware_faces_retained: 8768
+hole_center_pitch_mm:
+- 12.0
+- 10.0
+original_rail: Replaced by the official base; existing bolt hardware retained visually
+camera: Official D405 device geometry included; nominal frames; no sensor streams
+physics: Visual only; existing robot mass, inertia and collision retained
+full_configuration: camera_mounts.yaml

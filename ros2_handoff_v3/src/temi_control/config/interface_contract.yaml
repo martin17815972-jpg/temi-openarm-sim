@@ -1,0 +1,40 @@
+public_actions:
+  lift/move: temi_interfaces/action/MoveLift
+  mission/run: temi_interfaces/action/RunMission
+  arms/follow_joint_trajectory: control_msgs/action/FollowJointTrajectory (ownership
+    proxy to real arms_controller)
+public_state:
+  joint_states: sensor_msgs/msg/JointState; 29 measured scalar joints, rad/m and rad/s/m/s
+  temi/odom: nav_msgs/msg/Odometry; odom pose of temi_base_link; twist in child frame
+  robot/status: temi_interfaces/msg/RobotStatus
+  control/events: temi_interfaces/msg/CommandEvent
+  clock: rosgraph_msgs/msg/Clock when simulation time is enabled
+  tf: odom -> base_footprint -> complete URDF tree
+standard_controllers:
+  arms_controller: joint_trajectory_controller/JointTrajectoryController; 14 joints
+  left_gripper_controller: joint_trajectory_controller/JointTrajectoryController;
+    left primary finger
+  right_gripper_controller: joint_trajectory_controller/JointTrajectoryController;
+    right primary finger
+  lift_controller: joint_trajectory_controller/JointTrajectoryController; lift_preview_joint
+  base_controller: diff_drive_controller/DiffDriveController; left/right wheel velocity
+  joint_state_broadcaster: joint_state_broadcaster/JointStateBroadcaster; measured
+    interfaces
+backend_required:
+  backend/odom: nav_msgs/msg/Odometry, actual pose not commanded pose
+  joint_state_broadcaster/joint_states: measured controlled joints; local-topic setting
+  backend/passive_joint_states: measured passive/mimic joints when not included in
+    ros2_control hardware interfaces
+  clock: one authoritative simulator clock
+backend_contacts:
+  backend/contacts: std_msgs/msg/String containing JSON array of {pair:[name1,name2],force:N,penetration:m};
+    collision monitoring depends on this source being implemented
+private_commands:
+- internal/drive
+- internal/manual_drive
+- internal/joints
+- internal/lift
+- internal/hold
+- control/heartbeat
+porting_rule: Keep common names/units/frames/actions; replace engine hardware SystemInterface
+  and telemetry. Model import alone is not a validated control integration.

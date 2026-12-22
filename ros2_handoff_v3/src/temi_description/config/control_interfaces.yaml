@@ -1,0 +1,145 @@
+controlled_joints:
+  openarm_left_joint1:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_left_joint2:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_left_joint3:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_left_joint4:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_left_joint5:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_left_joint6:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_left_joint7:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_left_finger_joint1:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.025
+  openarm_right_joint1:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_right_joint2:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_right_joint3:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_right_joint4:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_right_joint5:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_right_joint6:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_right_joint7:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  openarm_right_finger_joint1:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.025
+  lift_preview_joint:
+    command: position
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  temi_left_wheel_joint:
+    command: velocity
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+  temi_right_wheel_joint:
+    command: velocity
+    state:
+    - position
+    - velocity
+    - effort
+    initial_position: 0.0
+passive_state_source:
+- temi_caster1_joint
+- temi_caster2_joint
+- temi_caster3_joint
+- temi_caster4_joint
+- temi_caster_wheel1_joint
+- temi_caster_wheel2_joint
+- temi_caster_wheel3_joint
+- temi_caster_wheel4_joint
+- openarm_left_finger_joint2
+- openarm_right_finger_joint2

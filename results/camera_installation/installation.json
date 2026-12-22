@@ -1,0 +1,248 @@
+{
+  "units": "m for poses; STL coordinates mm",
+  "visual_only": true,
+  "mass_inertia_and_collision": "Existing robot parameters retained; camera accessories visual only",
+  "sources": [
+    {
+      "file": "d405.stl",
+      "url": "https://raw.githubusercontent.com/IntelRealSense/realsense-ros/ros2-master/realsense2_description/meshes/d405.stl",
+      "sha256": "a248f41149d12b28311829feecbe7a80cf1481fd05e0f5df2c4c7ecd556edd48",
+      "bytes": 194684
+    },
+    {
+      "file": "d455.stl",
+      "url": "https://raw.githubusercontent.com/IntelRealSense/realsense-ros/ros2-master/realsense2_description/meshes/d455.stl",
+      "sha256": "47e8321db7cb42291810c69329ab10b601108d651dfcac28bfc12469fa142fa6",
+      "bytes": 2558184
+    },
+    {
+      "file": "_d405.urdf.xacro",
+      "url": "https://raw.githubusercontent.com/IntelRealSense/realsense-ros/ros2-master/realsense2_description/urdf/_d405.urdf.xacro",
+      "sha256": "81118e87388c06e4cf1b3dc8b114096de21c1b235bd283dafad84d2bd97aebb1",
+      "bytes": 7282
+    },
+    {
+      "file": "_d455.urdf.xacro",
+      "url": "https://raw.githubusercontent.com/IntelRealSense/realsense-ros/ros2-master/realsense2_description/urdf/_d455.urdf.xacro",
+      "sha256": "c921a2bed11f59dfb16d81dcc3358257eee5bd0c3a0f3a1081a4109a9f9b76e4",
+      "bytes": 9429
+    }
+  ],
+  "d405": {
+    "left": {
+      "parent": "openarm_left_hand",
+      "base_xyz_m": [
+        1.0000000000078278e-06,
+        0.0050000000000000044,
+        -0.005499450000000053
+      ],
+      "base_rpy_rad": [
+        0.0,
+        -0.0,
+        1.5707963267948966
+      ],
+      "camera_xyz_m": [
+        0.06855115932276147,
+        0.005044999979658013,
+        0.011017084326891814
+      ],
+      "camera_rpy_rad": [
+        3.1415926524058073,
+        -0.9302604496377154,
+        -3.1415926521130886
+      ],
+      "case_fit": {
+        "inner_back_plane_point_mm": [
+          -8.828391739868874e-16,
+          -82.3254197307685,
+          -1.9643936988709285
+        ],
+        "inner_normal": [
+          -8.825158488975147e-10,
+          0.5976251803897308,
+          0.8017756193375686
+        ],
+        "back_clearance_mm": 0.05
+      },
+      "old_rail_faces_removed": 11344,
+      "hardware_faces_retained": 8768
+    },
+    "right": {
+      "parent": "openarm_right_hand",
+      "base_xyz_m": [
+        1.000000000007827e-06,
+        0.0049999999999999906,
+        -0.005499449999999982
+      ],
+      "base_rpy_rad": [
+        0.0,
+        -0.0,
+        1.5707963267948966
+      ],
+      "camera_xyz_m": [
+        0.06855115932276147,
+        0.005044999979657999,
+        0.011017084326891885
+      ],
+      "camera_rpy_rad": [
+        3.1415926524058073,
+        -0.9302604496377154,
+        -3.1415926521130886
+      ],
+      "case_fit": {
+        "inner_back_plane_point_mm": [
+          -8.828391739868874e-16,
+          -82.3254197307685,
+          -1.9643936988709285
+        ],
+        "inner_normal": [
+          -8.825158488975147e-10,
+          0.5976251803897308,
+          0.8017756193375686
+        ],
+        "back_clearance_mm": 0.05
+      },
+      "old_rail_faces_removed": 11344,
+      "hardware_faces_retained": 8768
+    }
+  },
+  "d455": {
+    "parent": "openarm_body_link0",
+    "downward_pitch_deg": 47.0,
+    "vertical_arrow_distance_mm": 137.0,
+    "upper_plate_top_z_m": 0.94610336493,
+    "mount_top_z_m": 0.80910336493,
+    "height_definition": "Camera-side original bracket top 137mm below original column top; preserved from the user inspection viewer",
+    "pivot_xyz_m": [
+      0.05,
+      0.0,
+      0.8041034550175339
+    ],
+    "camera_xyz_m": [
+      0.0742109417822187,
+      0.0,
+      0.778140398610053
+    ],
+    "camera_rpy_rad": [
+      0.0,
+      0.8203047484373349,
+      0.0
+    ],
+    "mount_xyz_m": [
+      0.04876810293831234,
+      0.0584678,
+      0.8269650815425048
+    ],
+    "mount_rpy_rad": [
+      0.7504915783575618,
+      -0.0,
+      -1.5707963267948966
+    ],
+    "mount_hole_pitch_mm": 95.0,
+    "mount_sha256": "bd7de60f1c74cc4cb9928b4c4e2fd3e37054068aefa238d552d494cdab72ba0b",
+    "camera_interface": "Two rear M4 holes, official mechanical drawing Figure 10-12",
+    "attachment_status": "ASSEMBLED_NOMINAL_GEOMETRY; PHYSICAL_MATCH_UNVERIFIED",
+    "custom_receiver_removed": true,
+    "companion_base": {
+      "source": "Actual user supplied STL",
+      "source_sha256": "693ad3f862b4708a58fb745fdd5870950970c41034fb917c62f1f0df0e61cedb",
+      "original_dimensions_mm": [
+        25.9,
+        24.9829216,
+        60.0
+      ],
+      "modified_base_design": "model_sources/camera_installation/user_d455_base_extended_40mm_design.json"
+    },
+    "companion_base_note": "Uses the newly supplied real user base; original pivot and lower clevis retained. Back plate extended upward with two ribs. Earlier provisional companion design is superseded.",
+    "pivot_fastener": "M5x25 + one 1mm washer + M5 nut, 20mm fork width",
+    "slot_fasteners": [
+      {
+        "column_face_xyz_m": [
+          0.03,
+          -0.015,
+          0.8441034550175339
+        ],
+        "bolt": "M5x12 ISO4762",
+        "nut": "MISUMI HNTP6-5 family, nominal M5 bore and retained vendor outer envelope",
+        "nut_source_url": "https://my.misumi-ec.com/vona2/detail/110302611210/?HissuCode=HNTP6-5",
+        "washer_thickness_mm": 1.0,
+        "washer_outer_diameter_mm": 10.0,
+        "wall_hole_diameter_mm": 6.2,
+        "tip_depth_from_column_face_mm": 7.1,
+        "nut_depth_range_mm": [
+          2,
+          8.8
+        ],
+        "nominal_thread_engagement_mm": 5.1,
+        "spacer_length_mm": 0.0
+      },
+      {
+        "column_face_xyz_m": [
+          0.03,
+          0.015,
+          0.8441034550175339
+        ],
+        "bolt": "M5x12 ISO4762",
+        "nut": "MISUMI HNTP6-5 family, nominal M5 bore and retained vendor outer envelope",
+        "nut_source_url": "https://my.misumi-ec.com/vona2/detail/110302611210/?HissuCode=HNTP6-5",
+        "washer_thickness_mm": 1.0,
+        "washer_outer_diameter_mm": 10.0,
+        "wall_hole_diameter_mm": 6.2,
+        "tip_depth_from_column_face_mm": 7.1,
+        "nut_depth_range_mm": [
+          2,
+          8.8
+        ],
+        "nominal_thread_engagement_mm": 5.1,
+        "spacer_length_mm": 0.0
+      }
+    ],
+    "front_spacing_mm": 0.0,
+    "front_spacing_note": "User base back face directly on column; its original 20mm pivot offset gives the preserved camera pose. No extra column spacers.",
+    "fastener_mesh_note": "Nominal visual fasteners, without helical threads. HNTP6 outer shape comes from existing vendor CAD, nominal internal bore adapted to M5; not a certified manufacturing fastener model.",
+    "optical_frame_note": "Nominal front-plane frame; requires physical extrinsic calibration.",
+    "column_fastener_layout": "horizontal_dual_slot",
+    "column_hole_pitch_mm": 30.0,
+    "column_screw_row_above_pivot_mm": 40.0,
+    "camera_centered_on_column": true,
+    "revised_base_design": "model_sources/camera_installation/user_d455_base_extended_40mm_design.json",
+    "column_fastener_row_shift_up_mm": 40.0,
+    "additional_column_spacer_mm": 0.0,
+    "base_source": "User-provided \u651d\u5f71\u6a5f\u652f\u67b6_\u57fa\u5ea7_2_\u52a0\u9577\u87ba\u7d72\u5e72\u6d89.STL, extended upward 40mm; old column holes filled and new holes moved upward 40mm.",
+    "base_pos_m": [
+      0.030000000000000002,
+      -0.03,
+      0.7911534550175339
+    ],
+    "base_matrix": [
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "base_extension_upward_mm": 40.0,
+    "base_old_holes_filled": true,
+    "wall_hole_diameter_mm": 6.2
+  },
+  "fixed_camera_frames": [
+    "left_d405_link",
+    "left_d405_optical_frame",
+    "right_d405_link",
+    "right_d405_optical_frame",
+    "central_d455_link",
+    "central_d455_optical_frame"
+  ],
+  "preview_fov_note": "Nominal HD depth and RGB intrinsics in camera_fovs.yaml; not per-device calibrated. Group 1 frusta, group 2 physical visuals.",
+  "preview_fov_configuration": "camera_fovs.yaml"
+}

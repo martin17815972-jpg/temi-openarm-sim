@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package format="3">
+  <name>temi_control</name>
+  <version>3.0.0</version>
+  <description>temi_control package</description>
+  <maintainer email="handoff@example.invalid">Project maintainers</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <depend>rclpy</depend>
+  <depend>temi_interfaces</depend>
+  <depend>temi_description</depend>
+  <depend>geometry_msgs</depend>
+  <depend>control_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>rosgraph_msgs</depend>
+  <depend>ament_index_python</depend>
+  <depend>python3-yaml</depend>
+  <depend>python3-tk</depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+  <depend>tf2_ros</depend>
+  <depend>controller_manager</depend>
+  <depend>joint_trajectory_controller</depend>
+  <depend>joint_state_broadcaster</depend>
+  <depend>diff_drive_controller</depend>
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>controller_manager_msgs</depend>
+</package>

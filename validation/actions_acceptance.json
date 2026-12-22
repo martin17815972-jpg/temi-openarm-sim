@@ -1,0 +1,59 @@
+{
+  "bringup_29_joints_50_tf": true,
+  "actual_standard_controllers": [
+    {
+      "name": "joint_state_broadcaster",
+      "type": "joint_state_broadcaster/JointStateBroadcaster",
+      "state": "active"
+    },
+    {
+      "name": "arms_controller",
+      "type": "joint_trajectory_controller/JointTrajectoryController",
+      "state": "active"
+    },
+    {
+      "name": "left_gripper_controller",
+      "type": "joint_trajectory_controller/JointTrajectoryController",
+      "state": "active"
+    },
+    {
+      "name": "right_gripper_controller",
+      "type": "joint_trajectory_controller/JointTrajectoryController",
+      "state": "active"
+    },
+    {
+      "name": "lift_controller",
+      "type": "joint_trajectory_controller/JointTrajectoryController",
+      "state": "active"
+    },
+    {
+      "name": "base_controller",
+      "type": "diff_drive_controller/DiffDriveController",
+      "state": "active"
+    }
+  ],
+  "actual_hardware_components": [
+    {
+      "name": "TemiMuJoCo",
+      "state": "active"
+    }
+  ],
+  "rejection_reason_correlated": true,
+  "lift_feedback_cancel_hold_busy_and_manual_exclusion": true,
+  "manual_drive_and_watchdog": true,
+  "follow_joint_trajectory": true,
+  "complete_navigation_lift_arm_home_mission": [
+    "ARM_ACTION",
+    "ARM_HOME",
+    "LIFT_HOME",
+    "LIFT_POSITION",
+    "LIFT_REFERENCE",
+    "NAVIGATE",
+    "PREPARE_HOME"
+  ],
+  "mission_cancel": true,
+  "action_timeout_holds": true,
+  "feedback_loss_abort_and_recovery": true,
+  "clock_monotonic_asserted": true,
+  "passed": true
+}

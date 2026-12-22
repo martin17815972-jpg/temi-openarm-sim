@@ -1,0 +1,5 @@
+float64 position
+---
+bool accepted
+string code
+string message

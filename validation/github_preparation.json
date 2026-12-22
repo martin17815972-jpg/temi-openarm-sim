@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "git_branch": "main",
+  "source_prepared": true,
+  "source_files_before_this_report": 1295,
+  "large_files_over_100MiB": 0,
+  "largest_source_file_bytes": 8162384,
+  "mesh_obj_and_stl_tracked": true,
+  "runtime_and_wheels_ignored": true,
+  "shell_and_document_links_passed": true,
+  "python_dependencies_download_resolved": true,
+  "portable_model_check_passed": true,
+  "external_remote_configured": true,
+  "uploaded_to_github": false,
+  "test_environment": "Ubuntu-22.04 under WSL; existing Python environment"
+}

@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "mechanical_model_unchanged": true,
+  "urdf_only_added_visuals": true,
+  "body_joint_actuator_counts": [
+    50,
+    30,
+    19
+  ],
+  "pose_checks": 19,
+  "projections": [
+    {
+      "camera": "central_d455_preview",
+      "hfov": 87.00000341107187,
+      "vfov": 57.9999970598749
+    },
+    {
+      "camera": "central_d455_rgb_preview",
+      "hfov": 90.0,
+      "vfov": 65.00000150693135
+    },
+    {
+      "camera": "left_d405_preview",
+      "hfov": 83.99999875774147,
+      "vfov": 57.9999970598749
+    },
+    {
+      "camera": "left_d405_rgb_preview",
+      "hfov": 83.99999875774147,
+      "vfov": 57.9999970598749
+    },
+    {
+      "camera": "right_d405_preview",
+      "hfov": 83.99999875774147,
+      "vfov": 57.9999970598749
+    },
+    {
+      "camera": "right_d405_rgb_preview",
+      "hfov": 83.99999875774147,
+      "vfov": 57.9999970598749
+    }
+  ],
+  "nominal_not_calibrated": true
+}

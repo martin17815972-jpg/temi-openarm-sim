@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "source": "README.md command blocks",
+  "test_environment": "Ubuntu-22.04 under WSL; existing ROS installation, rebuilt delivery sources",
+  "ros_domain": 178,
+  "commands": [
+    {
+      "command": "ros2 control list_controllers",
+      "passed": true
+    },
+    {
+      "command": "ros2 topic echo /robot/status --once --qos-durability transient_local",
+      "passed": true
+    },
+    {
+      "command": "ros2 action send_goal /arms/follow_joint_trajectory control_msgs/action/FollowJointTrajectory \"{trajectory: {joint_names: [openarm_right_joint4], points: [{positions: [0.12], time_from_start: {sec: 1}}]}}\" --feedback",
+      "passed": true
+    },
+    {
+      "command": "ros2 action send_goal /arms/follow_joint_trajectory control_msgs/action/FollowJointTrajectory \"{trajectory: {joint_names: [openarm_right_joint4], points: [{positions: [0.0], time_from_start: {sec: 1}}]}}\" --feedback",
+      "passed": true
+    },
+    {
+      "command": "ros2 action send_goal /arms/follow_joint_trajectory control_msgs/action/FollowJointTrajectory \"{trajectory: {joint_names: [openarm_left_joint4], points: [{positions: [0.12], time_from_start: {sec: 1}}]}}\" --feedback",
+      "passed": true
+    },
+    {
+      "command": "ros2 action send_goal /arms/follow_joint_trajectory control_msgs/action/FollowJointTrajectory \"{trajectory: {joint_names: [openarm_left_joint4], points: [{positions: [0.0], time_from_start: {sec: 1}}]}}\" --feedback",
+      "passed": true
+    },
+    {
+      "command": "bash run.sh client check-lift -0.02",
+      "passed": true
+    },
+    {
+      "command": "bash run.sh client lift -0.02",
+      "passed": true
+    },
+    {
+      "command": "bash run.sh client lift 0",
+      "passed": true
+    },
+    {
+      "command": "bash run.sh client mission 0.60 0.00 --lift -0.02 --arm right",
+      "passed": true
+    },
+    {
+      "command": "bash run.sh client mission 0.60 0.00 --lift -0.02 --arm left",
+      "passed": true
+    },
+    {
+      "command": "bash run.sh client stop",
+      "passed": true
+    },
+    {
+      "command": "bash run.sh client stop --clear-fault",
+      "passed": true
+    }
+  ],
+  "fresh_native_os_installation_tested": false
+}

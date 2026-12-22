@@ -1,0 +1,1 @@
+<library path="temi_telemetry"><class name="temi_mujoco_plugins/Telemetry" type="temi_mujoco_plugins::Telemetry" base_class_type="mujoco_ros2_control_plugins::MuJoCoROS2ControlPluginBase"><description>Read-only actual base, passive joints and structure contact telemetry</description></class></library>

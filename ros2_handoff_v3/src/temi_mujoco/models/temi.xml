@@ -1,0 +1,1509 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="Temi standard ros2_control backend">
+  <compiler angle="radian" meshdir="." inertiafromgeom="false" fusestatic="false" />
+  <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast" iterations="100" tolerance="1e-9" />
+  <default>
+    <joint stiffness="0" ref="0.0" />
+    <default class="robot">
+      <default class="motor_DM8009">
+        <joint frictionloss="0.1" damping="0.4" limited="true" type="hinge" />
+        <motor forcelimited="true" forcerange="-40 40" />
+      </default>
+      <default class="motor_DM4340">
+        <joint frictionloss="0.1" damping="0.4" limited="true" type="hinge" />
+        <motor forcelimited="true" forcerange="-27 27" />
+      </default>
+      <default class="motor_DM4310">
+        <joint frictionloss="0.1" damping="0.4" limited="true" type="hinge" />
+        <motor forcelimited="true" forcerange="-7 7" />
+      </default>
+      <default class="motor_finger">
+        <joint limited="true" type="slide" damping="2" stiffness="0.5" />
+        <position forcelimited="true" forcerange="-333 333" ctrllimited="true" ctrlrange="0 0.044" kp="100" />
+      </default>
+      <default class="collision">
+        <geom material="collision_material" condim="3" conaffinity="1" priority="1" group="3" solref="0.005 1" friction="1 0.01 0.01" />
+        <equality solimp="0.99 0.999 1e-05" solref="0.005 1" />
+      </default>
+      <default class="visual">
+        <geom material="visualgeom" contype="0" conaffinity="0" group="2" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="default_material" rgba="0.7 0.7 0.7 1" />
+    <material name="collision_material" rgba="1.0 0.28 0.1 0.9" />
+    <mesh name="body_collision" file="assets/lift_body_link0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link0_collision" file="assets/lift_link0.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link0_collision_left" file="assets/lift_link0.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="link1_collision" file="assets/lift_link1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link1_collision_left" file="assets/lift_link1.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="link2_collision" file="assets/lift_link2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link2_collision_left" file="assets/lift_link2.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="link3_collision" file="assets/lift_link3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link3_collision_left" file="assets/lift_link3.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="link4_collision" file="assets/lift_link4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link5_collision" file="assets/lift_link5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link5_collision_left" file="assets/lift_link5.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="link6_collision" file="assets/lift_link6.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link6_collision_left" file="assets/lift_link6.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="link7_collision" file="assets/lift_link7.stl" scale="0.001 0.001 0.001" />
+    <mesh name="link7_collision_left" file="assets/lift_link7.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="hand_collision" file="assets/lift_hand.stl" scale="0.001 0.001 0.001" />
+    <mesh name="finger_collision" file="assets/lift_finger.stl" scale="0.001 0.001 0.001" />
+    <mesh name="finger_collision_left" file="assets/lift_finger.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="body_link0_0.obj" file="assets/lift_body_link0_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="body_link0_1.obj" file="assets/lift_body_link0_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="body_link0_2.obj" file="assets/lift_body_link0_2.obj" scale="0.001 0.001 0.001" />
+    <mesh name="body_link0_3.obj" file="assets/lift_body_link0_3.obj" scale="0.001 0.001 0.001" />
+    <mesh name="body_link0_4.obj" file="assets/lift_body_link0_4.obj" scale="0.001 0.001 0.001" />
+    <mesh name="body_link0_5.obj" file="assets/lift_body_link0_5.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link0_0.obj" file="assets/lift_link0_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link0_1.obj" file="assets/lift_link0_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link1_0.obj" file="assets/lift_link1_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link1_1.obj" file="assets/lift_link1_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link1_2.obj" file="assets/lift_link1_2.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link1_3.obj" file="assets/lift_link1_3.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link2_0.obj" file="assets/lift_link2_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link2_1.obj" file="assets/lift_link2_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link2_2.obj" file="assets/lift_link2_2.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link3_0.obj" file="assets/lift_link3_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link3_1.obj" file="assets/lift_link3_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link3_2.obj" file="assets/lift_link3_2.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link4_0.obj" file="assets/lift_link4_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link4_1.obj" file="assets/lift_link4_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link4_2.obj" file="assets/lift_link4_2.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link5_0.obj" file="assets/lift_link5_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link5_1.obj" file="assets/lift_link5_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link5_2.obj" file="assets/lift_link5_2.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link6_0.obj" file="assets/lift_link6_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link6_1.obj" file="assets/lift_link6_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link6_0_left.obj" file="assets/lift_link6_0.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link6_1_left.obj" file="assets/lift_link6_1.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link7_0.obj" file="assets/lift_link7_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link7_1.obj" file="assets/lift_link7_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="link7_0_left.obj" file="assets/lift_link7_0.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="link7_1_left.obj" file="assets/lift_link7_1.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="hand_0.obj" file="assets/lift_hand_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="hand_1.obj" file="assets/lift_hand_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="finger_0.obj" file="assets/lift_finger_0.obj" scale="0.001 0.001 0.001" />
+    <mesh name="finger_0_flip.obj" file="assets/lift_finger_0.obj" scale="0.001 -0.001 0.001" />
+    <mesh name="finger_1.obj" file="assets/lift_finger_1.obj" scale="0.001 0.001 0.001" />
+    <mesh name="finger_1_flip.obj" file="assets/lift_finger_1.obj" scale="0.001 -0.001 0.001" />
+    <material name="matte_black" rgba="0.24705882 0.24705882 0.24705882 1.0" reflectance="0.05098039000000001" shininess="0.5" />
+    <material name="metal_silver" rgba="0.79607843 0.79607843 0.79607843 1.0" reflectance="1.0" shininess="1.0" />
+    <material name="visualgeom" rgba=".45 .45 .45 1" />
+    <texture name="inspection_sky" type="skybox" builtin="gradient" rgb1=".72 .78 .84" rgb2=".28 .34 .42" width="512" height="3072" />
+    <mesh name="cad_central_column" file="assets/lift_cad_central_column.stl" />
+    <mesh name="cad_interface_00_cbm6-12" file="assets/lift_cad_interface_00_cbm6-12.stl" />
+    <mesh name="cad_interface_01_cbm6-12" file="assets/lift_cad_interface_01_cbm6-12.stl" />
+    <mesh name="cad_interface_02_cbm6-12" file="assets/lift_cad_interface_02_cbm6-12.stl" />
+    <mesh name="cad_interface_03_cbm6-12" file="assets/lift_cad_interface_03_cbm6-12.stl" />
+    <mesh name="cad_interface_04_hntp6-6" file="assets/lift_cad_interface_04_hntp6-6.stl" />
+    <mesh name="cad_interface_05_hntp6-6" file="assets/lift_cad_interface_05_hntp6-6.stl" />
+    <mesh name="cad_interface_06_hntp6-6" file="assets/lift_cad_interface_06_hntp6-6.stl" />
+    <mesh name="cad_interface_07_hntp6-6" file="assets/lift_cad_interface_07_hntp6-6.stl" />
+    <mesh name="cad_interface_08_cbm6-12" file="assets/lift_cad_interface_08_cbm6-12.stl" />
+    <mesh name="cad_interface_09_cbm6-12" file="assets/lift_cad_interface_09_cbm6-12.stl" />
+    <mesh name="cad_interface_10_cbm6-12" file="assets/lift_cad_interface_10_cbm6-12.stl" />
+    <mesh name="cad_interface_11_cbm6-12" file="assets/lift_cad_interface_11_cbm6-12.stl" />
+    <mesh name="cad_interface_12_hntp6-6" file="assets/lift_cad_interface_12_hntp6-6.stl" />
+    <mesh name="cad_interface_13_hntp6-6" file="assets/lift_cad_interface_13_hntp6-6.stl" />
+    <mesh name="cad_interface_14_hntp6-6" file="assets/lift_cad_interface_14_hntp6-6.stl" />
+    <mesh name="cad_interface_15_hntp6-6" file="assets/lift_cad_interface_15_hntp6-6.stl" />
+    <mesh name="cad_reference_00" file="assets/lift_cad_reference_00.stl" />
+    <mesh name="cad_reference_01" file="assets/lift_cad_reference_01.stl" />
+    <mesh name="cad_reference_02" file="assets/lift_cad_reference_02.stl" />
+    <mesh name="cad_reference_03" file="assets/lift_cad_reference_03.stl" />
+    <mesh name="openarm_left_link5_collision_convex_00" file="assets/lift_openarm_left_link5_collision_convex_00.stl" />
+    <mesh name="openarm_left_link5_collision_convex_01" file="assets/lift_openarm_left_link5_collision_convex_01.stl" />
+    <mesh name="openarm_left_link5_collision_convex_02" file="assets/lift_openarm_left_link5_collision_convex_02.stl" />
+    <mesh name="openarm_left_link5_collision_convex_03" file="assets/lift_openarm_left_link5_collision_convex_03.stl" />
+    <mesh name="openarm_left_link5_collision_convex_04" file="assets/lift_openarm_left_link5_collision_convex_04.stl" />
+    <mesh name="openarm_left_link5_collision_convex_05" file="assets/lift_openarm_left_link5_collision_convex_05.stl" />
+    <mesh name="openarm_left_link5_collision_convex_06" file="assets/lift_openarm_left_link5_collision_convex_06.stl" />
+    <mesh name="openarm_left_link5_collision_convex_07" file="assets/lift_openarm_left_link5_collision_convex_07.stl" />
+    <mesh name="openarm_left_link5_collision_convex_08" file="assets/lift_openarm_left_link5_collision_convex_08.stl" />
+    <mesh name="openarm_left_link5_collision_convex_09" file="assets/lift_openarm_left_link5_collision_convex_09.stl" />
+    <mesh name="openarm_left_link5_collision_convex_10" file="assets/lift_openarm_left_link5_collision_convex_10.stl" />
+    <mesh name="openarm_left_link5_collision_convex_11" file="assets/lift_openarm_left_link5_collision_convex_11.stl" />
+    <mesh name="openarm_left_link5_collision_convex_12" file="assets/lift_openarm_left_link5_collision_convex_12.stl" />
+    <mesh name="openarm_left_link5_collision_convex_13" file="assets/lift_openarm_left_link5_collision_convex_13.stl" />
+    <mesh name="openarm_left_link5_collision_convex_14" file="assets/lift_openarm_left_link5_collision_convex_14.stl" />
+    <mesh name="openarm_left_link5_collision_convex_15" file="assets/lift_openarm_left_link5_collision_convex_15.stl" />
+    <mesh name="openarm_left_link5_collision_convex_16" file="assets/lift_openarm_left_link5_collision_convex_16.stl" />
+    <mesh name="openarm_left_link5_collision_convex_17" file="assets/lift_openarm_left_link5_collision_convex_17.stl" />
+    <mesh name="openarm_left_link5_collision_convex_18" file="assets/lift_openarm_left_link5_collision_convex_18.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_00" file="assets/lift_openarm_left_right_finger_collision_convex_00.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_01" file="assets/lift_openarm_left_right_finger_collision_convex_01.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_02" file="assets/lift_openarm_left_right_finger_collision_convex_02.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_03" file="assets/lift_openarm_left_right_finger_collision_convex_03.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_04" file="assets/lift_openarm_left_right_finger_collision_convex_04.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_05" file="assets/lift_openarm_left_right_finger_collision_convex_05.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_06" file="assets/lift_openarm_left_right_finger_collision_convex_06.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_07" file="assets/lift_openarm_left_right_finger_collision_convex_07.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_08" file="assets/lift_openarm_left_right_finger_collision_convex_08.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_09" file="assets/lift_openarm_left_right_finger_collision_convex_09.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_10" file="assets/lift_openarm_left_right_finger_collision_convex_10.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_11" file="assets/lift_openarm_left_right_finger_collision_convex_11.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_12" file="assets/lift_openarm_left_right_finger_collision_convex_12.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_13" file="assets/lift_openarm_left_right_finger_collision_convex_13.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_14" file="assets/lift_openarm_left_right_finger_collision_convex_14.stl" />
+    <mesh name="openarm_left_right_finger_collision_convex_15" file="assets/lift_openarm_left_right_finger_collision_convex_15.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_00" file="assets/lift_openarm_left_left_finger_collision_convex_00.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_01" file="assets/lift_openarm_left_left_finger_collision_convex_01.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_02" file="assets/lift_openarm_left_left_finger_collision_convex_02.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_03" file="assets/lift_openarm_left_left_finger_collision_convex_03.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_04" file="assets/lift_openarm_left_left_finger_collision_convex_04.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_05" file="assets/lift_openarm_left_left_finger_collision_convex_05.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_06" file="assets/lift_openarm_left_left_finger_collision_convex_06.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_07" file="assets/lift_openarm_left_left_finger_collision_convex_07.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_08" file="assets/lift_openarm_left_left_finger_collision_convex_08.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_09" file="assets/lift_openarm_left_left_finger_collision_convex_09.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_10" file="assets/lift_openarm_left_left_finger_collision_convex_10.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_11" file="assets/lift_openarm_left_left_finger_collision_convex_11.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_12" file="assets/lift_openarm_left_left_finger_collision_convex_12.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_13" file="assets/lift_openarm_left_left_finger_collision_convex_13.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_14" file="assets/lift_openarm_left_left_finger_collision_convex_14.stl" />
+    <mesh name="openarm_left_left_finger_collision_convex_15" file="assets/lift_openarm_left_left_finger_collision_convex_15.stl" />
+    <mesh name="openarm_right_link5_collision_convex_00" file="assets/lift_openarm_right_link5_collision_convex_00.stl" />
+    <mesh name="openarm_right_link5_collision_convex_01" file="assets/lift_openarm_right_link5_collision_convex_01.stl" />
+    <mesh name="openarm_right_link5_collision_convex_02" file="assets/lift_openarm_right_link5_collision_convex_02.stl" />
+    <mesh name="openarm_right_link5_collision_convex_03" file="assets/lift_openarm_right_link5_collision_convex_03.stl" />
+    <mesh name="openarm_right_link5_collision_convex_04" file="assets/lift_openarm_right_link5_collision_convex_04.stl" />
+    <mesh name="openarm_right_link5_collision_convex_05" file="assets/lift_openarm_right_link5_collision_convex_05.stl" />
+    <mesh name="openarm_right_link5_collision_convex_06" file="assets/lift_openarm_right_link5_collision_convex_06.stl" />
+    <mesh name="openarm_right_link5_collision_convex_07" file="assets/lift_openarm_right_link5_collision_convex_07.stl" />
+    <mesh name="openarm_right_link5_collision_convex_08" file="assets/lift_openarm_right_link5_collision_convex_08.stl" />
+    <mesh name="openarm_right_link5_collision_convex_09" file="assets/lift_openarm_right_link5_collision_convex_09.stl" />
+    <mesh name="openarm_right_link5_collision_convex_10" file="assets/lift_openarm_right_link5_collision_convex_10.stl" />
+    <mesh name="openarm_right_link5_collision_convex_11" file="assets/lift_openarm_right_link5_collision_convex_11.stl" />
+    <mesh name="openarm_right_link5_collision_convex_12" file="assets/lift_openarm_right_link5_collision_convex_12.stl" />
+    <mesh name="openarm_right_link5_collision_convex_13" file="assets/lift_openarm_right_link5_collision_convex_13.stl" />
+    <mesh name="openarm_right_link5_collision_convex_14" file="assets/lift_openarm_right_link5_collision_convex_14.stl" />
+    <mesh name="openarm_right_link5_collision_convex_15" file="assets/lift_openarm_right_link5_collision_convex_15.stl" />
+    <mesh name="openarm_right_link5_collision_convex_16" file="assets/lift_openarm_right_link5_collision_convex_16.stl" />
+    <mesh name="openarm_right_link5_collision_convex_17" file="assets/lift_openarm_right_link5_collision_convex_17.stl" />
+    <mesh name="openarm_right_link5_collision_convex_18" file="assets/lift_openarm_right_link5_collision_convex_18.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_00" file="assets/lift_openarm_right_right_finger_collision_convex_00.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_01" file="assets/lift_openarm_right_right_finger_collision_convex_01.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_02" file="assets/lift_openarm_right_right_finger_collision_convex_02.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_03" file="assets/lift_openarm_right_right_finger_collision_convex_03.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_04" file="assets/lift_openarm_right_right_finger_collision_convex_04.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_05" file="assets/lift_openarm_right_right_finger_collision_convex_05.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_06" file="assets/lift_openarm_right_right_finger_collision_convex_06.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_07" file="assets/lift_openarm_right_right_finger_collision_convex_07.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_08" file="assets/lift_openarm_right_right_finger_collision_convex_08.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_09" file="assets/lift_openarm_right_right_finger_collision_convex_09.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_10" file="assets/lift_openarm_right_right_finger_collision_convex_10.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_11" file="assets/lift_openarm_right_right_finger_collision_convex_11.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_12" file="assets/lift_openarm_right_right_finger_collision_convex_12.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_13" file="assets/lift_openarm_right_right_finger_collision_convex_13.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_14" file="assets/lift_openarm_right_right_finger_collision_convex_14.stl" />
+    <mesh name="openarm_right_right_finger_collision_convex_15" file="assets/lift_openarm_right_right_finger_collision_convex_15.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_00" file="assets/lift_openarm_right_left_finger_collision_convex_00.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_01" file="assets/lift_openarm_right_left_finger_collision_convex_01.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_02" file="assets/lift_openarm_right_left_finger_collision_convex_02.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_03" file="assets/lift_openarm_right_left_finger_collision_convex_03.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_04" file="assets/lift_openarm_right_left_finger_collision_convex_04.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_05" file="assets/lift_openarm_right_left_finger_collision_convex_05.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_06" file="assets/lift_openarm_right_left_finger_collision_convex_06.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_07" file="assets/lift_openarm_right_left_finger_collision_convex_07.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_08" file="assets/lift_openarm_right_left_finger_collision_convex_08.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_09" file="assets/lift_openarm_right_left_finger_collision_convex_09.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_10" file="assets/lift_openarm_right_left_finger_collision_convex_10.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_11" file="assets/lift_openarm_right_left_finger_collision_convex_11.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_12" file="assets/lift_openarm_right_left_finger_collision_convex_12.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_13" file="assets/lift_openarm_right_left_finger_collision_convex_13.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_14" file="assets/lift_openarm_right_left_finger_collision_convex_14.stl" />
+    <mesh name="openarm_right_left_finger_collision_convex_15" file="assets/lift_openarm_right_left_finger_collision_convex_15.stl" />
+    <mesh name="moving_507" file="assets/lift_moving_507.stl" />
+    <mesh name="moving_508" file="assets/lift_moving_508.stl" />
+    <mesh name="moving_509" file="assets/lift_moving_509.stl" />
+    <mesh name="moving_510" file="assets/lift_moving_510.stl" />
+    <mesh name="moving_511" file="assets/lift_moving_511.stl" />
+    <mesh name="moving_512" file="assets/lift_moving_512.stl" />
+    <mesh name="moving_513" file="assets/lift_moving_513.stl" />
+    <mesh name="moving_514" file="assets/lift_moving_514.stl" />
+    <mesh name="moving_515" file="assets/lift_moving_515.stl" />
+    <mesh name="moving_516" file="assets/lift_moving_516.stl" />
+    <mesh name="moving_517" file="assets/lift_moving_517.stl" />
+    <mesh name="moving_518" file="assets/lift_moving_518.stl" />
+    <mesh name="moving_519" file="assets/lift_moving_519.stl" />
+    <mesh name="moving_520" file="assets/lift_moving_520.stl" />
+    <mesh name="moving_521" file="assets/lift_moving_521.stl" />
+    <mesh name="moving_522" file="assets/lift_moving_522.stl" />
+    <mesh name="moving_523" file="assets/lift_moving_523.stl" />
+    <mesh name="moving_524" file="assets/lift_moving_524.stl" />
+    <mesh name="moving_525" file="assets/lift_moving_525.stl" />
+    <mesh name="moving_526" file="assets/lift_moving_526.stl" />
+    <mesh name="moving_527" file="assets/lift_moving_527.stl" />
+    <mesh name="moving_528" file="assets/lift_moving_528.stl" />
+    <mesh name="moving_529" file="assets/lift_moving_529.stl" />
+    <mesh name="moving_530" file="assets/lift_moving_530.stl" />
+    <mesh name="fixed_000" file="assets/lift_fixed_000.stl" />
+    <mesh name="fixed_001" file="assets/lift_fixed_001.stl" />
+    <mesh name="fixed_002" file="assets/lift_fixed_002.stl" />
+    <mesh name="fixed_003" file="assets/lift_fixed_003.stl" />
+    <mesh name="fixed_004" file="assets/lift_fixed_004.stl" />
+    <mesh name="fixed_005" file="assets/lift_fixed_005.stl" />
+    <mesh name="fixed_006" file="assets/lift_fixed_006.stl" />
+    <mesh name="fixed_007" file="assets/lift_fixed_007.stl" />
+    <mesh name="fixed_008" file="assets/lift_fixed_008.stl" />
+    <mesh name="fixed_009" file="assets/lift_fixed_009.stl" />
+    <mesh name="fixed_010" file="assets/lift_fixed_010.stl" />
+    <mesh name="fixed_011" file="assets/lift_fixed_011.stl" />
+    <mesh name="fixed_012" file="assets/lift_fixed_012.stl" />
+    <mesh name="fixed_013" file="assets/lift_fixed_013.stl" />
+    <mesh name="fixed_014" file="assets/lift_fixed_014.stl" />
+    <mesh name="fixed_015" file="assets/lift_fixed_015.stl" />
+    <mesh name="fixed_016" file="assets/lift_fixed_016.stl" />
+    <mesh name="fixed_017" file="assets/lift_fixed_017.stl" />
+    <mesh name="fixed_018" file="assets/lift_fixed_018.stl" />
+    <mesh name="fixed_019" file="assets/lift_fixed_019.stl" />
+    <mesh name="fixed_020" file="assets/lift_fixed_020.stl" />
+    <mesh name="fixed_021" file="assets/lift_fixed_021.stl" />
+    <mesh name="fixed_022" file="assets/lift_fixed_022.stl" />
+    <mesh name="fixed_023" file="assets/lift_fixed_023.stl" />
+    <mesh name="fixed_024" file="assets/lift_fixed_024.stl" />
+    <mesh name="fixed_025" file="assets/lift_fixed_025.stl" />
+    <mesh name="fixed_026" file="assets/lift_fixed_026.stl" />
+    <mesh name="fixed_027" file="assets/lift_fixed_027.stl" />
+    <mesh name="fixed_028" file="assets/lift_fixed_028.stl" />
+    <mesh name="fixed_029" file="assets/lift_fixed_029.stl" />
+    <mesh name="fixed_030" file="assets/lift_fixed_030.stl" />
+    <mesh name="fixed_031" file="assets/lift_fixed_031.stl" />
+    <mesh name="fixed_032" file="assets/lift_fixed_032.stl" />
+    <mesh name="fixed_033" file="assets/lift_fixed_033.stl" />
+    <mesh name="fixed_034" file="assets/lift_fixed_034.stl" />
+    <mesh name="fixed_035" file="assets/lift_fixed_035.stl" />
+    <mesh name="fixed_036" file="assets/lift_fixed_036.stl" />
+    <mesh name="fixed_037" file="assets/lift_fixed_037.stl" />
+    <mesh name="fixed_038" file="assets/lift_fixed_038.stl" />
+    <mesh name="fixed_039" file="assets/lift_fixed_039.stl" />
+    <mesh name="fixed_040" file="assets/lift_fixed_040.stl" />
+    <mesh name="fixed_041" file="assets/lift_fixed_041.stl" />
+    <mesh name="fixed_042" file="assets/lift_fixed_042.stl" />
+    <mesh name="fixed_043" file="assets/lift_fixed_043.stl" />
+    <mesh name="fixed_044" file="assets/lift_fixed_044.stl" />
+    <mesh name="fixed_045" file="assets/lift_fixed_045.stl" />
+    <mesh name="fixed_046" file="assets/lift_fixed_046.stl" />
+    <mesh name="fixed_047" file="assets/lift_fixed_047.stl" />
+    <mesh name="fixed_048" file="assets/lift_fixed_048.stl" />
+    <mesh name="fixed_049" file="assets/lift_fixed_049.stl" />
+    <mesh name="fixed_050" file="assets/lift_fixed_050.stl" />
+    <mesh name="fixed_051" file="assets/lift_fixed_051.stl" />
+    <mesh name="fixed_052" file="assets/lift_fixed_052.stl" />
+    <mesh name="fixed_053" file="assets/lift_fixed_053.stl" />
+    <mesh name="fixed_054" file="assets/lift_fixed_054.stl" />
+    <mesh name="fixed_055" file="assets/lift_fixed_055.stl" />
+    <mesh name="fixed_056" file="assets/lift_fixed_056.stl" />
+    <mesh name="fixed_057" file="assets/lift_fixed_057.stl" />
+    <mesh name="fixed_058" file="assets/lift_fixed_058.stl" />
+    <mesh name="fixed_059" file="assets/lift_fixed_059.stl" />
+    <mesh name="fixed_060" file="assets/lift_fixed_060.stl" />
+    <mesh name="fixed_061" file="assets/lift_fixed_061.stl" />
+    <mesh name="fixed_062" file="assets/lift_fixed_062.stl" />
+    <mesh name="fixed_063" file="assets/lift_fixed_063.stl" />
+    <mesh name="fixed_064" file="assets/lift_fixed_064.stl" />
+    <mesh name="fixed_065" file="assets/lift_fixed_065.stl" />
+    <mesh name="fixed_066" file="assets/lift_fixed_066.stl" />
+    <mesh name="fixed_067" file="assets/lift_fixed_067.stl" />
+    <mesh name="fixed_068" file="assets/lift_fixed_068.stl" />
+    <mesh name="fixed_069" file="assets/lift_fixed_069.stl" />
+    <mesh name="fixed_070" file="assets/lift_fixed_070.stl" />
+    <mesh name="fixed_071" file="assets/lift_fixed_071.stl" />
+    <mesh name="fixed_072" file="assets/lift_fixed_072.stl" />
+    <mesh name="fixed_073" file="assets/lift_fixed_073.stl" />
+    <mesh name="fixed_074" file="assets/lift_fixed_074.stl" />
+    <mesh name="fixed_075" file="assets/lift_fixed_075.stl" />
+    <mesh name="fixed_076" file="assets/lift_fixed_076.stl" />
+    <mesh name="fixed_077" file="assets/lift_fixed_077.stl" />
+    <mesh name="fixed_078" file="assets/lift_fixed_078.stl" />
+    <mesh name="fixed_079" file="assets/lift_fixed_079.stl" />
+    <mesh name="fixed_080" file="assets/lift_fixed_080.stl" />
+    <mesh name="fixed_081" file="assets/lift_fixed_081.stl" />
+    <mesh name="fixed_082" file="assets/lift_fixed_082.stl" />
+    <mesh name="fixed_083" file="assets/lift_fixed_083.stl" />
+    <mesh name="fixed_084" file="assets/lift_fixed_084.stl" />
+    <mesh name="fixed_085" file="assets/lift_fixed_085.stl" />
+    <mesh name="fixed_086" file="assets/lift_fixed_086.stl" />
+    <mesh name="fixed_087" file="assets/lift_fixed_087.stl" />
+    <mesh name="fixed_088" file="assets/lift_fixed_088.stl" />
+    <mesh name="fixed_089" file="assets/lift_fixed_089.stl" />
+    <mesh name="fixed_090" file="assets/lift_fixed_090.stl" />
+    <mesh name="fixed_091" file="assets/lift_fixed_091.stl" />
+    <mesh name="fixed_092" file="assets/lift_fixed_092.stl" />
+    <mesh name="fixed_093" file="assets/lift_fixed_093.stl" />
+    <mesh name="fixed_094" file="assets/lift_fixed_094.stl" />
+    <mesh name="fixed_095" file="assets/lift_fixed_095.stl" />
+    <mesh name="fixed_096" file="assets/lift_fixed_096.stl" />
+    <mesh name="fixed_097" file="assets/lift_fixed_097.stl" />
+    <mesh name="fixed_098" file="assets/lift_fixed_098.stl" />
+    <mesh name="fixed_099" file="assets/lift_fixed_099.stl" />
+    <mesh name="fixed_100" file="assets/lift_fixed_100.stl" />
+    <mesh name="fixed_101" file="assets/lift_fixed_101.stl" />
+    <mesh name="fixed_102" file="assets/lift_fixed_102.stl" />
+    <mesh name="fixed_103" file="assets/lift_fixed_103.stl" />
+    <mesh name="fixed_104" file="assets/lift_fixed_104.stl" />
+    <mesh name="fixed_105" file="assets/lift_fixed_105.stl" />
+    <mesh name="fixed_106" file="assets/lift_fixed_106.stl" />
+    <mesh name="fixed_107" file="assets/lift_fixed_107.stl" />
+    <mesh name="fixed_108" file="assets/lift_fixed_108.stl" />
+    <mesh name="fixed_109" file="assets/lift_fixed_109.stl" />
+    <mesh name="fixed_110" file="assets/lift_fixed_110.stl" />
+    <mesh name="fixed_111" file="assets/lift_fixed_111.stl" />
+    <mesh name="fixed_112" file="assets/lift_fixed_112.stl" />
+    <mesh name="fixed_113" file="assets/lift_fixed_113.stl" />
+    <mesh name="fixed_114" file="assets/lift_fixed_114.stl" />
+    <mesh name="fixed_115" file="assets/lift_fixed_115.stl" />
+    <mesh name="fixed_116" file="assets/lift_fixed_116.stl" />
+    <mesh name="fixed_117" file="assets/lift_fixed_117.stl" />
+    <mesh name="fixed_118" file="assets/lift_fixed_118.stl" />
+    <mesh name="fixed_119" file="assets/lift_fixed_119.stl" />
+    <mesh name="fixed_120" file="assets/lift_fixed_120.stl" />
+    <mesh name="fixed_121" file="assets/lift_fixed_121.stl" />
+    <mesh name="fixed_122" file="assets/lift_fixed_122.stl" />
+    <mesh name="fixed_123" file="assets/lift_fixed_123.stl" />
+    <mesh name="fixed_124" file="assets/lift_fixed_124.stl" />
+    <mesh name="fixed_125" file="assets/lift_fixed_125.stl" />
+    <mesh name="fixed_126" file="assets/lift_fixed_126.stl" />
+    <mesh name="fixed_127" file="assets/lift_fixed_127.stl" />
+    <mesh name="fixed_128" file="assets/lift_fixed_128.stl" />
+    <mesh name="fixed_129" file="assets/lift_fixed_129.stl" />
+    <mesh name="fixed_130" file="assets/lift_fixed_130.stl" />
+    <mesh name="fixed_131" file="assets/lift_fixed_131.stl" />
+    <mesh name="fixed_132" file="assets/lift_fixed_132.stl" />
+    <mesh name="fixed_133" file="assets/lift_fixed_133.stl" />
+    <mesh name="fixed_134" file="assets/lift_fixed_134.stl" />
+    <mesh name="fixed_135" file="assets/lift_fixed_135.stl" />
+    <mesh name="fixed_136" file="assets/lift_fixed_136.stl" />
+    <mesh name="fixed_137" file="assets/lift_fixed_137.stl" />
+    <mesh name="fixed_138" file="assets/lift_fixed_138.stl" />
+    <mesh name="fixed_139" file="assets/lift_fixed_139.stl" />
+    <mesh name="fixed_140" file="assets/lift_fixed_140.stl" />
+    <mesh name="fixed_141" file="assets/lift_fixed_141.stl" />
+    <mesh name="fixed_142" file="assets/lift_fixed_142.stl" />
+    <mesh name="fixed_143" file="assets/lift_fixed_143.stl" />
+    <mesh name="fixed_144" file="assets/lift_fixed_144.stl" />
+    <mesh name="fixed_145" file="assets/lift_fixed_145.stl" />
+    <mesh name="fixed_146" file="assets/lift_fixed_146.stl" />
+    <mesh name="fixed_147" file="assets/lift_fixed_147.stl" />
+    <mesh name="fixed_148" file="assets/lift_fixed_148.stl" />
+    <mesh name="fixed_149" file="assets/lift_fixed_149.stl" />
+    <mesh name="fixed_150" file="assets/lift_fixed_150.stl" />
+    <mesh name="fixed_151" file="assets/lift_fixed_151.stl" />
+    <mesh name="fixed_152" file="assets/lift_fixed_152.stl" />
+    <mesh name="fixed_153" file="assets/lift_fixed_153.stl" />
+    <mesh name="fixed_154" file="assets/lift_fixed_154.stl" />
+    <mesh name="fixed_155" file="assets/lift_fixed_155.stl" />
+    <mesh name="fixed_156" file="assets/lift_fixed_156.stl" />
+    <mesh name="fixed_157" file="assets/lift_fixed_157.stl" />
+    <mesh name="fixed_158" file="assets/lift_fixed_158.stl" />
+    <mesh name="fixed_159" file="assets/lift_fixed_159.stl" />
+    <mesh name="fixed_160" file="assets/lift_fixed_160.stl" />
+    <mesh name="fixed_161" file="assets/lift_fixed_161.stl" />
+    <mesh name="fixed_162" file="assets/lift_fixed_162.stl" />
+    <mesh name="fixed_163" file="assets/lift_fixed_163.stl" />
+    <mesh name="fixed_164" file="assets/lift_fixed_164.stl" />
+    <mesh name="fixed_165" file="assets/lift_fixed_165.stl" />
+    <mesh name="fixed_166" file="assets/lift_fixed_166.stl" />
+    <mesh name="fixed_167" file="assets/lift_fixed_167.stl" />
+    <mesh name="fixed_168" file="assets/lift_fixed_168.stl" />
+    <mesh name="fixed_169" file="assets/lift_fixed_169.stl" />
+    <mesh name="fixed_170" file="assets/lift_fixed_170.stl" />
+    <mesh name="fixed_171" file="assets/lift_fixed_171.stl" />
+    <mesh name="fixed_172" file="assets/lift_fixed_172.stl" />
+    <mesh name="fixed_173" file="assets/lift_fixed_173.stl" />
+    <mesh name="fixed_174" file="assets/lift_fixed_174.stl" />
+    <mesh name="fixed_175" file="assets/lift_fixed_175.stl" />
+    <mesh name="fixed_176" file="assets/lift_fixed_176.stl" />
+    <mesh name="fixed_177" file="assets/lift_fixed_177.stl" />
+    <mesh name="fixed_178" file="assets/lift_fixed_178.stl" />
+    <mesh name="fixed_179" file="assets/lift_fixed_179.stl" />
+    <mesh name="fixed_180" file="assets/lift_fixed_180.stl" />
+    <mesh name="fixed_181" file="assets/lift_fixed_181.stl" />
+    <mesh name="fixed_182" file="assets/lift_fixed_182.stl" />
+    <mesh name="fixed_183" file="assets/lift_fixed_183.stl" />
+    <mesh name="fixed_184" file="assets/lift_fixed_184.stl" />
+    <mesh name="fixed_185" file="assets/lift_fixed_185.stl" />
+    <mesh name="fixed_186" file="assets/lift_fixed_186.stl" />
+    <mesh name="fixed_187" file="assets/lift_fixed_187.stl" />
+    <mesh name="fixed_188" file="assets/lift_fixed_188.stl" />
+    <mesh name="fixed_189" file="assets/lift_fixed_189.stl" />
+    <mesh name="fixed_190" file="assets/lift_fixed_190.stl" />
+    <mesh name="fixed_191" file="assets/lift_fixed_191.stl" />
+    <mesh name="fixed_192" file="assets/lift_fixed_192.stl" />
+    <mesh name="fixed_193" file="assets/lift_fixed_193.stl" />
+    <mesh name="fixed_194" file="assets/lift_fixed_194.stl" />
+    <mesh name="fixed_195" file="assets/lift_fixed_195.stl" />
+    <mesh name="fixed_196" file="assets/lift_fixed_196.stl" />
+    <mesh name="fixed_197" file="assets/lift_fixed_197.stl" />
+    <mesh name="fixed_198" file="assets/lift_fixed_198.stl" />
+    <mesh name="fixed_199" file="assets/lift_fixed_199.stl" />
+    <mesh name="fixed_200" file="assets/lift_fixed_200.stl" />
+    <mesh name="fixed_201" file="assets/lift_fixed_201.stl" />
+    <mesh name="fixed_202" file="assets/lift_fixed_202.stl" />
+    <mesh name="fixed_203" file="assets/lift_fixed_203.stl" />
+    <mesh name="fixed_204" file="assets/lift_fixed_204.stl" />
+    <mesh name="fixed_205" file="assets/lift_fixed_205.stl" />
+    <mesh name="fixed_206" file="assets/lift_fixed_206.stl" />
+    <mesh name="fixed_207" file="assets/lift_fixed_207.stl" />
+    <mesh name="fixed_208" file="assets/lift_fixed_208.stl" />
+    <mesh name="fixed_209" file="assets/lift_fixed_209.stl" />
+    <mesh name="fixed_210" file="assets/lift_fixed_210.stl" />
+    <mesh name="fixed_211" file="assets/lift_fixed_211.stl" />
+    <mesh name="fixed_212" file="assets/lift_fixed_212.stl" />
+    <mesh name="fixed_213" file="assets/lift_fixed_213.stl" />
+    <mesh name="fixed_214" file="assets/lift_fixed_214.stl" />
+    <mesh name="fixed_215" file="assets/lift_fixed_215.stl" />
+    <mesh name="fixed_216" file="assets/lift_fixed_216.stl" />
+    <mesh name="fixed_217" file="assets/lift_fixed_217.stl" />
+    <mesh name="fixed_218" file="assets/lift_fixed_218.stl" />
+    <mesh name="fixed_219" file="assets/lift_fixed_219.stl" />
+    <mesh name="fixed_220" file="assets/lift_fixed_220.stl" />
+    <mesh name="fixed_221" file="assets/lift_fixed_221.stl" />
+    <mesh name="fixed_222" file="assets/lift_fixed_222.stl" />
+    <mesh name="fixed_223" file="assets/lift_fixed_223.stl" />
+    <mesh name="fixed_224" file="assets/lift_fixed_224.stl" />
+    <mesh name="fixed_225" file="assets/lift_fixed_225.stl" />
+    <mesh name="fixed_226" file="assets/lift_fixed_226.stl" />
+    <mesh name="fixed_227" file="assets/lift_fixed_227.stl" />
+    <mesh name="fixed_228" file="assets/lift_fixed_228.stl" />
+    <mesh name="fixed_229" file="assets/lift_fixed_229.stl" />
+    <mesh name="fixed_230" file="assets/lift_fixed_230.stl" />
+    <mesh name="fixed_231" file="assets/lift_fixed_231.stl" />
+    <mesh name="fixed_232" file="assets/lift_fixed_232.stl" />
+    <mesh name="fixed_233" file="assets/lift_fixed_233.stl" />
+    <mesh name="fixed_234" file="assets/lift_fixed_234.stl" />
+    <mesh name="fixed_235" file="assets/lift_fixed_235.stl" />
+    <mesh name="fixed_236" file="assets/lift_fixed_236.stl" />
+    <mesh name="temi_base_link_body_mat1" file="assets/latest_temi_temi_base_link_body_mat1.obj" />
+    <mesh name="temi_base_link_body_mat2" file="assets/latest_temi_temi_base_link_body_mat2.obj" />
+    <mesh name="temi_base_link_charge_mat" file="assets/latest_temi_temi_base_link_charge_mat.obj" />
+    <mesh name="temi_left_wheel_tire_mat1" file="assets/latest_temi_temi_left_wheel_tire_mat1.obj" />
+    <mesh name="temi_left_wheel_tire_mat2" file="assets/latest_temi_temi_left_wheel_tire_mat2.obj" />
+    <mesh name="temi_right_wheel_tire_mat1" file="assets/latest_temi_temi_right_wheel_tire_mat1.obj" />
+    <mesh name="temi_right_wheel_tire_mat2" file="assets/latest_temi_temi_right_wheel_tire_mat2.obj" />
+    <mesh name="temi_caster1_caster1_mat1" file="assets/latest_temi_temi_caster1_caster1_mat1.obj" />
+    <mesh name="temi_caster1_caster1_mat2" file="assets/latest_temi_temi_caster1_caster1_mat2.obj" />
+    <mesh name="temi_caster_wheel1_t1" file="assets/latest_temi_temi_caster_wheel1_t1.obj" />
+    <mesh name="temi_caster_wheel1_t2" file="assets/latest_temi_temi_caster_wheel1_t2.obj" />
+    <mesh name="temi_caster2_caster2_mat1" file="assets/latest_temi_temi_caster2_caster2_mat1.obj" />
+    <mesh name="temi_caster2_caster2_mat2" file="assets/latest_temi_temi_caster2_caster2_mat2.obj" />
+    <mesh name="temi_caster_wheel2_t1" file="assets/latest_temi_temi_caster_wheel2_t1.obj" />
+    <mesh name="temi_caster_wheel2_t2" file="assets/latest_temi_temi_caster_wheel2_t2.obj" />
+    <mesh name="temi_caster3_caster3_mat1" file="assets/latest_temi_temi_caster3_caster3_mat1.obj" />
+    <mesh name="temi_caster3_caster3_mat2" file="assets/latest_temi_temi_caster3_caster3_mat2.obj" />
+    <mesh name="temi_caster_wheel3_t1" file="assets/latest_temi_temi_caster_wheel3_t1.obj" />
+    <mesh name="temi_caster_wheel3_t2" file="assets/latest_temi_temi_caster_wheel3_t2.obj" />
+    <mesh name="temi_caster4_caster4_mat1" file="assets/latest_temi_temi_caster4_caster4_mat1.obj" />
+    <mesh name="temi_caster4_caster4_mat2" file="assets/latest_temi_temi_caster4_caster4_mat2.obj" />
+    <mesh name="temi_caster_wheel4_t1" file="assets/latest_temi_temi_caster_wheel4_t1.obj" />
+    <mesh name="temi_caster_wheel4_t2" file="assets/latest_temi_temi_caster_wheel4_t2.obj" />
+    <mesh name="rack_shell_60" file="assets/latest_temi_rack_shell_60.obj" />
+    <mesh name="rack_shell_61" file="assets/latest_temi_rack_shell_61.obj" />
+    <mesh name="rack_shell_66" file="assets/latest_temi_rack_shell_66.obj" />
+    <mesh name="rack_shell_67" file="assets/latest_temi_rack_shell_67.obj" />
+    <mesh name="rack_shell_69" file="assets/latest_temi_rack_shell_69.obj" />
+    <mesh name="rack_shell_70" file="assets/latest_temi_rack_shell_70.obj" />
+    <mesh name="rack_shell_71" file="assets/latest_temi_rack_shell_71.obj" />
+    <mesh name="rack_shell_72" file="assets/latest_temi_rack_shell_72.obj" />
+    <mesh name="rack_shell_116" file="assets/latest_temi_rack_shell_116.obj" />
+    <mesh name="rack_shell_117" file="assets/latest_temi_rack_shell_117.obj" />
+    <mesh name="rack_shell_118" file="assets/latest_temi_rack_shell_118.obj" />
+    <mesh name="rack_shell_119" file="assets/latest_temi_rack_shell_119.obj" />
+    <mesh name="rack_shell_120" file="assets/latest_temi_rack_shell_120.obj" />
+    <mesh name="rack_shell_121" file="assets/latest_temi_rack_shell_121.obj" />
+    <mesh name="rack_shell_122" file="assets/latest_temi_rack_shell_122.obj" />
+    <mesh name="rack_shell_123" file="assets/latest_temi_rack_shell_123.obj" />
+    <mesh name="rack_shell_124" file="assets/latest_temi_rack_shell_124.obj" />
+    <mesh name="rack_shell_125" file="assets/latest_temi_rack_shell_125.obj" />
+    <mesh name="rack_shell_126" file="assets/latest_temi_rack_shell_126.obj" />
+    <mesh name="rack_shell_127" file="assets/latest_temi_rack_shell_127.obj" />
+    <mesh name="rack_shell_128" file="assets/latest_temi_rack_shell_128.obj" />
+    <mesh name="rack_shell_129" file="assets/latest_temi_rack_shell_129.obj" />
+    <mesh name="rack_shell_130" file="assets/latest_temi_rack_shell_130.obj" />
+    <mesh name="rack_shell_131" file="assets/latest_temi_rack_shell_131.obj" />
+    <mesh name="base_lidar_step_1" file="assets/latest_temi_base_lidar_step_1.obj" />
+    <mesh name="base_lidar_step_2" file="assets/latest_temi_base_lidar_step_2.obj" />
+    <mesh name="base_lidar_step_78" file="assets/latest_temi_base_lidar_step_78.obj" />
+    <mesh name="base_recess_collision_00" file="assets/latest_temi_base_recess_collision_00.obj" />
+    <mesh name="base_recess_collision_01" file="assets/latest_temi_base_recess_collision_01.obj" />
+    <mesh name="base_recess_collision_02" file="assets/latest_temi_base_recess_collision_02.obj" />
+    <mesh name="base_recess_collision_03" file="assets/latest_temi_base_recess_collision_03.obj" />
+    <mesh name="base_recess_collision_04" file="assets/latest_temi_base_recess_collision_04.obj" />
+    <mesh name="base_recess_collision_05" file="assets/latest_temi_base_recess_collision_05.obj" />
+    <mesh name="base_recess_collision_06" file="assets/latest_temi_base_recess_collision_06.obj" />
+    <mesh name="base_recess_collision_07" file="assets/latest_temi_base_recess_collision_07.obj" />
+    <mesh name="base_recess_collision_08" file="assets/latest_temi_base_recess_collision_08.obj" />
+    <mesh name="base_recess_collision_09" file="assets/latest_temi_base_recess_collision_09.obj" />
+    <mesh name="base_recess_collision_10" file="assets/latest_temi_base_recess_collision_10.obj" />
+    <mesh name="base_recess_collision_11" file="assets/latest_temi_base_recess_collision_11.obj" />
+    <mesh name="base_recess_collision_12" file="assets/latest_temi_base_recess_collision_12.obj" />
+    <mesh name="base_recess_collision_13" file="assets/latest_temi_base_recess_collision_13.obj" />
+    <mesh name="base_recess_collision_14" file="assets/latest_temi_base_recess_collision_14.obj" />
+    <mesh name="base_recess_collision_15" file="assets/latest_temi_base_recess_collision_15.obj" />
+    <mesh name="base_recess_collision_16" file="assets/latest_temi_base_recess_collision_16.obj" />
+    <mesh name="base_recess_collision_17" file="assets/latest_temi_base_recess_collision_17.obj" />
+    <mesh name="base_recess_collision_18" file="assets/latest_temi_base_recess_collision_18.obj" />
+    <mesh name="base_recess_collision_19" file="assets/latest_temi_base_recess_collision_19.obj" />
+    <mesh name="base_recess_collision_20" file="assets/latest_temi_base_recess_collision_20.obj" />
+    <mesh name="base_recess_collision_21" file="assets/latest_temi_base_recess_collision_21.obj" />
+    <mesh name="base_recess_collision_22" file="assets/latest_temi_base_recess_collision_22.obj" />
+    <mesh name="base_recess_collision_23" file="assets/latest_temi_base_recess_collision_23.obj" />
+    <mesh name="base_recess_collision_24" file="assets/latest_temi_base_recess_collision_24.obj" />
+    <mesh name="base_recess_collision_25" file="assets/latest_temi_base_recess_collision_25.obj" />
+    <mesh name="base_recess_collision_26" file="assets/latest_temi_base_recess_collision_26.obj" />
+    <mesh name="base_recess_collision_27" file="assets/latest_temi_base_recess_collision_27.obj" />
+    <mesh name="base_recess_collision_28" file="assets/latest_temi_base_recess_collision_28.obj" />
+    <mesh name="base_recess_collision_29" file="assets/latest_temi_base_recess_collision_29.obj" />
+    <mesh name="base_recess_collision_30" file="assets/latest_temi_base_recess_collision_30.obj" />
+    <mesh name="base_recess_collision_31" file="assets/latest_temi_base_recess_collision_31.obj" />
+    <mesh name="base_recess_collision_32" file="assets/latest_temi_base_recess_collision_32.obj" />
+    <mesh name="base_recess_collision_33" file="assets/latest_temi_base_recess_collision_33.obj" />
+    <mesh name="base_recess_collision_34" file="assets/latest_temi_base_recess_collision_34.obj" />
+    <mesh name="base_recess_collision_35" file="assets/latest_temi_base_recess_collision_35.obj" />
+    <mesh name="base_recess_collision_36" file="assets/latest_temi_base_recess_collision_36.obj" />
+    <mesh name="base_recess_collision_37" file="assets/latest_temi_base_recess_collision_37.obj" />
+    <mesh name="base_recess_collision_38" file="assets/latest_temi_base_recess_collision_38.obj" />
+    <mesh name="base_recess_collision_39" file="assets/latest_temi_base_recess_collision_39.obj" />
+    <mesh name="base_recess_collision_40" file="assets/latest_temi_base_recess_collision_40.obj" />
+    <mesh name="base_recess_collision_41" file="assets/latest_temi_base_recess_collision_41.obj" />
+    <mesh name="base_recess_collision_42" file="assets/latest_temi_base_recess_collision_42.obj" />
+    <mesh name="base_recess_collision_43" file="assets/latest_temi_base_recess_collision_43.obj" />
+    <mesh name="base_recess_collision_44" file="assets/latest_temi_base_recess_collision_44.obj" />
+    <mesh name="base_recess_collision_45" file="assets/latest_temi_base_recess_collision_45.obj" />
+    <mesh name="base_recess_collision_46" file="assets/latest_temi_base_recess_collision_46.obj" />
+    <mesh name="base_recess_collision_47" file="assets/latest_temi_base_recess_collision_47.obj" />
+    <mesh name="temi_base_link_lidar_mat" file="assets/latest_temi_temi_base_link_lidar_mat.obj" />
+    <mesh name="legacy_lidar_black" file="assets/latest_temi_legacy_lidar_black.obj" />
+    <material name="unfinished_metal_gray" rgba=".38 .38 .38 1" specular=".9" shininess=".8" reflectance=".18" />
+    <material name="equipment_dark_gray" rgba=".18 .19 .20 1" specular=".65" shininess=".6" reflectance=".1" />
+    <material name="button_deep_red" rgba=".38 .018 .025 1" specular=".55" shininess=".6" reflectance=".05" />
+    <mesh name="emergency_button_base" file="assets/emergency_button_base.stl" />
+    <mesh name="emergency_button_cap" file="assets/emergency_button_cap.stl" />
+    <mesh name="official_d405_wrist_base" file="assets/official_d405_wrist_base.stl" scale=".001 .001 .001" />
+    <mesh name="official_d405_support" file="assets/official_d405_support.stl" scale=".001 .001 .001" />
+    <mesh name="d405_body" file="assets/d405_body.stl" scale=".001 .001 .001" />
+    <mesh name="d405_window" file="assets/d405_window.stl" scale=".001 .001 .001" />
+    <mesh name="d455_body" file="assets/d455_body.stl" scale=".001 .001 .001" />
+    <mesh name="d455_window" file="assets/d455_window.stl" scale=".001 .001 .001" />
+    <mesh name="left_hand_hardware_without_rail" file="assets/left_hand_hardware_without_rail.stl" scale=".001 .001 .001" />
+    <mesh name="right_hand_hardware_without_rail" file="assets/right_hand_hardware_without_rail.stl" scale=".001 .001 .001" />
+    <mesh name="d455_supplied_mount" file="assets/d455_supplied_mount.stl" scale=".001 .001 .001" />
+    <mesh name="d455_companion_base" file="assets/d455_companion_base.stl" scale=".001 .001 .001" />
+    <mesh name="d455_m5x25_pivot" file="assets/d455_m5x25_pivot.stl" scale=".001 .001 .001" />
+    <mesh name="d455_m5_washer" file="assets/d455_m5_washer.stl" scale=".001 .001 .001" />
+    <mesh name="d455_m5_hex_nut" file="assets/d455_m5_hex_nut.stl" scale=".001 .001 .001" />
+    <mesh name="d455_m5x12_column_bolt" file="assets/d455_m5x12_column_bolt.stl" scale=".001 .001 .001" />
+    <mesh name="d455_m5_slot_nut" file="assets/d455_m5_slot_nut.stl" scale=".001 .001 .001" />
+    <mesh name="fov_central_d455_depth" file="assets/fov_central_d455_depth.obj" />
+    <mesh name="fov_central_d455_rgb" file="assets/fov_central_d455_rgb.obj" />
+    <mesh name="fov_left_d405_depth" file="assets/fov_left_d405_depth.obj" />
+    <mesh name="fov_right_d405_depth" file="assets/fov_right_d405_depth.obj" />
+  </asset>
+  <visual>
+    <global offwidth="1200" offheight="900" azimuth="135" elevation="-18" />
+    <headlight ambient=".48 .48 .48" diffuse=".65 .65 .65" specular=".6 .6 .6" />
+  </visual>
+  <worldbody>
+    <light pos="0 -1 2" dir="0 0 -1" directional="true" castshadow="false" specular=".8 .8 .8" />
+    <geom name="floor" type="plane" size="2 2 .05" rgba=".85 .87 .89 1" contype="1" conaffinity="1" group="2" />
+    <body name="temi_base_link" pos="0 0 0.212">
+      <inertial pos="-0.047403 -2.1745E-07 -0.073434" mass="20.0" fullinertia="0.12588 0.11673 0.20038 -2.159E-09 -0.0015549 -3.2347E-08" />
+      <freejoint name="temi_root" />
+      <geom name="temi_base_link_body_mat1" type="mesh" mesh="temi_base_link_body_mat1" pos="0 0 0" euler="0 0 0" rgba="0.07227138 0.07227192 0.07227188 1" contype="0" conaffinity="0" group="2" />
+      <geom name="temi_base_link_body_mat2" type="mesh" mesh="temi_base_link_body_mat2" pos="0 0 0" euler="0 0 1.5708" rgba="0.01523112 0.01523115 0.01523115 1" contype="0" conaffinity="0" group="2" />
+      <geom name="temi_base_link_charge_mat" type="mesh" mesh="temi_base_link_charge_mat" pos="0 0 0" euler="0 0 1.5708" rgba="0.6724395 0.428691 0.03688956 1" contype="0" conaffinity="0" group="2" />
+      <geom name="temi_base_link_collision" type="cylinder" pos="-.046541 0 -.09025" euler="0 0 0" group="3" size=".25 .07375" />
+      <body name="temi_left_wheel" pos="-0.046541 0.24001 -0.137" euler="-1.5708 0 0">
+        <joint name="temi_left_wheel_joint" type="hinge" axis="0 0 1" damping="0.05" />
+        <inertial pos="-6.20991822425365E-06 -1.26580546753324E-06 -0.042680510734983" mass="1.0" fullinertia="0.00146667682305503 0.00146664212913099 0.00233790089831284 7.37844193240409E-09 -3.17988609988752E-07 -6.48175558201162E-08" />
+        <geom name="temi_left_wheel_tire_mat1" type="mesh" mesh="temi_left_wheel_tire_mat1" pos="0 0 0" euler="0 0 0" rgba="0.009133999 0.009134066 0.009134062 1" contype="0" conaffinity="0" group="2" />
+        <geom name="temi_left_wheel_tire_mat2" type="mesh" mesh="temi_left_wheel_tire_mat2" pos="0 0 0" euler="0 0 0" rgba="0.8069471 0.806953 0.8069527 1" contype="0" conaffinity="0" group="2" />
+        <geom name="temi_left_wheel_collision" type="cylinder" pos="0 0 -0.0465" euler="0 0 0" group="3" size="0.075 0.019" friction="0.9 0.001 0.0001" condim="3" />
+      </body>
+      <body name="temi_right_wheel" pos="-0.046541 -0.24001 -0.137" euler="-1.5708 0 0">
+        <joint name="temi_right_wheel_joint" type="hinge" axis="0 0 1" damping="0.05" />
+        <inertial pos="6.09863843140102E-06 -1.72393651758432E-06 0.042680510734983" mass="1.0" fullinertia="0.00146667553736803 0.00146664341481799 0.00233790089831284 -9.86883688392541E-09 -3.12290353526596E-07 8.82768753367842E-08" />
+        <geom name="temi_right_wheel_tire_mat1" type="mesh" mesh="temi_right_wheel_tire_mat1" pos="0 0 0" euler="0 0 0" rgba="0.009133999 0.009134066 0.009134062 1" contype="0" conaffinity="0" group="2" />
+        <geom name="temi_right_wheel_tire_mat2" type="mesh" mesh="temi_right_wheel_tire_mat2" pos="0 0 0" euler="0 0 0" rgba="0.8069471 0.806953 0.8069527 1" contype="0" conaffinity="0" group="2" />
+        <geom name="temi_right_wheel_collision" type="cylinder" pos="0 0 0.0465" euler="0 0 0" group="3" size="0.075 0.019" friction="0.9 0.001 0.0001" condim="3" />
+      </body>
+      <body name="temi_caster1" pos="0.11196 0.082 -0.12409" euler="0 0 0">
+        <joint name="temi_caster1_joint" type="hinge" axis="0 0 1" damping="0.002" />
+        <inertial pos="0.0106393444172497 0.00159111447016315 -0.0175908051661757" mass="0.1" fullinertia="2.31805713109024E-05 1.82234043340742E-05 2.58624414963173E-05 7.58387513036368E-07 2.67928456244996E-06 4.00708677266358E-07" />
+        <geom name="temi_caster1_caster1_mat1" type="mesh" mesh="temi_caster1_caster1_mat1" pos="0 0 0" euler="0 0 1.5708" rgba="0.003035211 0.01298303 0.05126948 1" contype="0" conaffinity="0" group="2" />
+        <geom name="temi_caster1_caster1_mat2" type="mesh" mesh="temi_caster1_caster1_mat2" pos="0 0 0" euler="0 0 1.5708" rgba="1 1 1 1" contype="0" conaffinity="0" group="2" />
+        <body name="temi_caster_wheel1" pos="0.026347 0 -0.05041" euler="-1.5708 0 0">
+          <joint name="temi_caster_wheel1_joint" type="hinge" axis="0 0 1" damping="0.002" />
+          <inertial pos="0 3.46944695195361E-18 -1.38777878078145E-17" mass="0.25" fullinertia="0.000114958772499591 0.000114288574965659 0.000144251361991205 -6.10972299874094E-22 -4.48118131459083E-06 2.18267600778331E-20" />
+          <geom name="temi_caster_wheel1_t1" type="mesh" mesh="temi_caster_wheel1_t1" pos="0 0 0" euler="0 0 0" rgba="0.7156889 0.7156942 0.715694 1" contype="0" conaffinity="0" group="2" />
+          <geom name="temi_caster_wheel1_t2" type="mesh" mesh="temi_caster_wheel1_t2" pos="0 0 0" euler="0 0 0" rgba="0 0 0 1" contype="0" conaffinity="0" group="2" />
+          <geom name="temi_caster_wheel1_collision" type="cylinder" pos="0 0 0" euler="0 0 0" group="3" size="0.0375 0.02525" friction="0.9 0.001 0.0001" condim="3" />
+        </body>
+      </body>
+      <body name="temi_caster2" pos="0.11196 -0.082 -0.12409" euler="0 0 0">
+        <joint name="temi_caster2_joint" type="hinge" axis="0 0 1" damping="0.002" />
+        <inertial pos="0.0107575300575096 -5.17709611923683E-05 -0.0175908040715218" mass="0.1" fullinertia="2.32938816147789E-05 1.81100976415211E-05 2.58624459640763E-05 -2.48667018705181E-08 2.70905360138889E-06 -1.30160424045607E-08" />
+        <geom name="temi_caster2_caster2_mat1" type="mesh" mesh="temi_caster2_caster2_mat1" pos="0 0 0" euler="0 0 1.5708" rgba="0.003035211 0.01298303 0.05126948 1" contype="0" conaffinity="0" group="2" />
+        <geom name="temi_caster2_caster2_mat2" type="mesh" mesh="temi_caster2_caster2_mat2" pos="0 0 0" euler="0 0 1.5708" rgba="1 1 1 1" contype="0" conaffinity="0" group="2" />
+        <body name="temi_caster_wheel2" pos="0.02664 -0.000128 -0.05041" euler="-1.5708 0 0">
+          <joint name="temi_caster_wheel2_joint" type="hinge" axis="0 0 1" damping="0.002" />
+          <inertial pos="1.73472347597681E-18 -3.46944695195361E-18 1.38777878078145E-17" mass="0.25" fullinertia="0.000114289282176818 0.000114288574965659 0.000144920852313978 9.82515103152288E-22 1.47185217893875E-07 7.02923156964168E-21" />
+          <geom name="temi_caster_wheel2_t1" type="mesh" mesh="temi_caster_wheel2_t1" pos="0 0 0" euler="0 0 0" rgba="0.7156889 0.7156942 0.715694 1" contype="0" conaffinity="0" group="2" />
+          <geom name="temi_caster_wheel2_t2" type="mesh" mesh="temi_caster_wheel2_t2" pos="0 0 0" euler="0 0 0" rgba="0 0 0 1" contype="0" conaffinity="0" group="2" />
+          <geom name="temi_caster_wheel2_collision" type="cylinder" pos="0 0 0" euler="0 0 0" group="3" size="0.0375 0.02525" friction="0.9 0.001 0.0001" condim="3" />
+        </body>
+      </body>
+      <body name="temi_caster3" pos="-0.21654 0.09 -0.12409" euler="0 0 0">
+        <joint name="temi_caster3_joint" type="hinge" axis="0 0 1" damping="0.002" />
+        <inertial pos="0.0106667095006449 0.00139591617936836 -0.0175908050174348" mass="0.1" fullinertia="2.32066926091431E-05 1.81972835689259E-05 2.58624421149E-05 6.67069891715765E-07 2.68617666929811E-06 3.51552347040997E-07" />
+        <geom name="temi_caster3_caster3_mat1" type="mesh" mesh="temi_caster3_caster3_mat1" pos="0 0 0" euler="0 0 1.5708" rgba="0.003035211 0.01298303 0.05126948 1" contype="0" conaffinity="0" group="2" />
+        <geom name="temi_caster3_caster3_mat2" type="mesh" mesh="temi_caster3_caster3_mat2" pos="0 0 0" euler="0 0 1.5708" rgba="1 1 1 1" contype="0" conaffinity="0" group="2" />
+        <body name="temi_caster_wheel3" pos="0.026415 0 -0.05041" euler="-1.5708 0 0">
+          <joint name="temi_caster_wheel3_joint" type="hinge" axis="0 0 1" damping="0.002" />
+          <inertial pos="5.55111512312578E-17 -3.46944695195361E-18 -2.77555756156289E-17" mass="0.25" fullinertia="0.000114804426899414 0.000114288574965659 0.000144405707591382 1.54682276359169E-21 -3.94157089294789E-06 -6.74196007742879E-21" />
+          <geom name="temi_caster_wheel3_t1" type="mesh" mesh="temi_caster_wheel3_t1" pos="0 0 0" euler="0 0 0" rgba="0.7156889 0.7156942 0.715694 1" contype="0" conaffinity="0" group="2" />
+          <geom name="temi_caster_wheel3_t2" type="mesh" mesh="temi_caster_wheel3_t2" pos="0 0 0" euler="0 0 0" rgba="0 0 0 1" contype="0" conaffinity="0" group="2" />
+          <geom name="temi_caster_wheel3_collision" type="cylinder" pos="0 0 0" euler="0 0 0" group="3" size="0.0375 0.02525" friction="0.9 0.001 0.0001" condim="3" />
+        </body>
+      </body>
+      <body name="temi_caster4" pos="-0.21654 -0.09 -0.12409" euler="0 0 0">
+        <joint name="temi_caster4_joint" type="hinge" axis="0 0 1" damping="0.002" />
+        <inertial pos="0.0106371143465555 0.00160595606633417 -0.017590805177566" mass="0.1" fullinertia="2.31784455789792E-05 1.82255300241984E-05 2.586244144862E-05 7.65300375783641E-07 2.67872290675929E-06 4.04446200891216E-07" />
+        <geom name="temi_caster4_caster4_mat1" type="mesh" mesh="temi_caster4_caster4_mat1" pos="0 0 0" euler="0 0 1.5708" rgba="0.003035211 0.01298303 0.05126948 1" contype="0" conaffinity="0" group="2" />
+        <geom name="temi_caster4_caster4_mat2" type="mesh" mesh="temi_caster4_caster4_mat2" pos="0 0 0" euler="0 0 1.5708" rgba="1 1 1 1" contype="0" conaffinity="0" group="2" />
+        <body name="temi_caster_wheel4" pos="0.026342 0 -0.05041" euler="-1.5708 0 0">
+          <joint name="temi_caster_wheel4_joint" type="hinge" axis="0 0 1" damping="0.002" />
+          <inertial pos="5.55111512312578E-17 -3.46944695195361E-18 0" mass="0.25" fullinertia="0.000114971333079281 0.000114288574965659 0.000144238801411515 7.48801497007555E-21 -4.52203052961007E-06 -5.2941452681503E-21" />
+          <geom name="temi_caster_wheel4_t1" type="mesh" mesh="temi_caster_wheel4_t1" pos="0 0 0" euler="0 0 0" rgba="0.7156889 0.7156942 0.715694 1" contype="0" conaffinity="0" group="2" />
+          <geom name="temi_caster_wheel4_t2" type="mesh" mesh="temi_caster_wheel4_t2" pos="0 0 0" euler="0 0 0" rgba="0 0 0 1" contype="0" conaffinity="0" group="2" />
+          <geom name="temi_caster_wheel4_collision" type="cylinder" pos="0 0 0" euler="0 0 0" group="3" size="0.0375 0.02525" friction="0.9 0.001 0.0001" condim="3" />
+        </body>
+      </body>
+      <body name="temi_upper_rack" pos="0 0 0">
+        <inertial pos="-0.04832991080357512 -0.00316124008450902 0.04570669129495923" mass="4.450572015206847" fullinertia="0.10265465578877109 0.09581033787780957 0.18267512103475061 0.00040926392807864165 6.587567485640642e-05 0.00046055766125673427" />
+        <geom name="rack_shell_60_visual" type="mesh" mesh="rack_shell_60" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_61_visual" type="mesh" mesh="rack_shell_61" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_66_visual" type="mesh" mesh="rack_shell_66" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_67_visual" type="mesh" mesh="rack_shell_67" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_69_visual" type="mesh" mesh="rack_shell_69" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_70_visual" type="mesh" mesh="rack_shell_70" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_71_visual" type="mesh" mesh="rack_shell_71" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_72_visual" type="mesh" mesh="rack_shell_72" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_116_visual" type="mesh" mesh="rack_shell_116" rgba="0.18 0.20 0.23 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_117_visual" type="mesh" mesh="rack_shell_117" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_118_visual" type="mesh" mesh="rack_shell_118" rgba="0.18 0.20 0.23 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_119_visual" type="mesh" mesh="rack_shell_119" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_120_visual" type="mesh" mesh="rack_shell_120" rgba="0.18 0.20 0.23 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_121_visual" type="mesh" mesh="rack_shell_121" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_122_visual" type="mesh" mesh="rack_shell_122" rgba="0.18 0.20 0.23 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_123_visual" type="mesh" mesh="rack_shell_123" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_124_visual" type="mesh" mesh="rack_shell_124" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_125_visual" type="mesh" mesh="rack_shell_125" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_126_visual" type="mesh" mesh="rack_shell_126" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_127_visual" type="mesh" mesh="rack_shell_127" contype="0" conaffinity="0" group="2" density="0" material="unfinished_metal_gray" />
+        <geom name="rack_shell_128_visual" type="mesh" mesh="rack_shell_128" rgba="0.18 0.20 0.23 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_129_visual" type="mesh" mesh="rack_shell_129" rgba="0.18 0.20 0.23 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_130_visual" type="mesh" mesh="rack_shell_130" rgba="0.18 0.20 0.23 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_shell_131_visual" type="mesh" mesh="rack_shell_131" rgba="0.18 0.20 0.23 1" contype="0" conaffinity="0" group="2" density="0" />
+        <geom name="rack_rim_collision_00" type="box" pos="0.196459 0.0 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 0.0" />
+        <geom name="rack_rim_collision_01" type="box" pos="0.19178982313798498 0.047406948249919166 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 0.19634954084936207" />
+        <geom name="rack_rim_collision_02" type="box" pos="0.17796172640024266 0.09299207406471681 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 0.39269908169872414" />
+        <geom name="rack_rim_collision_03" type="box" pos="0.15550611578951848 0.13500356662376334 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 0.5890486225480862" />
+        <geom name="rack_rim_collision_04" type="box" pos="0.12528594782833105 0.17182694782833102 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 0.7853981633974483" />
+        <geom name="rack_rim_collision_05" type="box" pos="0.08846256662376337 0.20204711578951848 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 0.9817477042468103" />
+        <geom name="rack_rim_collision_06" type="box" pos="0.046451074064716824 0.22450272640024266 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 1.1780972450961724" />
+        <geom name="rack_rim_collision_07" type="box" pos="0.0008659482499191809 0.23833082313798498 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 1.3744467859455345" />
+        <geom name="rack_rim_collision_08" type="box" pos="-0.046540999999999985 0.243 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 1.5707963267948966" />
+        <geom name="rack_rim_collision_09" type="box" pos="-0.09394794824991914 0.23833082313798498 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 1.7671458676442586" />
+        <geom name="rack_rim_collision_10" type="box" pos="-0.1395330740647168 0.22450272640024266 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 1.9634954084936207" />
+        <geom name="rack_rim_collision_11" type="box" pos="-0.18154456662376328 0.20204711578951853 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 2.1598449493429825" />
+        <geom name="rack_rim_collision_12" type="box" pos="-0.21836794782833102 0.17182694782833105 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 2.356194490192345" />
+        <geom name="rack_rim_collision_13" type="box" pos="-0.2485881157895185 0.13500356662376334 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 2.552544031041707" />
+        <geom name="rack_rim_collision_14" type="box" pos="-0.27104372640024266 0.09299207406471684 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 2.748893571891069" />
+        <geom name="rack_rim_collision_15" type="box" pos="-0.284871823137985 0.04740694824991925 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 2.945243112740431" />
+        <geom name="rack_rim_collision_16" type="box" pos="-0.289541 2.9758917219280685e-17 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 3.141592653589793" />
+        <geom name="rack_rim_collision_17" type="box" pos="-0.284871823137985 -0.04740694824991919 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 3.3379421944391554" />
+        <geom name="rack_rim_collision_18" type="box" pos="-0.27104372640024266 -0.09299207406471678 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 3.5342917352885173" />
+        <geom name="rack_rim_collision_19" type="box" pos="-0.24858811578951853 -0.13500356662376328 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 3.730641276137879" />
+        <geom name="rack_rim_collision_20" type="box" pos="-0.21836794782833108 -0.17182694782833102 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 3.9269908169872414" />
+        <geom name="rack_rim_collision_21" type="box" pos="-0.18154456662376334 -0.20204711578951848 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 4.123340357836604" />
+        <geom name="rack_rim_collision_22" type="box" pos="-0.13953307406471693 -0.22450272640024263 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 4.319689898685965" />
+        <geom name="rack_rim_collision_23" type="box" pos="-0.09394794824991926 -0.23833082313798495 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 4.516039439535327" />
+        <geom name="rack_rim_collision_24" type="box" pos="-0.04654100000000004 -0.243 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 4.71238898038469" />
+        <geom name="rack_rim_collision_25" type="box" pos="0.0008659482499191809 -0.23833082313798498 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 4.908738521234052" />
+        <geom name="rack_rim_collision_26" type="box" pos="0.046451074064716866 -0.22450272640024266 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 5.105088062083414" />
+        <geom name="rack_rim_collision_27" type="box" pos="0.08846256662376326 -0.20204711578951853 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 5.301437602932776" />
+        <geom name="rack_rim_collision_28" type="box" pos="0.125285947828331 -0.17182694782833108 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 5.497787143782138" />
+        <geom name="rack_rim_collision_29" type="box" pos="0.15550611578951848 -0.13500356662376334 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 5.6941366846315" />
+        <geom name="rack_rim_collision_30" type="box" pos="0.17796172640024263 -0.09299207406471696 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 5.890486225480862" />
+        <geom name="rack_rim_collision_31" type="box" pos="0.19178982313798495 -0.04740694824991928 0.07845" size="0.003 0.0241 0.03925" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" euler="0 0 6.086835766330224" />
+        <geom name="rack_post_59" type="cylinder" pos="-0.161477 -0.138527 0.02" size="0.011 0.02" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" />
+        <geom name="rack_upper_post_60" type="cylinder" pos="-0.161477 -0.138527 0.07" size="0.0095 0.0437" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" />
+        <geom name="rack_post_61" type="cylinder" pos="-0.161477 0.138527 0.02" size="0.011 0.02" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" />
+        <geom name="rack_upper_post_62" type="cylinder" pos="-0.161477 0.138527 0.07" size="0.0095 0.0437" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" />
+        <geom name="rack_post_63" type="cylinder" pos="0.061459 -0.16 0.02" size="0.011 0.02" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" />
+        <geom name="rack_upper_post_64" type="cylinder" pos="0.061459 -0.16 0.07" size="0.0095 0.0437" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" />
+        <geom name="rack_post_65" type="cylinder" pos="0.061459 0.16 0.02" size="0.011 0.02" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" />
+        <geom name="rack_upper_post_66" type="cylinder" pos="0.061459 0.16 0.07" size="0.0095 0.0437" group="3" rgba="1 .3 .1 .3" density="0" friction="0.9 0.001 0.0001" />
+        <geom name="rack_platform_collision" type="cylinder" pos="-.046541 0 .0412" size=".2323 .002" density="0" group="3" rgba="1 .3 .1 .3" />
+      </body>
+      <body name="temi_lidar" pos="0 0 -0.0163">
+        <geom name="temi_lidar_complete_housing_visual" type="mesh" mesh="temi_base_link_lidar_mat" pos="0 0 0" euler="0 0 1.5708" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="temi_lidar_complete_scanner_visual" type="mesh" mesh="legacy_lidar_black" rgba=".07227 .07227 .07227 1" density="0" contype="0" conaffinity="0" group="2" />
+        <geom name="temi_lidar_base_collision" type="cylinder" pos="0.078459 0 0.013" size="0.034 0.013" group="3" density="0" />
+        <geom name="temi_lidar_top_collision" type="cylinder" pos="0.078459 0 0.03385" size="0.030 0.00785" group="3" density="0" />
+      </body>
+      <geom name="base_recess_collision_00" type="mesh" mesh="base_recess_collision_00" group="3" density="0" />
+      <geom name="base_recess_collision_01" type="mesh" mesh="base_recess_collision_01" group="3" density="0" />
+      <geom name="base_recess_collision_02" type="mesh" mesh="base_recess_collision_02" group="3" density="0" />
+      <geom name="base_recess_collision_03" type="mesh" mesh="base_recess_collision_03" group="3" density="0" />
+      <geom name="base_recess_collision_04" type="mesh" mesh="base_recess_collision_04" group="3" density="0" />
+      <geom name="base_recess_collision_05" type="mesh" mesh="base_recess_collision_05" group="3" density="0" />
+      <geom name="base_recess_collision_06" type="mesh" mesh="base_recess_collision_06" group="3" density="0" />
+      <geom name="base_recess_collision_07" type="mesh" mesh="base_recess_collision_07" group="3" density="0" />
+      <geom name="base_recess_collision_08" type="mesh" mesh="base_recess_collision_08" group="3" density="0" />
+      <geom name="base_recess_collision_09" type="mesh" mesh="base_recess_collision_09" group="3" density="0" />
+      <geom name="base_recess_collision_10" type="mesh" mesh="base_recess_collision_10" group="3" density="0" />
+      <geom name="base_recess_collision_11" type="mesh" mesh="base_recess_collision_11" group="3" density="0" />
+      <geom name="base_recess_collision_12" type="mesh" mesh="base_recess_collision_12" group="3" density="0" />
+      <geom name="base_recess_collision_13" type="mesh" mesh="base_recess_collision_13" group="3" density="0" />
+      <geom name="base_recess_collision_14" type="mesh" mesh="base_recess_collision_14" group="3" density="0" />
+      <geom name="base_recess_collision_15" type="mesh" mesh="base_recess_collision_15" group="3" density="0" />
+      <geom name="base_recess_collision_16" type="mesh" mesh="base_recess_collision_16" group="3" density="0" />
+      <geom name="base_recess_collision_17" type="mesh" mesh="base_recess_collision_17" group="3" density="0" />
+      <geom name="base_recess_collision_18" type="mesh" mesh="base_recess_collision_18" group="3" density="0" />
+      <geom name="base_recess_collision_19" type="mesh" mesh="base_recess_collision_19" group="3" density="0" />
+      <geom name="base_recess_collision_20" type="mesh" mesh="base_recess_collision_20" group="3" density="0" />
+      <geom name="base_recess_collision_21" type="mesh" mesh="base_recess_collision_21" group="3" density="0" />
+      <geom name="base_recess_collision_22" type="mesh" mesh="base_recess_collision_22" group="3" density="0" />
+      <geom name="base_recess_collision_23" type="mesh" mesh="base_recess_collision_23" group="3" density="0" />
+      <geom name="base_recess_collision_24" type="mesh" mesh="base_recess_collision_24" group="3" density="0" />
+      <geom name="base_recess_collision_25" type="mesh" mesh="base_recess_collision_25" group="3" density="0" />
+      <geom name="base_recess_collision_26" type="mesh" mesh="base_recess_collision_26" group="3" density="0" />
+      <geom name="base_recess_collision_27" type="mesh" mesh="base_recess_collision_27" group="3" density="0" />
+      <geom name="base_recess_collision_28" type="mesh" mesh="base_recess_collision_28" group="3" density="0" />
+      <geom name="base_recess_collision_29" type="mesh" mesh="base_recess_collision_29" group="3" density="0" />
+      <geom name="base_recess_collision_30" type="mesh" mesh="base_recess_collision_30" group="3" density="0" />
+      <geom name="base_recess_collision_31" type="mesh" mesh="base_recess_collision_31" group="3" density="0" />
+      <geom name="base_recess_collision_32" type="mesh" mesh="base_recess_collision_32" group="3" density="0" />
+      <geom name="base_recess_collision_33" type="mesh" mesh="base_recess_collision_33" group="3" density="0" />
+      <geom name="base_recess_collision_34" type="mesh" mesh="base_recess_collision_34" group="3" density="0" />
+      <geom name="base_recess_collision_35" type="mesh" mesh="base_recess_collision_35" group="3" density="0" />
+      <geom name="base_recess_collision_36" type="mesh" mesh="base_recess_collision_36" group="3" density="0" />
+      <geom name="base_recess_collision_37" type="mesh" mesh="base_recess_collision_37" group="3" density="0" />
+      <geom name="base_recess_collision_38" type="mesh" mesh="base_recess_collision_38" group="3" density="0" />
+      <geom name="base_recess_collision_39" type="mesh" mesh="base_recess_collision_39" group="3" density="0" />
+      <geom name="base_recess_collision_40" type="mesh" mesh="base_recess_collision_40" group="3" density="0" />
+      <geom name="base_recess_collision_41" type="mesh" mesh="base_recess_collision_41" group="3" density="0" />
+      <geom name="base_recess_collision_42" type="mesh" mesh="base_recess_collision_42" group="3" density="0" />
+      <geom name="base_recess_collision_43" type="mesh" mesh="base_recess_collision_43" group="3" density="0" />
+      <geom name="base_recess_collision_44" type="mesh" mesh="base_recess_collision_44" group="3" density="0" />
+      <geom name="base_recess_collision_45" type="mesh" mesh="base_recess_collision_45" group="3" density="0" />
+      <geom name="base_recess_collision_46" type="mesh" mesh="base_recess_collision_46" group="3" density="0" />
+      <geom name="base_recess_collision_47" type="mesh" mesh="base_recess_collision_47" group="3" density="0" />
+      <body name="lift_mount_alignment" pos="-0.046541 0 -0.141" quat=".7071067811865476 0 0 .7071067811865476">
+        <body name="lift_moving_preview" gravcomp="1">
+          <joint name="lift_preview_joint" type="slide" axis="0 0 1" limited="true" range="-.17 .008" />
+          <inertial pos="0 0 0" mass="1" diaginertia=".01 .01 .01" />
+          <geom name="moving_507" type="mesh" mesh="moving_507" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_508" type="mesh" mesh="moving_508" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_509" type="mesh" mesh="moving_509" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_510" type="mesh" mesh="moving_510" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_511" type="mesh" mesh="moving_511" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_512" type="mesh" mesh="moving_512" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_513" type="mesh" mesh="moving_513" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_514" type="mesh" mesh="moving_514" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_515" type="mesh" mesh="moving_515" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_516" type="mesh" mesh="moving_516" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_517" type="mesh" mesh="moving_517" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_518" type="mesh" mesh="moving_518" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_519" type="mesh" mesh="moving_519" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_520" type="mesh" mesh="moving_520" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_521" type="mesh" mesh="moving_521" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_522" type="mesh" mesh="moving_522" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_523" type="mesh" mesh="moving_523" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_524" type="mesh" mesh="moving_524" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_525" type="mesh" mesh="moving_525" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_526" type="mesh" mesh="moving_526" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_527" type="mesh" mesh="moving_527" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_528" type="mesh" mesh="moving_528" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_529" type="mesh" mesh="moving_529" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <geom name="moving_530" type="mesh" mesh="moving_530" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+          <body name="original_arm_alignment" pos="4.33375301672578e-12 -0.179000000001257 0.178596635069455" quat="0.707106781186548 2.54217441935968e-16 4.25338200338103e-16 -0.707106781186547" gravcomp="1">
+            <body name="openarm_body_link0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" childclass="robot" gravcomp="1">
+              <body name="openarm_left_link0" pos="-1.25802840367228e-12 0.0299999999956662 0.885103364930545" quat="0.7071054825112363 -0.7071080798594735 0.0 0.0" gravcomp="1">
+                <inertial pos="-0.0009483362816297526 0.0001580207020448382 0.03076860287587199" quat="1.0 0.0 0.0 0.0" mass="1.1432284943239561" diaginertia="0.001128 0.000962 0.00147" />
+                <geom name="openarm_left_link0_collision" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link0_collision_left" class="collision" />
+                <geom name="openarm_left_link0_visual_0" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link0_0.obj" class="visual" />
+                <geom name="openarm_left_link0_visual_1" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link0_1.obj" class="visual" />
+                <body name="openarm_left_link1" pos="0.0 0.0 0.0625" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                  <joint name="openarm_left_joint1" type="hinge" ref="0.0" class="motor_DM8009" range="-3.490659 1.3962629999999998" axis="0 0 1" armature=".02" />
+                  <inertial pos="0.0011467657911800769 3.319987657026362e-05 0.05395284380736254" quat="1.0 0.0 0.0 0.0" mass="1.1416684646202298" diaginertia="0.001567 0.001273 0.001016" />
+                  <geom name="openarm_left_link1_collision" pos="-0.0 0.0 -0.0625" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link1_collision_left" class="collision" />
+                  <geom name="openarm_left_link1_visual_0" pos="-0.0 0.0 -0.0625" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link1_0.obj" class="visual" />
+                  <geom name="openarm_left_link1_visual_2" pos="-0.0 0.0 -0.0625" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link1_2.obj" class="visual" />
+                  <geom name="openarm_left_link1_visual_3" pos="-0.0 0.0 -0.0625" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link1_3.obj" class="visual" />
+                  <body name="openarm_left_link2" pos="-0.0301 0.0 0.06" quat="0.7071067811882787 -0.7071067811848163 0.0 0.0" gravcomp="1">
+                    <joint name="openarm_left_joint2" type="hinge" ref="0.0" class="motor_DM8009" range="-3.3161253267948965 0.17453267320510335" axis="-1 0 0" armature=".02" />
+                    <inertial pos="0.00839629182351943 -2.0145102027597523e-08 0.03256649300522363" quat="1.0 0.0 0.0 0.0" mass="0.2775092746011571" diaginertia="0.000359 0.000376 0.000232" />
+                    <geom name="openarm_left_link2_collision" pos="0.0301 0.0 -0.1225" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link2_collision_left" class="collision" />
+                    <geom name="openarm_left_link2_visual_0" pos="0.0301 0.0 -0.1225" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link2_0.obj" class="visual" />
+                    <geom name="openarm_left_link2_visual_1" pos="0.0301 0.0 -0.1225" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link2_1.obj" class="visual" />
+                    <geom name="openarm_left_link2_visual_2" pos="0.0301 0.0 -0.1225" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link2_2.obj" class="visual" />
+                    <body name="openarm_left_link3" pos="0.0301 0.0 0.06625" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                      <joint name="openarm_left_joint3" type="hinge" ref="0.0" class="motor_DM4340" range="-1.570796 1.570796" axis="0 0 1" armature=".02" />
+                      <inertial pos="-0.002104752099628911 0.0005549085042607548 0.08847470545721961" quat="1.0 0.0 0.0 0.0" mass="1.073863338202347" diaginertia="0.004372 0.004319 0.000661" />
+                      <geom name="openarm_left_link3_collision" pos="-0.0 -0.0 -0.18875" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link3_collision_left" class="collision" />
+                      <geom name="openarm_left_link3_visual_0" pos="-0.0 -0.0 -0.18875" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link3_0.obj" class="visual" />
+                      <geom name="openarm_left_link3_visual_1" pos="-0.0 -0.0 -0.18875" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link3_1.obj" class="visual" />
+                      <geom name="openarm_left_link3_visual_2" pos="-0.0 -0.0 -0.18875" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link3_2.obj" class="visual" />
+                      <body name="openarm_left_link4" pos="-0.0 0.0315 0.15375" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                        <joint name="openarm_left_joint4" type="hinge" ref="0.0" class="motor_DM4340" range="0.0 2.443461" axis="0 1 0" armature=".02" />
+                        <inertial pos="-0.0029006831074562967 -0.03030575826634669 0.06339637422196209" quat="1.0 0.0 0.0 0.0" mass="0.6348534566833373" diaginertia="0.001577 0.001346 0.001104" />
+                        <geom name="openarm_left_link4_collision" pos="0.0 -0.0315 -0.3425" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link4_collision" class="collision" />
+                        <geom name="openarm_left_link4_visual_0" pos="0.0 -0.0315 -0.3425" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link4_0.obj" class="visual" />
+                        <geom name="openarm_left_link4_visual_1" pos="0.0 -0.0315 -0.3425" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link4_1.obj" class="visual" />
+                        <geom name="openarm_left_link4_visual_2" pos="0.0 -0.0315 -0.3425" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link4_2.obj" class="visual" />
+                        <body name="openarm_left_link5" pos="0.0 -0.0315 0.0955" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                          <joint name="openarm_left_joint5" type="hinge" ref="0.0" class="motor_DM4310" range="-1.570796 1.570796" axis="0 0 1" armature=".02" />
+                          <inertial pos="-0.003049665024221911 0.0008866902457326625 0.043079803024980934" quat="1.0 0.0 0.0 0.0" mass="0.6156588026168502" diaginertia="0.000423 0.000445 0.000324" />
+                          <geom name="openarm_left_link5_visual_0" pos="-0.0 -0.0 -0.438" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link5_0.obj" class="visual" />
+                          <geom name="openarm_left_link5_visual_1" pos="-0.0 -0.0 -0.438" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link5_1.obj" class="visual" />
+                          <geom name="openarm_left_link5_visual_2" pos="-0.0 -0.0 -0.438" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link5_2.obj" class="visual" />
+                          <body name="openarm_left_link6" pos="0.0375 0.0 0.1205" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                            <joint name="openarm_left_joint6" type="hinge" ref="0.0" class="motor_DM4310" range="-0.785398 0.785398" axis="1 0 0" armature=".02" />
+                            <inertial pos="-0.037136587005447405 0.00033230528343419053 -9.498374522309838e-05" quat="1.0 0.0 0.0 0.0" mass="0.475202773187987" diaginertia="0.000143 0.000157 0.000159" />
+                            <geom name="openarm_left_link6_collision" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link6_collision_left" class="collision" />
+                            <geom name="openarm_left_link6_visual_0" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link6_0_left.obj" class="visual" />
+                            <geom name="openarm_left_link6_visual_1" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link6_1_left.obj" class="visual" />
+                            <body name="openarm_left_link7" pos="-0.0375 0.0 0.0" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                              <joint name="openarm_left_joint7" type="hinge" ref="0.0" class="motor_DM4310" range="-1.570796 1.570796" axis="0 -1 0" armature=".02" />
+                              <inertial pos="6.875510271106056e-05 -0.01766175250761268 0.06651945409987448" quat="1.0 0.0 0.0 0.0" mass="0.4659771327380578" diaginertia="0.000639 0.000497 0.000342" />
+                              <geom name="openarm_left_link7_collision" pos="0.0 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link7_collision_left" class="collision" />
+                              <geom name="openarm_left_link7_visual_0" pos="0.0 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link7_0_left.obj" class="visual" />
+                              <geom name="openarm_left_link7_visual_1" pos="0.0 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link7_1_left.obj" class="visual" />
+                              <body name="openarm_left_link8" pos="1e-06 0.0205 0.0" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                                <body name="openarm_left_hand" pos="0 -0.025 0.1001" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                                  <inertial pos="0.0 0.002 0.01" quat="1.0 0.0 0.0 0.0" mass="0.15" diaginertia="0.0001 0.00025 0.00017" />
+                                  <geom name="openarm_left_hand_collision" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="hand_collision" class="collision" />
+                                  <geom name="openarm_left_hand_visual_0" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="hand_0.obj" class="visual" />
+                                  <geom name="openarm_left_hand_visual_1" pos="0 0 0" quat="1 0 0 0" material="metal_silver" type="mesh" mesh="left_hand_hardware_without_rail" class="visual" />
+                                  <body name="openarm_left_hand_tcp" pos="0 -0.0 0.08" quat="1.0 0.0 0.0 0.0" gravcomp="1" />
+                                  <body name="openarm_left_right_finger" pos="0 0.00 0.015" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                                    <joint name="openarm_left_finger_joint1" type="slide" ref="0.0" class="motor_finger" range="0.0 0.044" axis="0 -1 0" />
+                                    <inertial pos="0.0064528 -0.01702 0.0219685" quat="1.0 0.0 0.0 0.0" mass="0.03602545343277134" diaginertia="2.3749999999999997e-06 2.3749999999999997e-06 7.5e-07" />
+                                    <geom name="openarm_left_right_finger_visual_0" pos="0.0 0.05 -0.673001" quat="1.0 0.0 0.0 0.0" material="unfinished_metal_gray" type="mesh" mesh="finger_0_flip.obj" class="visual" />
+                                    <geom name="openarm_left_right_finger_visual_1" pos="0.0 0.05 -0.673001" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="finger_1_flip.obj" class="visual" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_00" mesh="openarm_left_right_finger_collision_convex_00" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_01" mesh="openarm_left_right_finger_collision_convex_01" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_02" mesh="openarm_left_right_finger_collision_convex_02" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_03" mesh="openarm_left_right_finger_collision_convex_03" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_04" mesh="openarm_left_right_finger_collision_convex_04" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_05" mesh="openarm_left_right_finger_collision_convex_05" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_06" mesh="openarm_left_right_finger_collision_convex_06" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_07" mesh="openarm_left_right_finger_collision_convex_07" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_08" mesh="openarm_left_right_finger_collision_convex_08" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_09" mesh="openarm_left_right_finger_collision_convex_09" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_10" mesh="openarm_left_right_finger_collision_convex_10" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_11" mesh="openarm_left_right_finger_collision_convex_11" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_12" mesh="openarm_left_right_finger_collision_convex_12" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_13" mesh="openarm_left_right_finger_collision_convex_13" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_14" mesh="openarm_left_right_finger_collision_convex_14" />
+                                    <geom type="mesh" class="collision" name="openarm_left_right_finger_collision_convex_15" mesh="openarm_left_right_finger_collision_convex_15" />
+                                  </body>
+                                  <body name="openarm_left_left_finger" pos="0 0.012 0.015" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                                    <joint name="openarm_left_finger_joint2" type="slide" ref="0.0" class="motor_finger" range="0.0 0.044" axis="0 1 0" />
+                                    <inertial pos="0.0064528 0.01702 0.0219685" quat="1.0 0.0 0.0 0.0" mass="0.03602545343277134" diaginertia="2.3749999999999997e-06 2.3749999999999997e-06 7.5e-07" />
+                                    <geom name="openarm_left_left_finger_visual_0" pos="0.0 -0.05 -0.673001" quat="1.0 0.0 0.0 0.0" material="unfinished_metal_gray" type="mesh" mesh="finger_0.obj" class="visual" />
+                                    <geom name="openarm_left_left_finger_visual_1" pos="0.0 -0.05 -0.673001" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="finger_1.obj" class="visual" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_00" mesh="openarm_left_left_finger_collision_convex_00" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_01" mesh="openarm_left_left_finger_collision_convex_01" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_02" mesh="openarm_left_left_finger_collision_convex_02" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_03" mesh="openarm_left_left_finger_collision_convex_03" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_04" mesh="openarm_left_left_finger_collision_convex_04" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_05" mesh="openarm_left_left_finger_collision_convex_05" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_06" mesh="openarm_left_left_finger_collision_convex_06" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_07" mesh="openarm_left_left_finger_collision_convex_07" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_08" mesh="openarm_left_left_finger_collision_convex_08" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_09" mesh="openarm_left_left_finger_collision_convex_09" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_10" mesh="openarm_left_left_finger_collision_convex_10" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_11" mesh="openarm_left_left_finger_collision_convex_11" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_12" mesh="openarm_left_left_finger_collision_convex_12" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_13" mesh="openarm_left_left_finger_collision_convex_13" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_14" mesh="openarm_left_left_finger_collision_convex_14" />
+                                    <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_15" mesh="openarm_left_left_finger_collision_convex_15" />
+                                  </body>
+                                  <geom name="left_official_d405_base_visual" mesh="official_d405_wrist_base" type="mesh" pos="1.00000000000783e-06 0.005 -0.00549945000000005" quat="0.707106781186548 0 0 0.707106781186547" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
+                                  <geom name="left_official_d405_support_visual" mesh="official_d405_support" type="mesh" pos="1.00000000000783e-06 0.005 -0.00549945000000005" quat="0.707106781186548 0 0 0.707106781186547" rgba="0.12 0.35 0.48 1" contype="0" conaffinity="0" group="2" mass="0" />
+                                  <body name="left_d405_link" pos="0.0685511593227615 0.00504499997965801 0.0110170843268918" quat="-0.448539195394488 -3.9438007792313e-10 0.893763162249858 1.97921474393687e-10">
+                                    <geom name="left_d405_body_visual" mesh="d405_body" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
+                                    <geom name="left_d405_window_visual" mesh="d405_window" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" mass="0" />
+                                    <body name="left_d405_optical_frame" pos="0 0 0" quat="-0.5 0.5 -0.5 0.5">
+                                      <camera name="left_d405_preview" pos="-0.009 0 -0.0038" quat="0 1 0 0" resolution="1280 720" sensorsize=".0048 .0027" focalpixel="710.792009490683 649.457191897713" principalpixel="0 0" />
+                                      <geom name="fov_left_d405_depth_surface" type="mesh" mesh="fov_left_d405_depth" pos="-0.009 0 -0.0038" rgba="0.1 0.8 1 0.045" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_left_d405_depth_edge0" type="cylinder" fromto="-0.009 0 -0.0038 -0.324141415504244 -0.194008168008469 0.3462" size="0.0008" rgba="0.1 0.8 1 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_left_d405_depth_edge1" type="cylinder" fromto="-0.009 0 -0.0038 0.306141415504244 -0.194008168008469 0.3462" size="0.0008" rgba="0.1 0.8 1 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_left_d405_depth_edge2" type="cylinder" fromto="-0.009 0 -0.0038 0.306141415504244 0.194008168008469 0.3462" size="0.0008" rgba="0.1 0.8 1 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_left_d405_depth_edge3" type="cylinder" fromto="-0.009 0 -0.0038 -0.324141415504244 0.194008168008469 0.3462" size="0.0008" rgba="0.1 0.8 1 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_left_d405_depth_edge4" type="cylinder" fromto="-0.324141415504244 -0.194008168008469 0.3462 0.306141415504244 -0.194008168008469 0.3462" size="0.0008" rgba="0.1 0.8 1 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_left_d405_depth_edge5" type="cylinder" fromto="0.306141415504244 -0.194008168008469 0.3462 0.306141415504244 0.194008168008469 0.3462" size="0.0008" rgba="0.1 0.8 1 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_left_d405_depth_edge6" type="cylinder" fromto="0.306141415504244 0.194008168008469 0.3462 -0.324141415504244 0.194008168008469 0.3462" size="0.0008" rgba="0.1 0.8 1 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_left_d405_depth_edge7" type="cylinder" fromto="-0.324141415504244 0.194008168008469 0.3462 -0.324141415504244 -0.194008168008469 0.3462" size="0.0008" rgba="0.1 0.8 1 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <camera name="left_d405_rgb_preview" pos="-0.009 0 -0.0038" quat="0 1 0 0" resolution="1280 720" sensorsize=".0048 .0027" focalpixel="710.792009490683 649.457191897713" principalpixel="0 0" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_00" mesh="openarm_left_link5_collision_convex_00" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_01" mesh="openarm_left_link5_collision_convex_01" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_02" mesh="openarm_left_link5_collision_convex_02" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_03" mesh="openarm_left_link5_collision_convex_03" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_04" mesh="openarm_left_link5_collision_convex_04" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_05" mesh="openarm_left_link5_collision_convex_05" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_06" mesh="openarm_left_link5_collision_convex_06" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_07" mesh="openarm_left_link5_collision_convex_07" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_08" mesh="openarm_left_link5_collision_convex_08" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_09" mesh="openarm_left_link5_collision_convex_09" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_10" mesh="openarm_left_link5_collision_convex_10" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_11" mesh="openarm_left_link5_collision_convex_11" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_12" mesh="openarm_left_link5_collision_convex_12" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_13" mesh="openarm_left_link5_collision_convex_13" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_14" mesh="openarm_left_link5_collision_convex_14" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_15" mesh="openarm_left_link5_collision_convex_15" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_16" mesh="openarm_left_link5_collision_convex_16" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_17" mesh="openarm_left_link5_collision_convex_17" />
+                          <geom type="mesh" class="collision" name="openarm_left_link5_collision_convex_18" mesh="openarm_left_link5_collision_convex_18" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="openarm_right_link0" pos="-1.25800064809667e-12 -0.0300000000043342 0.885103364930545" quat="0.7071054825112363 0.7071080798594735 0.0 0.0" gravcomp="1">
+                <inertial pos="-0.0009483362816297526 0.0001580207020448382 0.03076860287587199" quat="1.0 0.0 0.0 0.0" mass="1.1432284943239561" diaginertia="0.001128 0.000962 0.00147" />
+                <geom name="openarm_right_link0_collision" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link0_collision" class="collision" />
+                <geom name="openarm_right_link0_visual_0" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link0_0.obj" class="visual" />
+                <geom name="openarm_right_link0_visual_1" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link0_1.obj" class="visual" />
+                <body name="openarm_right_link1" pos="0.0 0.0 0.0625" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                  <joint name="openarm_right_joint1" type="hinge" ref="0.0" class="motor_DM8009" range="-1.396263 3.490659" axis="0 0 1" armature=".02" />
+                  <inertial pos="0.0011467657911800769 3.319987657026362e-05 0.05395284380736254" quat="1.0 0.0 0.0 0.0" mass="1.1416684646202298" diaginertia="0.001567 0.001273 0.001016" />
+                  <geom name="openarm_right_link1_collision" pos="-0.0 0.0 -0.0625" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link1_collision" class="collision" />
+                  <geom name="openarm_right_link1_visual_0" pos="-0.0 0.0 -0.0625" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link1_0.obj" class="visual" />
+                  <geom name="openarm_right_link1_visual_2" pos="-0.0 0.0 -0.0625" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link1_2.obj" class="visual" />
+                  <geom name="openarm_right_link1_visual_3" pos="-0.0 0.0 -0.0625" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link1_3.obj" class="visual" />
+                  <body name="openarm_right_link2" pos="-0.0301 0.0 0.06" quat="0.7071067811882787 0.7071067811848163 0.0 0.0" gravcomp="1">
+                    <joint name="openarm_right_joint2" type="hinge" ref="0.0" class="motor_DM8009" range="-0.17453267320510335 3.3161253267948965" axis="-1 0 0" armature=".02" />
+                    <inertial pos="0.00839629182351943 -2.0145102027597523e-08 0.03256649300522363" quat="1.0 0.0 0.0 0.0" mass="0.2775092746011571" diaginertia="0.000359 0.000376 0.000232" />
+                    <geom name="openarm_right_link2_collision" pos="0.0301 0.0 -0.1225" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link2_collision" class="collision" />
+                    <geom name="openarm_right_link2_visual_0" pos="0.0301 0.0 -0.1225" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link2_0.obj" class="visual" />
+                    <geom name="openarm_right_link2_visual_1" pos="0.0301 0.0 -0.1225" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link2_1.obj" class="visual" />
+                    <geom name="openarm_right_link2_visual_2" pos="0.0301 0.0 -0.1225" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link2_2.obj" class="visual" />
+                    <body name="openarm_right_link3" pos="0.0301 0.0 0.06625" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                      <joint name="openarm_right_joint3" type="hinge" ref="0.0" class="motor_DM4340" range="-1.570796 1.570796" axis="0 0 1" armature=".02" />
+                      <inertial pos="-0.002104752099628911 0.0005549085042607548 0.08847470545721961" quat="1.0 0.0 0.0 0.0" mass="1.073863338202347" diaginertia="0.004372 0.004319 0.000661" />
+                      <geom name="openarm_right_link3_collision" pos="-0.0 -0.0 -0.18875" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link3_collision" class="collision" />
+                      <geom name="openarm_right_link3_visual_0" pos="-0.0 -0.0 -0.18875" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link3_0.obj" class="visual" />
+                      <geom name="openarm_right_link3_visual_1" pos="-0.0 -0.0 -0.18875" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link3_1.obj" class="visual" />
+                      <geom name="openarm_right_link3_visual_2" pos="-0.0 -0.0 -0.18875" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link3_2.obj" class="visual" />
+                      <body name="openarm_right_link4" pos="-0.0 0.0315 0.15375" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                        <joint name="openarm_right_joint4" type="hinge" ref="0.0" class="motor_DM4340" range="0.0 2.443461" axis="0 1 0" armature=".02" />
+                        <inertial pos="-0.0029006831074562967 -0.03030575826634669 0.06339637422196209" quat="1.0 0.0 0.0 0.0" mass="0.6348534566833373" diaginertia="0.001577 0.001346 0.001104" />
+                        <geom name="openarm_right_link4_collision" pos="0.0 -0.0315 -0.3425" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link4_collision" class="collision" />
+                        <geom name="openarm_right_link4_visual_0" pos="0.0 -0.0315 -0.3425" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link4_0.obj" class="visual" />
+                        <geom name="openarm_right_link4_visual_1" pos="0.0 -0.0315 -0.3425" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link4_1.obj" class="visual" />
+                        <geom name="openarm_right_link4_visual_2" pos="0.0 -0.0315 -0.3425" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link4_2.obj" class="visual" />
+                        <body name="openarm_right_link5" pos="0.0 -0.0315 0.0955" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                          <joint name="openarm_right_joint5" type="hinge" ref="0.0" class="motor_DM4310" range="-1.570796 1.570796" axis="0 0 1" armature=".02" />
+                          <inertial pos="-0.003049665024221911 0.0008866902457326625 0.043079803024980934" quat="1.0 0.0 0.0 0.0" mass="0.6156588026168502" diaginertia="0.000423 0.000445 0.000324" />
+                          <geom name="openarm_right_link5_visual_0" pos="-0.0 -0.0 -0.438" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link5_0.obj" class="visual" />
+                          <geom name="openarm_right_link5_visual_1" pos="-0.0 -0.0 -0.438" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link5_1.obj" class="visual" />
+                          <geom name="openarm_right_link5_visual_2" pos="-0.0 -0.0 -0.438" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link5_2.obj" class="visual" />
+                          <body name="openarm_right_link6" pos="0.0375 0.0 0.1205" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                            <joint name="openarm_right_joint6" type="hinge" ref="0.0" class="motor_DM4310" range="-0.785398 0.785398" axis="1 0 0" armature=".02" />
+                            <inertial pos="-0.037136587005447405 0.00033230528343419053 -9.498374522309838e-05" quat="1.0 0.0 0.0 0.0" mass="0.475202773187987" diaginertia="0.000143 0.000157 0.000159" />
+                            <geom name="openarm_right_link6_collision" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link6_collision" class="collision" />
+                            <geom name="openarm_right_link6_visual_0" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link6_0.obj" class="visual" />
+                            <geom name="openarm_right_link6_visual_1" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link6_1.obj" class="visual" />
+                            <body name="openarm_right_link7" pos="-0.0375 0.0 0.0" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                              <joint name="openarm_right_joint7" type="hinge" ref="0.0" class="motor_DM4310" range="-1.570796 1.570796" axis="0 1 0" armature=".02" />
+                              <inertial pos="6.875510271106056e-05 -0.01766175250761268 0.06651945409987448" quat="1.0 0.0 0.0 0.0" mass="0.4659771327380578" diaginertia="0.000639 0.000497 0.000342" />
+                              <geom name="openarm_right_link7_collision" pos="0.0 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link7_collision" class="collision" />
+                              <geom name="openarm_right_link7_visual_0" pos="0.0 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link7_0.obj" class="visual" />
+                              <geom name="openarm_right_link7_visual_1" pos="0.0 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link7_1.obj" class="visual" />
+                              <body name="openarm_right_link8" pos="1e-06 0.0205 0.0" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                                <body name="openarm_right_hand" pos="0 -0.025 0.1001" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                                  <inertial pos="0.0 0.002 0.01" quat="1.0 0.0 0.0 0.0" mass="0.15" diaginertia="0.0001 0.00025 0.00017" />
+                                  <geom name="openarm_right_hand_collision" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="hand_collision" class="collision" />
+                                  <geom name="openarm_right_hand_visual_0" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="hand_0.obj" class="visual" />
+                                  <geom name="openarm_right_hand_visual_1" pos="0 0 0" quat="1 0 0 0" material="metal_silver" type="mesh" mesh="right_hand_hardware_without_rail" class="visual" />
+                                  <body name="openarm_right_hand_tcp" pos="0 -0.0 0.08" quat="1.0 0.0 0.0 0.0" gravcomp="1" />
+                                  <body name="openarm_right_right_finger" pos="0 0.00 0.015" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                                    <joint name="openarm_right_finger_joint1" type="slide" ref="0.0" class="motor_finger" range="0.0 0.044" axis="0 -1 0" />
+                                    <inertial pos="0.0064528 -0.01702 0.0219685" quat="1.0 0.0 0.0 0.0" mass="0.03602545343277134" diaginertia="2.3749999999999997e-06 2.3749999999999997e-06 7.5e-07" />
+                                    <geom name="openarm_right_right_finger_visual_0" pos="0.0 0.05 -0.673001" quat="1.0 0.0 0.0 0.0" material="unfinished_metal_gray" type="mesh" mesh="finger_0_flip.obj" class="visual" />
+                                    <geom name="openarm_right_right_finger_visual_1" pos="0.0 0.05 -0.673001" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="finger_1_flip.obj" class="visual" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_00" mesh="openarm_right_right_finger_collision_convex_00" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_01" mesh="openarm_right_right_finger_collision_convex_01" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_02" mesh="openarm_right_right_finger_collision_convex_02" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_03" mesh="openarm_right_right_finger_collision_convex_03" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_04" mesh="openarm_right_right_finger_collision_convex_04" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_05" mesh="openarm_right_right_finger_collision_convex_05" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_06" mesh="openarm_right_right_finger_collision_convex_06" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_07" mesh="openarm_right_right_finger_collision_convex_07" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_08" mesh="openarm_right_right_finger_collision_convex_08" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_09" mesh="openarm_right_right_finger_collision_convex_09" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_10" mesh="openarm_right_right_finger_collision_convex_10" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_11" mesh="openarm_right_right_finger_collision_convex_11" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_12" mesh="openarm_right_right_finger_collision_convex_12" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_13" mesh="openarm_right_right_finger_collision_convex_13" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_14" mesh="openarm_right_right_finger_collision_convex_14" />
+                                    <geom type="mesh" class="collision" name="openarm_right_right_finger_collision_convex_15" mesh="openarm_right_right_finger_collision_convex_15" />
+                                  </body>
+                                  <body name="openarm_right_left_finger" pos="0 0.012 0.015" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                                    <joint name="openarm_right_finger_joint2" type="slide" ref="0.0" class="motor_finger" range="0.0 0.044" axis="0 1 0" />
+                                    <inertial pos="0.0064528 0.01702 0.0219685" quat="1.0 0.0 0.0 0.0" mass="0.03602545343277134" diaginertia="2.3749999999999997e-06 2.3749999999999997e-06 7.5e-07" />
+                                    <geom name="openarm_right_left_finger_visual_0" pos="0.0 -0.05 -0.673001" quat="1.0 0.0 0.0 0.0" material="unfinished_metal_gray" type="mesh" mesh="finger_0.obj" class="visual" />
+                                    <geom name="openarm_right_left_finger_visual_1" pos="0.0 -0.05 -0.673001" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="finger_1.obj" class="visual" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_00" mesh="openarm_right_left_finger_collision_convex_00" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_01" mesh="openarm_right_left_finger_collision_convex_01" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_02" mesh="openarm_right_left_finger_collision_convex_02" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_03" mesh="openarm_right_left_finger_collision_convex_03" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_04" mesh="openarm_right_left_finger_collision_convex_04" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_05" mesh="openarm_right_left_finger_collision_convex_05" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_06" mesh="openarm_right_left_finger_collision_convex_06" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_07" mesh="openarm_right_left_finger_collision_convex_07" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_08" mesh="openarm_right_left_finger_collision_convex_08" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_09" mesh="openarm_right_left_finger_collision_convex_09" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_10" mesh="openarm_right_left_finger_collision_convex_10" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_11" mesh="openarm_right_left_finger_collision_convex_11" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_12" mesh="openarm_right_left_finger_collision_convex_12" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_13" mesh="openarm_right_left_finger_collision_convex_13" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_14" mesh="openarm_right_left_finger_collision_convex_14" />
+                                    <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_15" mesh="openarm_right_left_finger_collision_convex_15" />
+                                  </body>
+                                  <geom name="right_official_d405_base_visual" mesh="official_d405_wrist_base" type="mesh" pos="1.00000000000783e-06 0.00499999999999999 -0.00549944999999998" quat="0.707106781186548 0 0 0.707106781186547" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
+                                  <geom name="right_official_d405_support_visual" mesh="official_d405_support" type="mesh" pos="1.00000000000783e-06 0.00499999999999999 -0.00549944999999998" quat="0.707106781186548 0 0 0.707106781186547" rgba="0.12 0.35 0.48 1" contype="0" conaffinity="0" group="2" mass="0" />
+                                  <body name="right_d405_link" pos="0.0685511593227615 0.005044999979658 0.0110170843268919" quat="-0.448539195394488 -3.9438007792313e-10 0.893763162249858 1.97921474393687e-10">
+                                    <geom name="right_d405_body_visual" mesh="d405_body" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
+                                    <geom name="right_d405_window_visual" mesh="d405_window" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" mass="0" />
+                                    <body name="right_d405_optical_frame" pos="0 0 0" quat="-0.5 0.5 -0.5 0.5">
+                                      <camera name="right_d405_preview" pos="-0.009 0 -0.0038" quat="0 1 0 0" resolution="1280 720" sensorsize=".0048 .0027" focalpixel="710.792009490683 649.457191897713" principalpixel="0 0" />
+                                      <geom name="fov_right_d405_depth_surface" type="mesh" mesh="fov_right_d405_depth" pos="-0.009 0 -0.0038" rgba="0.2 1 0.4 0.045" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_right_d405_depth_edge0" type="cylinder" fromto="-0.009 0 -0.0038 -0.324141415504244 -0.194008168008469 0.3462" size="0.0008" rgba="0.2 1 0.4 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_right_d405_depth_edge1" type="cylinder" fromto="-0.009 0 -0.0038 0.306141415504244 -0.194008168008469 0.3462" size="0.0008" rgba="0.2 1 0.4 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_right_d405_depth_edge2" type="cylinder" fromto="-0.009 0 -0.0038 0.306141415504244 0.194008168008469 0.3462" size="0.0008" rgba="0.2 1 0.4 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_right_d405_depth_edge3" type="cylinder" fromto="-0.009 0 -0.0038 -0.324141415504244 0.194008168008469 0.3462" size="0.0008" rgba="0.2 1 0.4 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_right_d405_depth_edge4" type="cylinder" fromto="-0.324141415504244 -0.194008168008469 0.3462 0.306141415504244 -0.194008168008469 0.3462" size="0.0008" rgba="0.2 1 0.4 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_right_d405_depth_edge5" type="cylinder" fromto="0.306141415504244 -0.194008168008469 0.3462 0.306141415504244 0.194008168008469 0.3462" size="0.0008" rgba="0.2 1 0.4 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_right_d405_depth_edge6" type="cylinder" fromto="0.306141415504244 0.194008168008469 0.3462 -0.324141415504244 0.194008168008469 0.3462" size="0.0008" rgba="0.2 1 0.4 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <geom name="fov_right_d405_depth_edge7" type="cylinder" fromto="-0.324141415504244 0.194008168008469 0.3462 -0.324141415504244 -0.194008168008469 0.3462" size="0.0008" rgba="0.2 1 0.4 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                                      <camera name="right_d405_rgb_preview" pos="-0.009 0 -0.0038" quat="0 1 0 0" resolution="1280 720" sensorsize=".0048 .0027" focalpixel="710.792009490683 649.457191897713" principalpixel="0 0" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_00" mesh="openarm_right_link5_collision_convex_00" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_01" mesh="openarm_right_link5_collision_convex_01" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_02" mesh="openarm_right_link5_collision_convex_02" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_03" mesh="openarm_right_link5_collision_convex_03" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_04" mesh="openarm_right_link5_collision_convex_04" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_05" mesh="openarm_right_link5_collision_convex_05" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_06" mesh="openarm_right_link5_collision_convex_06" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_07" mesh="openarm_right_link5_collision_convex_07" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_08" mesh="openarm_right_link5_collision_convex_08" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_09" mesh="openarm_right_link5_collision_convex_09" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_10" mesh="openarm_right_link5_collision_convex_10" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_11" mesh="openarm_right_link5_collision_convex_11" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_12" mesh="openarm_right_link5_collision_convex_12" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_13" mesh="openarm_right_link5_collision_convex_13" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_14" mesh="openarm_right_link5_collision_convex_14" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_15" mesh="openarm_right_link5_collision_convex_15" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_16" mesh="openarm_right_link5_collision_convex_16" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_17" mesh="openarm_right_link5_collision_convex_17" />
+                          <geom type="mesh" class="collision" name="openarm_right_link5_collision_convex_18" mesh="openarm_right_link5_collision_convex_18" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <geom name="cad_central_column" type="mesh" mesh="cad_central_column" rgba=".16 .17 .19 1" contype="0" conaffinity="0" group="2" />
+              <geom name="cad_interface_00_cbm6-12" type="mesh" mesh="cad_interface_00_cbm6-12" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_01_cbm6-12" type="mesh" mesh="cad_interface_01_cbm6-12" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_02_cbm6-12" type="mesh" mesh="cad_interface_02_cbm6-12" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_03_cbm6-12" type="mesh" mesh="cad_interface_03_cbm6-12" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_04_hntp6-6" type="mesh" mesh="cad_interface_04_hntp6-6" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_05_hntp6-6" type="mesh" mesh="cad_interface_05_hntp6-6" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_06_hntp6-6" type="mesh" mesh="cad_interface_06_hntp6-6" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_07_hntp6-6" type="mesh" mesh="cad_interface_07_hntp6-6" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_08_cbm6-12" type="mesh" mesh="cad_interface_08_cbm6-12" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_09_cbm6-12" type="mesh" mesh="cad_interface_09_cbm6-12" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_10_cbm6-12" type="mesh" mesh="cad_interface_10_cbm6-12" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_11_cbm6-12" type="mesh" mesh="cad_interface_11_cbm6-12" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_12_hntp6-6" type="mesh" mesh="cad_interface_12_hntp6-6" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_13_hntp6-6" type="mesh" mesh="cad_interface_13_hntp6-6" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_14_hntp6-6" type="mesh" mesh="cad_interface_14_hntp6-6" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_interface_15_hntp6-6" type="mesh" mesh="cad_interface_15_hntp6-6" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+              <geom name="cad_reference_00" type="mesh" mesh="cad_reference_00" rgba="1 .2 .1 .3" contype="0" conaffinity="0" group="4" />
+              <geom name="cad_reference_01" type="mesh" mesh="cad_reference_01" rgba="1 .2 .1 .3" contype="0" conaffinity="0" group="4" />
+              <geom name="cad_reference_02" type="mesh" mesh="cad_reference_02" rgba="1 .2 .1 .3" contype="0" conaffinity="0" group="4" />
+              <geom name="cad_reference_03" type="mesh" mesh="cad_reference_03" rgba="1 .2 .1 .3" contype="0" conaffinity="0" group="4" />
+              <geom name="central_column_collision" type="box" pos="-1.25719747112729e-12 -4.33398456012313e-12 0.885103364930545" size="0.0300000000000008 0.0300000000000002 0.0609999999999993" rgba=".8 .25 .1 .25" group="3" contype="1" conaffinity="1" friction="1 .01 .01" solref=".005 1" />
+              <geom name="d455_supplied_mount_visual" mesh="d455_supplied_mount" type="mesh" pos="0.0487681029383123 0.0584678 0.789965081542505" quat="0.657904571655185 0.259155502729939 -0.259155502729939 -0.657904571655185" rgba="0.13 0.16 0.18 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_companion_base" mesh="d455_companion_base" type="mesh" pos="0.03 -0.03 0.791153455017534" quat="-0.5 0.5 0.5 0.5" rgba="0.13 0.2 0.24 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_pivot_bolt" mesh="d455_m5x25_pivot" type="mesh" pos="0.05 0.01 0.804103455017534" quat="-2.16489014058873e-17 -2.16489014058873e-17 0.707106781186547 0.707106781186548" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_pivot_washer" mesh="d455_m5_washer" type="mesh" pos="0.05 -0.01 0.804103455017534" quat="-2.16489014058873e-17 2.16489014058873e-17 -0.707106781186547 0.707106781186548" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_pivot_nut" mesh="d455_m5_hex_nut" type="mesh" pos="0.05 -0.011 0.804103455017534" quat="-2.16489014058873e-17 2.16489014058873e-17 -0.707106781186547 0.707106781186548" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_washer_0" mesh="d455_m5_washer" type="mesh" pos="0.0339 -0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_bolt_0" mesh="d455_m5x12_column_bolt" type="mesh" pos="0.0349 -0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_nut_0" mesh="d455_m5_slot_nut" type="mesh" pos="0.03 -0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_washer_1" mesh="d455_m5_washer" type="mesh" pos="0.0339 0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_bolt_1" mesh="d455_m5x12_column_bolt" type="mesh" pos="0.0349 0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_nut_1" mesh="d455_m5_slot_nut" type="mesh" pos="0.03 0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <body name="central_d455_link" pos="0.0742109417822187 0 0.778140398610053" quat="0.917060074385124 0 0.398749068925246 0">
+                <geom name="central_d455_body_visual" mesh="d455_body" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
+                <geom name="central_d455_window_visual" mesh="d455_window" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" mass="0" />
+                <body name="central_d455_optical_frame" pos="0 0 0" quat="-0.5 0.5 -0.5 0.5">
+                  <camera name="central_d455_preview" pos="-0.0475 0 -0.00465" quat="0 1 0 0" resolution="1280 720" sensorsize=".0048 .0027" focalpixel="674.419280179816 649.457191897713" principalpixel="0 0" />
+                  <geom name="fov_central_d455_depth_surface" type="mesh" mesh="fov_central_d455_depth" pos="-0.0475 0 -0.00465" rgba="1 0.53 0.08 0.045" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_depth_edge0" type="cylinder" fromto="-0.0475 0 -0.00465 -0.806671653371904 -0.443447241162215 0.79535" size="0.0011" rgba="1 0.53 0.08 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_depth_edge1" type="cylinder" fromto="-0.0475 0 -0.00465 0.711671653371904 -0.443447241162215 0.79535" size="0.0011" rgba="1 0.53 0.08 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_depth_edge2" type="cylinder" fromto="-0.0475 0 -0.00465 0.711671653371904 0.443447241162215 0.79535" size="0.0011" rgba="1 0.53 0.08 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_depth_edge3" type="cylinder" fromto="-0.0475 0 -0.00465 -0.806671653371904 0.443447241162215 0.79535" size="0.0011" rgba="1 0.53 0.08 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_depth_edge4" type="cylinder" fromto="-0.806671653371904 -0.443447241162215 0.79535 0.711671653371904 -0.443447241162215 0.79535" size="0.0011" rgba="1 0.53 0.08 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_depth_edge5" type="cylinder" fromto="0.711671653371904 -0.443447241162215 0.79535 0.711671653371904 0.443447241162215 0.79535" size="0.0011" rgba="1 0.53 0.08 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_depth_edge6" type="cylinder" fromto="0.711671653371904 0.443447241162215 0.79535 -0.806671653371904 0.443447241162215 0.79535" size="0.0011" rgba="1 0.53 0.08 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_depth_edge7" type="cylinder" fromto="-0.806671653371904 0.443447241162215 0.79535 -0.806671653371904 -0.443447241162215 0.79535" size="0.0011" rgba="1 0.53 0.08 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <camera name="central_d455_rgb_preview" pos="0.0115 0 -0.00465" quat="0 1 0 0" resolution="1280 800" sensorsize=".0048 .0027" focalpixel="640 627.874230846996" principalpixel="0 0" />
+                  <geom name="fov_central_d455_rgb_surface" type="mesh" mesh="fov_central_d455_rgb" pos="0.0115 0 -0.00465" rgba="1 0.9 0.28 0.045" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_rgb_edge0" type="cylinder" fromto="0.0115 0 -0.00465 -0.7885 -0.509656208645995 0.79535" size="0.0011" rgba="1 0.9 0.28 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_rgb_edge1" type="cylinder" fromto="0.0115 0 -0.00465 0.8115 -0.509656208645995 0.79535" size="0.0011" rgba="1 0.9 0.28 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_rgb_edge2" type="cylinder" fromto="0.0115 0 -0.00465 0.8115 0.509656208645995 0.79535" size="0.0011" rgba="1 0.9 0.28 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_rgb_edge3" type="cylinder" fromto="0.0115 0 -0.00465 -0.7885 0.509656208645995 0.79535" size="0.0011" rgba="1 0.9 0.28 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_rgb_edge4" type="cylinder" fromto="-0.7885 -0.509656208645995 0.79535 0.8115 -0.509656208645995 0.79535" size="0.0011" rgba="1 0.9 0.28 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_rgb_edge5" type="cylinder" fromto="0.8115 -0.509656208645995 0.79535 0.8115 0.509656208645995 0.79535" size="0.0011" rgba="1 0.9 0.28 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_rgb_edge6" type="cylinder" fromto="0.8115 0.509656208645995 0.79535 -0.7885 0.509656208645995 0.79535" size="0.0011" rgba="1 0.9 0.28 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                  <geom name="fov_central_d455_rgb_edge7" type="cylinder" fromto="-0.7885 0.509656208645995 0.79535 -0.7885 -0.509656208645995 0.79535" size="0.0011" rgba="1 0.9 0.28 0.75" group="1" contype="0" conaffinity="0" mass="0" />
+                </body>
+              </body>
+            </body>
+          </body>
+          <geom name="structure_moving_507" pos="7.147060721024445e-16 -0.13399999999999998 1.1151999999999997" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.059000000000000705 0.015000000000000097 0.09599999999999997" />
+          <geom name="structure_moving_520" pos="0.0 -0.11065000000003543 1.0802" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.0668 0.008350000000035523 0.10075000000000012" />
+        </body>
+        <geom name="fixed_000" type="mesh" mesh="fixed_000" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_001" type="mesh" mesh="fixed_001" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_002" type="mesh" mesh="fixed_002" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_003" type="mesh" mesh="fixed_003" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_004" type="mesh" mesh="fixed_004" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_005" type="mesh" mesh="fixed_005" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_006" type="mesh" mesh="fixed_006" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_007" type="mesh" mesh="fixed_007" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_008" type="mesh" mesh="fixed_008" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_009" type="mesh" mesh="fixed_009" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_010" type="mesh" mesh="fixed_010" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_011" type="mesh" mesh="fixed_011" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_012" type="mesh" mesh="fixed_012" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_013" type="mesh" mesh="fixed_013" contype="0" conaffinity="0" group="2" material="equipment_dark_gray" />
+        <geom name="fixed_014" type="mesh" mesh="fixed_014" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_015" type="mesh" mesh="fixed_015" contype="0" conaffinity="0" group="2" material="equipment_dark_gray" />
+        <geom name="fixed_016" type="mesh" mesh="emergency_button_base" contype="0" conaffinity="0" group="2" material="equipment_dark_gray" />
+        <geom name="fixed_017" type="mesh" mesh="fixed_017" contype="0" conaffinity="0" group="2" material="equipment_dark_gray" />
+        <geom name="fixed_018" type="mesh" mesh="fixed_018" contype="0" conaffinity="0" group="2" material="equipment_dark_gray" />
+        <geom name="fixed_019" type="mesh" mesh="fixed_019" contype="0" conaffinity="0" group="2" material="equipment_dark_gray" />
+        <geom name="fixed_020" type="mesh" mesh="fixed_020" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_021" type="mesh" mesh="fixed_021" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_022" type="mesh" mesh="fixed_022" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_023" type="mesh" mesh="fixed_023" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_024" type="mesh" mesh="fixed_024" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_025" type="mesh" mesh="fixed_025" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_026" type="mesh" mesh="fixed_026" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_027" type="mesh" mesh="fixed_027" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_028" type="mesh" mesh="fixed_028" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_029" type="mesh" mesh="fixed_029" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_030" type="mesh" mesh="fixed_030" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_031" type="mesh" mesh="fixed_031" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_032" type="mesh" mesh="fixed_032" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_033" type="mesh" mesh="fixed_033" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_034" type="mesh" mesh="fixed_034" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_035" type="mesh" mesh="fixed_035" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_036" type="mesh" mesh="fixed_036" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_037" type="mesh" mesh="fixed_037" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_038" type="mesh" mesh="fixed_038" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_039" type="mesh" mesh="fixed_039" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_040" type="mesh" mesh="fixed_040" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_041" type="mesh" mesh="fixed_041" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_042" type="mesh" mesh="fixed_042" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_043" type="mesh" mesh="fixed_043" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_044" type="mesh" mesh="fixed_044" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_045" type="mesh" mesh="fixed_045" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_046" type="mesh" mesh="fixed_046" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_047" type="mesh" mesh="fixed_047" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_048" type="mesh" mesh="fixed_048" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_049" type="mesh" mesh="fixed_049" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_050" type="mesh" mesh="fixed_050" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_051" type="mesh" mesh="fixed_051" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_052" type="mesh" mesh="fixed_052" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_053" type="mesh" mesh="fixed_053" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_054" type="mesh" mesh="fixed_054" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_055" type="mesh" mesh="fixed_055" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_056" type="mesh" mesh="fixed_056" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_057" type="mesh" mesh="fixed_057" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_058" type="mesh" mesh="fixed_058" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_059" type="mesh" mesh="fixed_059" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_060" type="mesh" mesh="fixed_060" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_061" type="mesh" mesh="fixed_061" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_062" type="mesh" mesh="fixed_062" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_063" type="mesh" mesh="fixed_063" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_064" type="mesh" mesh="fixed_064" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_065" type="mesh" mesh="fixed_065" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_066" type="mesh" mesh="fixed_066" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_067" type="mesh" mesh="fixed_067" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_068" type="mesh" mesh="fixed_068" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_069" type="mesh" mesh="fixed_069" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_070" type="mesh" mesh="fixed_070" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_071" type="mesh" mesh="fixed_071" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_072" type="mesh" mesh="fixed_072" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_073" type="mesh" mesh="fixed_073" contype="0" conaffinity="0" group="2" rgba=".24 .28 .42 1" />
+        <geom name="fixed_074" type="mesh" mesh="fixed_074" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_075" type="mesh" mesh="fixed_075" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_076" type="mesh" mesh="fixed_076" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_077" type="mesh" mesh="fixed_077" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_078" type="mesh" mesh="fixed_078" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_079" type="mesh" mesh="fixed_079" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_080" type="mesh" mesh="fixed_080" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_081" type="mesh" mesh="fixed_081" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_082" type="mesh" mesh="fixed_082" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_083" type="mesh" mesh="fixed_083" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_084" type="mesh" mesh="fixed_084" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_085" type="mesh" mesh="fixed_085" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_086" type="mesh" mesh="fixed_086" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_087" type="mesh" mesh="fixed_087" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_088" type="mesh" mesh="fixed_088" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_089" type="mesh" mesh="fixed_089" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_090" type="mesh" mesh="fixed_090" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_091" type="mesh" mesh="fixed_091" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_092" type="mesh" mesh="fixed_092" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_093" type="mesh" mesh="fixed_093" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_094" type="mesh" mesh="fixed_094" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_095" type="mesh" mesh="fixed_095" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_096" type="mesh" mesh="fixed_096" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_097" type="mesh" mesh="fixed_097" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_098" type="mesh" mesh="fixed_098" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_099" type="mesh" mesh="fixed_099" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_100" type="mesh" mesh="fixed_100" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_101" type="mesh" mesh="fixed_101" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_102" type="mesh" mesh="fixed_102" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_103" type="mesh" mesh="fixed_103" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_104" type="mesh" mesh="fixed_104" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_105" type="mesh" mesh="fixed_105" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_106" type="mesh" mesh="fixed_106" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_107" type="mesh" mesh="fixed_107" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_108" type="mesh" mesh="fixed_108" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_109" type="mesh" mesh="fixed_109" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_110" type="mesh" mesh="fixed_110" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_111" type="mesh" mesh="fixed_111" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_112" type="mesh" mesh="fixed_112" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_113" type="mesh" mesh="fixed_113" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_114" type="mesh" mesh="fixed_114" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_115" type="mesh" mesh="fixed_115" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_116" type="mesh" mesh="fixed_116" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_117" type="mesh" mesh="fixed_117" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_118" type="mesh" mesh="fixed_118" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_119" type="mesh" mesh="fixed_119" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_120" type="mesh" mesh="fixed_120" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_121" type="mesh" mesh="fixed_121" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_122" type="mesh" mesh="fixed_122" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_123" type="mesh" mesh="fixed_123" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_124" type="mesh" mesh="fixed_124" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_125" type="mesh" mesh="fixed_125" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_126" type="mesh" mesh="fixed_126" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_127" type="mesh" mesh="fixed_127" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_128" type="mesh" mesh="fixed_128" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_129" type="mesh" mesh="fixed_129" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_130" type="mesh" mesh="fixed_130" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_131" type="mesh" mesh="fixed_131" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_132" type="mesh" mesh="fixed_132" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_133" type="mesh" mesh="fixed_133" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_134" type="mesh" mesh="fixed_134" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_135" type="mesh" mesh="fixed_135" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_136" type="mesh" mesh="fixed_136" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_137" type="mesh" mesh="fixed_137" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_138" type="mesh" mesh="fixed_138" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_139" type="mesh" mesh="fixed_139" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_140" type="mesh" mesh="fixed_140" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_141" type="mesh" mesh="fixed_141" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_142" type="mesh" mesh="fixed_142" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_143" type="mesh" mesh="fixed_143" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_144" type="mesh" mesh="fixed_144" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_145" type="mesh" mesh="fixed_145" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_146" type="mesh" mesh="fixed_146" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_147" type="mesh" mesh="fixed_147" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_148" type="mesh" mesh="fixed_148" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_149" type="mesh" mesh="fixed_149" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_150" type="mesh" mesh="fixed_150" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_151" type="mesh" mesh="fixed_151" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_152" type="mesh" mesh="fixed_152" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_153" type="mesh" mesh="fixed_153" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_154" type="mesh" mesh="fixed_154" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_155" type="mesh" mesh="fixed_155" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_156" type="mesh" mesh="fixed_156" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_157" type="mesh" mesh="fixed_157" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_158" type="mesh" mesh="fixed_158" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_159" type="mesh" mesh="fixed_159" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_160" type="mesh" mesh="fixed_160" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_161" type="mesh" mesh="fixed_161" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_162" type="mesh" mesh="fixed_162" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_163" type="mesh" mesh="fixed_163" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_164" type="mesh" mesh="fixed_164" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_165" type="mesh" mesh="fixed_165" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_166" type="mesh" mesh="fixed_166" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_167" type="mesh" mesh="fixed_167" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_168" type="mesh" mesh="fixed_168" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_169" type="mesh" mesh="fixed_169" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_170" type="mesh" mesh="fixed_170" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_171" type="mesh" mesh="fixed_171" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_172" type="mesh" mesh="fixed_172" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_173" type="mesh" mesh="fixed_173" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_174" type="mesh" mesh="fixed_174" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_175" type="mesh" mesh="fixed_175" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_176" type="mesh" mesh="fixed_176" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_177" type="mesh" mesh="fixed_177" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_178" type="mesh" mesh="fixed_178" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_179" type="mesh" mesh="fixed_179" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_180" type="mesh" mesh="fixed_180" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_181" type="mesh" mesh="fixed_181" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_182" type="mesh" mesh="fixed_182" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_183" type="mesh" mesh="fixed_183" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_184" type="mesh" mesh="fixed_184" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_185" type="mesh" mesh="fixed_185" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_186" type="mesh" mesh="fixed_186" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_187" type="mesh" mesh="fixed_187" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_188" type="mesh" mesh="fixed_188" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_189" type="mesh" mesh="fixed_189" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_190" type="mesh" mesh="fixed_190" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_191" type="mesh" mesh="fixed_191" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_192" type="mesh" mesh="fixed_192" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_193" type="mesh" mesh="fixed_193" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_194" type="mesh" mesh="fixed_194" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_195" type="mesh" mesh="fixed_195" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_196" type="mesh" mesh="fixed_196" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_197" type="mesh" mesh="fixed_197" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_198" type="mesh" mesh="fixed_198" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_199" type="mesh" mesh="fixed_199" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_200" type="mesh" mesh="fixed_200" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_201" type="mesh" mesh="fixed_201" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_202" type="mesh" mesh="fixed_202" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_203" type="mesh" mesh="fixed_203" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_204" type="mesh" mesh="fixed_204" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_205" type="mesh" mesh="fixed_205" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_206" type="mesh" mesh="fixed_206" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_207" type="mesh" mesh="fixed_207" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_208" type="mesh" mesh="fixed_208" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_209" type="mesh" mesh="fixed_209" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_210" type="mesh" mesh="fixed_210" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_211" type="mesh" mesh="fixed_211" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_212" type="mesh" mesh="fixed_212" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_213" type="mesh" mesh="fixed_213" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_214" type="mesh" mesh="fixed_214" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_215" type="mesh" mesh="fixed_215" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_216" type="mesh" mesh="fixed_216" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_217" type="mesh" mesh="fixed_217" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_218" type="mesh" mesh="fixed_218" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_219" type="mesh" mesh="fixed_219" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_220" type="mesh" mesh="fixed_220" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_221" type="mesh" mesh="fixed_221" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_222" type="mesh" mesh="fixed_222" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_223" type="mesh" mesh="fixed_223" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_224" type="mesh" mesh="fixed_224" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_225" type="mesh" mesh="fixed_225" contype="0" conaffinity="0" group="2" material="unfinished_metal_gray" />
+        <geom name="fixed_226" type="mesh" mesh="fixed_226" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_227" type="mesh" mesh="fixed_227" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_228" type="mesh" mesh="fixed_228" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_229" type="mesh" mesh="fixed_229" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_230" type="mesh" mesh="fixed_230" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_231" type="mesh" mesh="fixed_231" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_232" type="mesh" mesh="fixed_232" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_233" type="mesh" mesh="fixed_233" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_234" type="mesh" mesh="fixed_234" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_235" type="mesh" mesh="fixed_235" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="fixed_236" type="mesh" mesh="fixed_236" contype="0" conaffinity="0" group="2" rgba=".43 .65 .43 1" />
+        <geom name="structure_fixed_006" pos="0.0 -0.0755 1.2272" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.0305 0.0305 0.02750000000000008" />
+        <geom name="structure_fixed_007" pos="0.0 -0.07335 1.1894499999999466" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.059500000000000004 0.029350000000000008 0.010250000000053494" />
+        <geom name="structure_fixed_008" pos="0.0 -0.07345 0.26820000000000005" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.059500000000000004 0.029450000000000007 0.007500000000000007" />
+        <geom name="structure_fixed_010" pos="0.0 -0.072 0.7312000000000002" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.06 0.02900000000000001 0.4555000000000001" />
+        <geom name="structure_fixed_013" pos="1.3877787807814457e-17 0.0725 0.3812" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.15449999999999997 0.1125 0.12050000000000002" />
+        <geom name="structure_fixed_014" pos="0.0 -0.041 0.6222" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.08 0.0020000000000000018 0.36150000000000004" />
+        <geom name="structure_fixed_015" pos="0.06263490738323016 0.058549999999950725 0.6217500000000006" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.1180349609595081 0.09645000000004855 0.038950000000000595" />
+        <geom name="structure_fixed_216" pos="-2.4619195571062846e-14 0.0 0.25769999375" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="cylinder" size=".244 .003" />
+        <geom name="structure_fixed_224" pos="0.08949999999999939 0.05899999999999861 0.5722" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.08900000000000075 0.09800000000000067 0.01150000000000001" />
+        <geom name="structure_fixed_225" pos="-0.08800000000000054 0.05899999999999279 0.5872" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.08750000000000001 0.098 0.00649999999999995" />
+        <geom name="structure_fixed_226" pos="0.11775000000000001 -0.0645000000000007 0.42069999999999996" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.05775000000000001 0.0015000000000000083 0.16000000000000003" />
+        <geom name="structure_fixed_227" pos="-0.11774999999999998 -0.0645 0.42069999999999996" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.05774999999999998 0.0015000000000000083 0.16000000000000003" />
+        <geom name="structure_fixed_228" pos="-0.11774999999999998 -0.0645 0.6482000000000001" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.05774999999999998 0.0015000000000000083 0.08749999999999997" />
+        <geom name="structure_fixed_229" pos="0.11775000000000001 -0.0645 0.6482000000000001" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.05775000000000001 0.0015000000000000013 0.08749999999999997" />
+        <geom name="structure_fixed_230" pos="-2.498001805406602e-16 0.129 0.7372000000000001" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.060000000000000005 0.047999999999999994 0.0015000000000000013" />
+        <geom name="structure_fixed_231" pos="0.17700000000000007 0.04299999999999999 0.3457" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.0015000000000000568 0.10900000000000001 0.08499999999999999" />
+        <geom name="structure_fixed_232" pos="-0.17699999999999957 0.04300000000000151 0.3457" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.0015000000000004454 0.10900000000000001 0.08499999999999999" />
+        <geom name="structure_fixed_233" pos="-0.17699999999999996 0.04299999999999998 0.49570000000000003" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.0015000000000000013 0.10900000000000001 0.06500000000000003" />
+        <geom name="structure_fixed_234" pos="0.177 0.04299999999999999 0.49570000000000003" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.0014999999999999875 0.10900000000000001 0.06500000000000003" />
+        <geom name="structure_fixed_235" pos="0.11775 0.05549999999999999 0.7372000000000001" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.057750000000000024 0.1215 0.0015000000000000013" />
+        <geom name="structure_fixed_236" pos="-0.11775000000000045 0.05550000000000022 0.7372000000000001" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.05775000000000048 0.12150000000000025 0.0015000000000000013" />
+        <geom name="emergency_button_red_cap" type="mesh" mesh="emergency_button_cap" contype="0" conaffinity="0" group="2" material="button_deep_red" />
+      </body>
+    </body>
+  </worldbody>
+  <tendon>
+    <fixed name="split_right">
+      <joint joint="openarm_right_finger_joint1" coef="0.5" />
+      <joint joint="openarm_right_finger_joint2" coef="0.5" />
+    </fixed>
+    <fixed name="split_left">
+      <joint joint="openarm_left_finger_joint1" coef="0.5" />
+      <joint joint="openarm_left_finger_joint2" coef="0.5" />
+    </fixed>
+  </tendon>
+  <equality>
+    <joint joint1="openarm_right_finger_joint1" joint2="openarm_right_finger_joint2" solimp="0.95 0.99 0.001" solref="0.005 1" />
+    <joint joint1="openarm_left_finger_joint1" joint2="openarm_left_finger_joint2" solimp="0.95 0.99 0.001" solref="0.005 1" />
+  </equality>
+  <actuator>
+    <position name="left_finger1_ctrl" joint="openarm_left_finger_joint1" class="motor_finger" />
+    <position name="right_finger1_ctrl" joint="openarm_right_finger_joint1" class="motor_finger" />
+    <velocity name="temi_left_wheel_drive" joint="temi_left_wheel_joint" kv="8" ctrllimited="true" ctrlrange="-16 16" forcelimited="true" forcerange="-10 10" />
+    <velocity name="temi_right_wheel_drive" joint="temi_right_wheel_joint" kv="8" ctrllimited="true" ctrlrange="-16 16" forcelimited="true" forcerange="-10 10" />
+    <position name="left_joint1_ctrl" joint="openarm_left_joint1" kp="120.0" kv="12.0" forcelimited="true" forcerange="-40 40" />
+    <position name="left_joint2_ctrl" joint="openarm_left_joint2" kp="120.0" kv="12.0" forcelimited="true" forcerange="-40 40" />
+    <position name="left_joint3_ctrl" joint="openarm_left_joint3" kp="90.0" kv="9.0" forcelimited="true" forcerange="-27 27" />
+    <position name="left_joint4_ctrl" joint="openarm_left_joint4" kp="80.0" kv="8.0" forcelimited="true" forcerange="-27 27" />
+    <position name="left_joint5_ctrl" joint="openarm_left_joint5" kp="20.0" kv="2.0" forcelimited="true" forcerange="-7 7" />
+    <position name="left_joint6_ctrl" joint="openarm_left_joint6" kp="20.0" kv="2.0" forcelimited="true" forcerange="-7 7" />
+    <position name="left_joint7_ctrl" joint="openarm_left_joint7" kp="15.0" kv="1.5" forcelimited="true" forcerange="-7 7" />
+    <position name="right_joint1_ctrl" joint="openarm_right_joint1" kp="120.0" kv="12.0" forcelimited="true" forcerange="-40 40" />
+    <position name="right_joint2_ctrl" joint="openarm_right_joint2" kp="120.0" kv="12.0" forcelimited="true" forcerange="-40 40" />
+    <position name="right_joint3_ctrl" joint="openarm_right_joint3" kp="90.0" kv="9.0" forcelimited="true" forcerange="-27 27" />
+    <position name="right_joint4_ctrl" joint="openarm_right_joint4" kp="80.0" kv="8.0" forcelimited="true" forcerange="-27 27" />
+    <position name="right_joint5_ctrl" joint="openarm_right_joint5" kp="20.0" kv="2.0" forcelimited="true" forcerange="-7 7" />
+    <position name="right_joint6_ctrl" joint="openarm_right_joint6" kp="20.0" kv="2.0" forcelimited="true" forcerange="-7 7" />
+    <position name="right_joint7_ctrl" joint="openarm_right_joint7" kp="15.0" kv="1.5" forcelimited="true" forcerange="-7 7" />
+    <position name="lift_position_ctrl" joint="lift_preview_joint" kp="50000" kv="500" ctrllimited="true" ctrlrange="-.17 .008" forcelimited="true" forcerange="-5000 5000" />
+  </actuator>
+  <contact>
+    
+    </contact>
+  <statistic center="-1.25719747112729e-12 -4.33398456012313e-12 0.635103364930545" extent="1.1" />
+  <contact>
+    <exclude body1="temi_base_link" body2="temi_caster_wheel1" />
+    <exclude body1="temi_base_link" body2="temi_caster_wheel2" />
+    <exclude body1="temi_base_link" body2="temi_caster_wheel3" />
+    <exclude body1="temi_base_link" body2="temi_caster_wheel4" />
+  </contact>
+</mujoco>
