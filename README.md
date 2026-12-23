@@ -2,15 +2,7 @@
 
 包含 temi 底盤、升降柱、OpenArm 雙臂、原兩指夾爪，以及中央 D455 與左右手腕 D405。
 
-## 從這裡開始
-
-| 你的需求 | 入口 |
-|---|---|
-| 匯入 Isaac Sim 或其他模擬器 | [下載共用包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_shared.zip)：URDF、網格、ROS 2 介面與共用控制層；依包內 README 對接 |
-| 使用本專案的 MuJoCo 模擬與控制 | [下載測試包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_test.zip)：完整工作區、驗收工具與離線 Python 套件；依 [操作指南](docs/操作指南.md) 安裝 |
-| 直接查看主 URDF | [temi_openarm.urdf](ros2_workspace/src/temi_description/urdf/temi_openarm.urdf)；使用時保留整個 [temi_description 套件](ros2_workspace/src/temi_description) |
-
-兩包使用相同模型。共用包接入目標模擬器後，仍需設定控制接口與狀態回授。各包校驗檔見 [最新 Release](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest)。
+[共用包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_shared.zip) · [測試包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_test.zip) · [主 URDF](ros2_workspace/src/temi_description/urdf/temi_openarm.urdf) · [操作指南](docs/操作指南.md)
 
 ## 預覽模型
 
