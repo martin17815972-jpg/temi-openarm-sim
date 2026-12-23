@@ -21,7 +21,7 @@ for g in range(old.ngeom):
   target=m.geom(old.geom(g).name).id
   for field in ['geom_type','geom_size','geom_pos','geom_quat','geom_contype','geom_conaffinity','geom_friction']:
    assert np.array_equal(getattr(m,field)[target],getattr(old,field)[g]),(field,old.geom(g).name)
-urdf=ET.parse(desc/'urdf/temi.urdf').getroot();assert len(urdf.findall('link'))==50
+urdf=ET.parse(desc/'urdf/temi_openarm.urdf').getroot();assert len(urdf.findall('link'))==50
 frames=json.loads((OUT/'installation.json').read_text())['fixed_camera_frames']
 visuals=[]
 for link in urdf.findall('link'):

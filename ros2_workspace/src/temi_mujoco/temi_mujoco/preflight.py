@@ -7,7 +7,7 @@ def check(headless=False):
  for name in packages:get_package_share_directory(name)
  domain=int(os.environ.get('ROS_DOMAIN_ID','80'))
  if not 0<=domain<=232:raise RuntimeError('Invalid ROS domain')
- for e in E.parse(DESCRIPTION_SHARE/'urdf/temi.urdf').getroot().findall('.//mesh'):
+ for e in E.parse(DESCRIPTION_SHARE/'urdf/temi_openarm.urdf').getroot().findall('.//mesh'):
   assert (DESCRIPTION_SHARE/e.get('filename').split('package://temi_description/')[1]).is_file()
  if not headless and not(os.environ.get('DISPLAY') or os.environ.get('WAYLAND_DISPLAY')):raise RuntimeError('GUI display unavailable')
  print(json.dumps({'ready':True,'domain':domain,'description_independent_of_mujoco':True,'controllers':'ros2_control','backend':'mujoco_ros2_control'},indent=2),flush=True)

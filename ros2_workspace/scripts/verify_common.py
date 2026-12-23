@@ -11,7 +11,7 @@ import temi_control.client,temi_control.coordinator,temi_control.controller_adap
 try:get_package_share_directory('temi_mujoco')
 except PackageNotFoundError:pass
 else:raise AssertionError('This check must source only install_common')
-r=E.parse(DESCRIPTION_SHARE/'urdf/temi.urdf').getroot();assert r.find('ros2_control') is None and r.find('gazebo') is None
+r=E.parse(DESCRIPTION_SHARE/'urdf/temi_openarm.urdf').getroot();assert r.find('ros2_control') is None and r.find('gazebo') is None
 for e in r.findall('.//mesh'):
  uri=e.get('filename');assert uri.startswith('package://temi_description/');assert (DESCRIPTION_SHARE/uri.split('package://temi_description/')[1]).is_file()
 assert len(r.findall('link'))==50

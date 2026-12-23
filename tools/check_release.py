@@ -13,7 +13,7 @@ MODEL = WORK / 'src/temi_mujoco/models/temi.xml'
 
 
 def main():
-    urdf = ET.parse(DESC / 'urdf/temi.urdf').getroot()
+    urdf = ET.parse(DESC / 'urdf/temi_openarm.urdf').getroot()
     meshes = urdf.findall('.//mesh')
     for mesh in meshes:
         uri = mesh.get('filename')

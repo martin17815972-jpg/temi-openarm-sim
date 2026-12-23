@@ -44,5 +44,7 @@
     "System apt installation not executed: existing Ubuntu/ROS system dependencies used.",
     "No target-engine import, hardware interface or physics acceptance is claimed.",
     "Native Ubuntu recipient-machine acceptance remains to be performed."
-  ]
+  ],
+  "main_urdf": "ros2_workspace/src/temi_description/urdf/temi_openarm.urdf",
+  "urdf_renamed_without_model_changes": true
 }

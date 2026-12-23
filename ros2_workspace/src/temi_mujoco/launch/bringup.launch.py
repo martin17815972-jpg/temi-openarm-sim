@@ -14,7 +14,7 @@ def setup(context):
  from temi_mujoco.preflight import check
  value=lambda k:LaunchConfiguration(k).perform(context);headless=value('headless')=='true';keyboard=value('keyboard')=='true';mode=value('mode');ns=value('namespace');check(headless)
  if keyboard and (headless or mode!='manual'):raise RuntimeError('Keyboard requires GUI manual mode')
- desc=Path(get_package_share_directory('temi_description'));backend=Path(get_package_share_directory('temi_mujoco'));control=Path(get_package_share_directory('temi_control'));root=E.parse(desc/'urdf/temi.urdf').getroot()
+ desc=Path(get_package_share_directory('temi_description'));backend=Path(get_package_share_directory('temi_mujoco'));control=Path(get_package_share_directory('temi_control'));root=E.parse(desc/'urdf/temi_openarm.urdf').getroot()
  hardware=E.SubElement(root,'ros2_control',name='TemiMuJoCo',type='system');hw=E.SubElement(hardware,'hardware');E.SubElement(hw,'plugin').text='mujoco_ros2_control/MujocoSystemInterface'
  model=E.parse(backend/'models/temi.xml').getroot();backend_cfg=yaml.safe_load((backend/'config/backend.yaml').read_text())
  model.find('option').set('timestep',str(backend_cfg['timestep_s']))

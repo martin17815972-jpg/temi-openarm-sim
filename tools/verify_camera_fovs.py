@@ -15,7 +15,7 @@ for i in range(a.ngeom):
  name=a.geom(i).name;j=b.geom(name).id
  for attr in ['geom_pos','geom_quat','geom_size','geom_contype','geom_conaffinity','geom_friction','geom_group']:
   assert np.allclose(getattr(a,attr)[i],getattr(b,attr)[j],atol=1e-12),name+' '+attr
-uold=ET.parse(OUT/'before/temi.urdf').getroot();unew=ET.parse(ROOT/'ros2_workspace/src/temi_description/urdf/temi.urdf').getroot()
+uold=ET.parse(OUT/'before/temi.urdf').getroot();unew=ET.parse(ROOT/'ros2_workspace/src/temi_description/urdf/temi_openarm.urdf').getroot()
 for l in unew.findall('link'):
  for v in list(l):
   if v.get('name','').startswith('fov_'):l.remove(v)

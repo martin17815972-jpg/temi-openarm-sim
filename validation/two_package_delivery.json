@@ -71,12 +71,15 @@
       "clock_monotonic_asserted": true,
       "passed": true
     },
-    "keyboard_events_passed": true
+    "keyboard_events_passed": true,
+    "keyboard_focus_retry_required": true
   },
   "shared_package_report": "shared_delivery.json",
   "limits": [
     "Tests ran in WSL Ubuntu 22.04, not a new native Ubuntu installation.",
     "Full tests used previously prepared official ROS dependency overlay for host-missing packages; it is not included in either delivery. Recipients install dependencies with install.sh --system.",
     "Other simulator integration remains the recipient task."
-  ]
+  ],
+  "main_urdf": "ros2_workspace/src/temi_description/urdf/temi_openarm.urdf",
+  "urdf_sha256": "ea33b77051048d18165ec23f19e64d5dba2273061b14510ee7f67b796391005f"
 }

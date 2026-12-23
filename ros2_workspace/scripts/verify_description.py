@@ -1,6 +1,6 @@
 from pathlib import Path
 import xml.etree.ElementTree as E,json,hashlib
-W=Path(__file__).resolve().parents[1];D=W/'src/temi_description';r=E.parse(D/'urdf/temi.urdf').getroot()
+W=Path(__file__).resolve().parents[1];D=W/'src/temi_description';r=E.parse(D/'urdf/temi_openarm.urdf').getroot()
 for e in r.findall('.//mesh'):
  assert (D/e.get('filename').split('package://temi_description/')[1]).is_file()
 profile=__import__('yaml').safe_load((D/'config/robot_profile.yaml').read_text());assert set(profile['joints'])=={e.get('name') for e in r.findall('joint')}

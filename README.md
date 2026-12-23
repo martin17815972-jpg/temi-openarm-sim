@@ -7,29 +7,25 @@
 | 使用我們的環境開模型、控制及測試 | [測試包：temi_openarm_test.zip](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_test.zip) | 完整 MuJoCo＋ROS 2 工作區、測試檔、離線 Python 套件；依本頁操作 |
 | 匯入其他模擬軟體並接上自己的控制後端 | [共用包：temi_openarm_shared.zip](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_shared.zip) | URDF、全部網格、設定、ROS 2 介面與上層控制程式；解壓後看包內 README |
 
-兩包使用相同的相機版 URDF 與原兩指夾爪。共用包不包含 MuJoCo 後端；接手者仍需完成目標模擬器的匯入、控制接口與實際狀態回授，詳見 [跨模擬器對接](docs/跨模擬器對接.md)。下載後先解壓，不需逐一下載資料夾。
+兩包使用相同的相機版模型與原兩指夾爪。共用包需接上目標模擬器的控制接口與狀態回授，詳見 [跨模擬器對接](docs/跨模擬器對接.md)。
 
 [資料夾內容與程式入口](docs/資料夾說明.md)
 
-## 只需要 URDF 的接手者
+## URDF 與模型資源
 
-**主 URDF：[temi.urdf](ros2_workspace/src/temi_description/urdf/temi.urdf)**
+**主 URDF：[temi_openarm.urdf](ros2_workspace/src/temi_description/urdf/temi_openarm.urdf)**
 
 | 需要的內容 | 位置 |
 |---|---|
-| 一次下載 URDF、全部網格及共用控制程式 | [跨模擬器共用包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_shared.zip) |
-| 主 URDF 檔 | [`ros2_workspace/src/temi_description/urdf/temi.urdf`](ros2_workspace/src/temi_description/urdf/temi.urdf) |
 | URDF 引用的 STL／OBJ | [`ros2_workspace/src/temi_description/meshes/`](ros2_workspace/src/temi_description/meshes/) |
 | 完整 ROS 模型套件 | [`temi_description/`](ros2_workspace/src/temi_description/) |
 | 交付內容與載入方式 | [URDF 交付說明](docs/URDF交付說明.md) |
 
-交付模型是 **temi 底盤＋升降柱＋OpenArm 雙臂＋原兩指夾爪＋中央 D455／左右 D405**，尚未包含 OmniHand O10。這份 URDF 是共用機器人描述，不需要先安裝 MuJoCo 才能使用。
+模型包含 **temi 底盤、升降柱、OpenArm 雙臂、原兩指夾爪、中央 D455 與左右手腕 D405**。
 
-URDF 使用 `package://temi_description/meshes/...` 引用外觀與碰撞網格，請連同 `meshes/` 一起取得。若對方只收到單一 `.urdf`，可能看不到完整外觀。匯入其他軟體時需讓它找到 `temi_description` 套件；目標引擎的控制、感測及物理設定仍需另行對接。
+URDF 透過 `package://temi_description/meshes/...` 引用網格，請保留整個 `temi_description/` 套件。
 
-交付日期：2026-12-22。適用於原生 Ubuntu 22.04 桌面版、Intel／AMD x86_64 電腦、Python 3.10。模型包含 temi 底盤、升降柱、雙臂、中央 D455 與左右手腕 D405，控制環境使用 ROS 2 Humble。
-
-以下指令都在 Ubuntu 的 Bash 終端執行。第一次使用請依序完成環境準備、模型預覽、ROS 安裝及控制測試。只想看模型可做到第 3 節；要讓手臂動起來，繼續完成第 4～7 節。本文操作的是模擬器。
+以下為測試包的操作方式，適用於原生 Ubuntu 22.04 桌面版、Intel／AMD x86_64、Python 3.10 與 ROS 2 Humble。指令在 Ubuntu 終端執行；模型預覽見第 3 節，模擬控制見第 4～7 節。
 
 ## 1. 準備電腦
 
@@ -106,7 +102,7 @@ bash preview.sh
 
 ![六個相機預覽位置](results/camera_fov/camera-fovs-previews.png)
 
-相機畫面為模型的合成彩色預覽；本版沒有發布影像、深度、CameraInfo 或點雲。相機外參與視角是名義設計值，接實機時仍需校正。
+相機座標、名義視角與模型設定見 [相機與機構](docs/相機與機構.md)。
 
 ## 4. 安裝 ROS 2 Humble
 
@@ -141,8 +137,6 @@ sudo dpkg -i /tmp/temi-ros2-apt-source.deb
 sudo apt-get update
 ```
 
-每一步都完成後再繼續；若 curl 下載失敗，先確認網路，不要直接往下安裝。
-
 ### 4.3 更新系統並安裝
 
 ```bash
@@ -153,7 +147,7 @@ echo "$ROS_DISTRO"
 ros2 --help
 ```
 
-`ROS_DISTRO` 應顯示 `humble`，`ros2 --help` 應列出可用指令。系統更新後若要求重新開機，完成重開機再繼續。官方文件要求在安裝 ROS 前先更新 Ubuntu，避免舊版 systemd／udev 相依問題。
+`ROS_DISTRO` 應顯示 `humble`，`ros2 --help` 應列出可用指令。系統更新後若要求重新開機，完成重開機再繼續。
 
 ## 5. 安裝並編譯控制程式
 
@@ -278,7 +272,7 @@ cd ~/temi_projects/temi-openarm-sim/ros2_workspace
 bash run.sh client stop
 ```
 
-這會停止目前命令、讓底盤停車並保持手臂與升降位置。任務 client 執行中也可按 Ctrl+C 請求取消。模擬停止服務不取代實機急停。
+這會停止目前命令、讓底盤停車並保持手臂與升降位置。任務 client 執行中也可按 Ctrl+C 請求取消。
 
 若狀態有故障，先排除原因、確認回授恢復且沒有進行中的任務，再執行：
 
@@ -286,7 +280,7 @@ bash run.sh client stop
 bash run.sh client stop --clear-fault
 ```
 
-需要回到乾淨的初始狀態時，在終端 A 按 Ctrl+C，等程式結束後重開 `bash run.sh auto`。不要以重複送出命令處理 BUSY 或回授中斷。
+需要回到初始狀態時，在終端 A 按 Ctrl+C，等程式結束後重開 `bash run.sh auto`。
 
 ## 8. 驗收與第二次開啟
 
@@ -333,6 +327,6 @@ bash verify.sh --gui
 
 根目錄的 `setup_preview.sh`、`preview.sh`、`verify_model.sh` 分別用於安裝預覽環境、開啟模型、檢查模型。控制程式的 `install.sh`、`build.sh`、`run.sh`、`verify.sh` 放在 `ros2_workspace/`。
 
-介面細節見 [程式與 ROS 介面](docs/程式與ROS介面.md)，相機框架與機構見 [相機與機構](docs/相機與機構.md)，錯誤處理見 [安裝與排錯](docs/安裝與排錯.md)，檢查項目見 [驗收方式](docs/驗收方式.md)。GitHub 首次上傳、Releases 和邀請同學見 [GitHub 建置與更新](docs/GitHub建置與更新.md)。Windows／WSL 的補充操作放在安裝與排錯文件末尾。
+介面細節見 [程式與 ROS 介面](docs/程式與ROS介面.md)，相機框架與機構見 [相機與機構](docs/相機與機構.md)，錯誤處理見 [安裝與排錯](docs/安裝與排錯.md)，檢查項目見 [驗收方式](docs/驗收方式.md)。GitHub 更新、Releases 與同學協作見 [GitHub 建置與更新](docs/GitHub建置與更新.md)。Windows／WSL 的補充操作放在安裝與排錯文件末尾。
 
-模型與控制流程已在本機 Ubuntu 22.04／WSL 測試，包含解壓移位、重新編譯及完整任務；尚未在接手者的原生 Ubuntu 電腦完成驗收。相機附件為視覺模型，沒有新增附件質量、慣量、碰撞或感測資料發布器；實機整合另需硬體驅動與校正。
+模型與控制流程已在本機 Ubuntu 22.04／WSL 測試，包含解壓移位、重新編譯及完整任務。
