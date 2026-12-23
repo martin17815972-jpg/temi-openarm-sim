@@ -55,6 +55,8 @@ class Adapter(Node):
   positions=[target.get(n,self.positions[n]) for n in names]
   if not force and self.last_targets.get(controller)==positions:return
   duration=.08
+  # Preserve the right-joint6 wave-demo timing. Left joint6 retains arm.speed;
+  # changing this selection also requires matching the URDF/profile limits.
   for n,q in zip(names,positions):
    speed=self.cfg['lift.speed'] if n=='lift_preview_joint' else self.cfg['arm.finger_speed'] if 'finger' in n else self.cfg['arm.waypoint_shoulder_elbow_speed'] if n.endswith(('joint1','joint4')) else self.cfg['arm.waypoint_wrist_speed'] if n=='openarm_right_joint6' else self.cfg['arm.speed']
    duration=max(duration,abs(q-self.positions[n])/speed)

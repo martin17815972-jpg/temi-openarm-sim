@@ -3,7 +3,14 @@ set -eo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 source /opt/ros/humble/setup.bash
 if [[ -f .deps/env.sh ]]; then source .deps/env.sh; fi
-if [[ ! -f install_common/setup.bash ]]; then echo 'Run bash build.sh --common first'; exit 1; fi
+if [[ ! -f install_common/setup.bash ]]; then
+ if [[ -d src/temi_mujoco ]]; then
+  echo 'Run bash build.sh --common first'
+ else
+  echo 'Run bash build.sh first'
+ fi
+ exit 1
+fi
 source install_common/setup.bash
 export ROS_DOMAIN_ID="${AMR_DOMAIN_ID:-80}" ROS_LOCALHOST_ONLY="${TEMI_LOCALHOST_ONLY:-1}" PYTHONDONTWRITEBYTECODE=1
 PY="${TEMI_PYTHON:-}"
