@@ -16,11 +16,11 @@ import mujoco
 import numpy as np
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WORKSPACE = ROOT / 'ros2_workspace'
 DESCRIPTION = WORKSPACE / 'src/temi_description'
 SCENE = WORKSPACE / 'src/temi_mujoco/models/temi.xml'
-OUT = ROOT / 'results/d405_mount'
+OUT = ROOT / 'development/results/d405_mount'
 SIDES = ('left', 'right')
 
 

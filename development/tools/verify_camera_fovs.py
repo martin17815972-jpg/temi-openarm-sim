@@ -5,7 +5,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 import json,math
 import mujoco,numpy as np,yaml
-ROOT=Path(__file__).resolve().parents[1];SCENE=ROOT/'ros2_workspace/src/temi_mujoco/models/temi.xml';OUT=ROOT/'results/camera_fov'
+ROOT=Path(__file__).resolve().parents[2];SCENE=ROOT/'ros2_workspace/src/temi_mujoco/models/temi.xml';OUT=ROOT/'development/results/camera_fov'
 old=ET.parse(OUT/'before/temi.xml').getroot();old.find('compiler').set('meshdir',str(SCENE.parent))
 a=mujoco.MjModel.from_xml_string(ET.tostring(old,encoding='unicode'));b=mujoco.MjModel.from_xml_path(str(SCENE));d=mujoco.MjData(b)
 assert (a.nbody,a.njnt,a.nu,a.nq,a.nv)==(b.nbody,b.njnt,b.nu,b.nq,b.nv)

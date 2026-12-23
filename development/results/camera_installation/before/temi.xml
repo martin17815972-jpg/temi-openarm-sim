@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="Temi standard ros2_control backend">
-  <compiler angle="radian" meshdir="../../../ros2_workspace/src/temi_mujoco/models" inertiafromgeom="false" fusestatic="false" />
+  <compiler angle="radian" meshdir="../../../../ros2_workspace/src/temi_mujoco/models" inertiafromgeom="false" fusestatic="false" />
   <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast" iterations="100" tolerance="1e-9" />
   <default>
     <joint stiffness="0" ref="0.0" />
@@ -31,6 +31,9 @@
     </default>
   </default>
   <asset>
+    
+    <mesh name="wrist_camera_d405" file="assets/wrist_camera_d405_mm.stl" scale="0.001 0.001 0.001" />
+    <mesh name="d405_wrist_adapter" file="assets/d405_wrist_adapter_mm.stl" scale="0.001 0.001 0.001" />
     <material name="default_material" rgba="0.7 0.7 0.7 1" />
     <material name="collision_material" rgba="1.0 0.28 0.1 0.9" />
     <mesh name="body_collision" file="assets/lift_body_link0.stl" scale="0.001 0.001 0.001" />
@@ -583,21 +586,6 @@
     <material name="button_deep_red" rgba=".38 .018 .025 1" specular=".55" shininess=".6" reflectance=".05" />
     <mesh name="emergency_button_base" file="assets/emergency_button_base.stl" />
     <mesh name="emergency_button_cap" file="assets/emergency_button_cap.stl" />
-    <mesh name="official_d405_wrist_base" file="assets/official_d405_wrist_base.stl" scale=".001 .001 .001" />
-    <mesh name="official_d405_support" file="assets/official_d405_support.stl" scale=".001 .001 .001" />
-    <mesh name="d405_body" file="assets/d405_body.stl" scale=".001 .001 .001" />
-    <mesh name="d405_window" file="assets/d405_window.stl" scale=".001 .001 .001" />
-    <mesh name="d455_body" file="assets/d455_body.stl" scale=".001 .001 .001" />
-    <mesh name="d455_window" file="assets/d455_window.stl" scale=".001 .001 .001" />
-    <mesh name="left_hand_hardware_without_rail" file="assets/left_hand_hardware_without_rail.stl" scale=".001 .001 .001" />
-    <mesh name="right_hand_hardware_without_rail" file="assets/right_hand_hardware_without_rail.stl" scale=".001 .001 .001" />
-    <mesh name="d455_supplied_mount" file="assets/d455_supplied_mount.stl" scale=".001 .001 .001" />
-    <mesh name="d455_companion_base" file="assets/d455_companion_base.stl" scale=".001 .001 .001" />
-    <mesh name="d455_m5x25_pivot" file="assets/d455_m5x25_pivot.stl" scale=".001 .001 .001" />
-    <mesh name="d455_m5_washer" file="assets/d455_m5_washer.stl" scale=".001 .001 .001" />
-    <mesh name="d455_m5_hex_nut" file="assets/d455_m5_hex_nut.stl" scale=".001 .001 .001" />
-    <mesh name="d455_m5x12_column_bolt" file="assets/d455_m5x12_column_bolt.stl" scale=".001 .001 .001" />
-    <mesh name="d455_m5_slot_nut" file="assets/d455_m5_slot_nut.stl" scale=".001 .001 .001" />
   </asset>
   <visual>
     <global offwidth="1200" offheight="900" azimuth="135" elevation="-18" />
@@ -877,6 +865,8 @@
                             <geom name="openarm_left_link6_visual_0" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link6_0_left.obj" class="visual" />
                             <geom name="openarm_left_link6_visual_1" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link6_1_left.obj" class="visual" />
                             <body name="openarm_left_link7" pos="-0.0375 0.0 0.0" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                              <geom name="openarm_left_d405_mount_visual" type="mesh" mesh="wrist_camera_d405" pos="-0.002 0 0.0375005" quat="0.7071067811865476 0 0 0.7071067811865476" class="visual" rgba="0.12 0.52 0.72 1" mass="0" />
+                              <geom name="openarm_left_d405_adapter_visual" type="mesh" mesh="d405_wrist_adapter" class="visual" rgba="0.88 0.43 0.10 1" mass="0" />
                               <joint name="openarm_left_joint7" type="hinge" ref="0.0" class="motor_DM4310" range="-1.570796 1.570796" axis="0 -1 0" armature=".02" />
                               <inertial pos="6.875510271106056e-05 -0.01766175250761268 0.06651945409987448" quat="1.0 0.0 0.0 0.0" mass="0.4659771327380578" diaginertia="0.000639 0.000497 0.000342" />
                               <geom name="openarm_left_link7_collision" pos="0.0 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link7_collision_left" class="collision" />
@@ -887,7 +877,7 @@
                                   <inertial pos="0.0 0.002 0.01" quat="1.0 0.0 0.0 0.0" mass="0.15" diaginertia="0.0001 0.00025 0.00017" />
                                   <geom name="openarm_left_hand_collision" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="hand_collision" class="collision" />
                                   <geom name="openarm_left_hand_visual_0" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="hand_0.obj" class="visual" />
-                                  <geom name="openarm_left_hand_visual_1" pos="0 0 0" quat="1 0 0 0" material="metal_silver" type="mesh" mesh="left_hand_hardware_without_rail" class="visual" />
+                                  <geom name="openarm_left_hand_visual_1" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="hand_1.obj" class="visual" />
                                   <body name="openarm_left_hand_tcp" pos="0 -0.0 0.08" quat="1.0 0.0 0.0 0.0" gravcomp="1" />
                                   <body name="openarm_left_right_finger" pos="0 0.00 0.015" quat="1.0 0.0 0.0 0.0" gravcomp="1">
                                     <joint name="openarm_left_finger_joint1" type="slide" ref="0.0" class="motor_finger" range="0.0 0.044" axis="0 -1 0" />
@@ -932,15 +922,6 @@
                                     <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_13" mesh="openarm_left_left_finger_collision_convex_13" />
                                     <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_14" mesh="openarm_left_left_finger_collision_convex_14" />
                                     <geom type="mesh" class="collision" name="openarm_left_left_finger_collision_convex_15" mesh="openarm_left_left_finger_collision_convex_15" />
-                                  </body>
-                                  <geom name="left_official_d405_base_visual" mesh="official_d405_wrist_base" type="mesh" pos="1.00000000000783e-06 0.005 -0.00549945000000005" quat="0.707106781186548 0 0 0.707106781186547" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
-                                  <geom name="left_official_d405_support_visual" mesh="official_d405_support" type="mesh" pos="1.00000000000783e-06 0.005 -0.00549945000000005" quat="0.707106781186548 0 0 0.707106781186547" rgba="0.12 0.35 0.48 1" contype="0" conaffinity="0" group="2" mass="0" />
-                                  <body name="left_d405_link" pos="0.0685511593227615 0.00504499997965801 0.0110170843268918" quat="-0.448539195394488 -3.9438007792313e-10 0.893763162249858 1.97921474393687e-10">
-                                    <geom name="left_d405_body_visual" mesh="d405_body" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
-                                    <geom name="left_d405_window_visual" mesh="d405_window" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" mass="0" />
-                                    <body name="left_d405_optical_frame" pos="0 0 0" quat="-0.5 0.5 -0.5 0.5">
-                                      <camera name="left_d405_preview" quat="0 1 0 0" fovy="60" />
-                                    </body>
                                   </body>
                                 </body>
                               </body>
@@ -1017,6 +998,8 @@
                             <geom name="openarm_right_link6_visual_0" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="matte_black" type="mesh" mesh="link6_0.obj" class="visual" />
                             <geom name="openarm_right_link6_visual_1" pos="-0.0375 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="link6_1.obj" class="visual" />
                             <body name="openarm_right_link7" pos="-0.0375 0.0 0.0" quat="1.0 0.0 0.0 0.0" gravcomp="1">
+                              <geom name="openarm_right_d405_mount_visual" type="mesh" mesh="wrist_camera_d405" pos="-0.002 0 0.0375005" quat="0.7071067811865476 0 0 0.7071067811865476" class="visual" rgba="0.12 0.52 0.72 1" mass="0" />
+                              <geom name="openarm_right_d405_adapter_visual" type="mesh" mesh="d405_wrist_adapter" class="visual" rgba="0.88 0.43 0.10 1" mass="0" />
                               <joint name="openarm_right_joint7" type="hinge" ref="0.0" class="motor_DM4310" range="-1.570796 1.570796" axis="0 1 0" armature=".02" />
                               <inertial pos="6.875510271106056e-05 -0.01766175250761268 0.06651945409987448" quat="1.0 0.0 0.0 0.0" mass="0.4659771327380578" diaginertia="0.000639 0.000497 0.000342" />
                               <geom name="openarm_right_link7_collision" pos="0.0 -0.0 -0.5585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link7_collision" class="collision" />
@@ -1027,7 +1010,7 @@
                                   <inertial pos="0.0 0.002 0.01" quat="1.0 0.0 0.0 0.0" mass="0.15" diaginertia="0.0001 0.00025 0.00017" />
                                   <geom name="openarm_right_hand_collision" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="hand_collision" class="collision" />
                                   <geom name="openarm_right_hand_visual_0" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="hand_0.obj" class="visual" />
-                                  <geom name="openarm_right_hand_visual_1" pos="0 0 0" quat="1 0 0 0" material="metal_silver" type="mesh" mesh="right_hand_hardware_without_rail" class="visual" />
+                                  <geom name="openarm_right_hand_visual_1" pos="0.0 0.005 -0.6585" quat="1.0 0.0 0.0 0.0" material="metal_silver" type="mesh" mesh="hand_1.obj" class="visual" />
                                   <body name="openarm_right_hand_tcp" pos="0 -0.0 0.08" quat="1.0 0.0 0.0 0.0" gravcomp="1" />
                                   <body name="openarm_right_right_finger" pos="0 0.00 0.015" quat="1.0 0.0 0.0 0.0" gravcomp="1">
                                     <joint name="openarm_right_finger_joint1" type="slide" ref="0.0" class="motor_finger" range="0.0 0.044" axis="0 -1 0" />
@@ -1072,15 +1055,6 @@
                                     <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_13" mesh="openarm_right_left_finger_collision_convex_13" />
                                     <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_14" mesh="openarm_right_left_finger_collision_convex_14" />
                                     <geom type="mesh" class="collision" name="openarm_right_left_finger_collision_convex_15" mesh="openarm_right_left_finger_collision_convex_15" />
-                                  </body>
-                                  <geom name="right_official_d405_base_visual" mesh="official_d405_wrist_base" type="mesh" pos="1.00000000000783e-06 0.00499999999999999 -0.00549944999999998" quat="0.707106781186548 0 0 0.707106781186547" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
-                                  <geom name="right_official_d405_support_visual" mesh="official_d405_support" type="mesh" pos="1.00000000000783e-06 0.00499999999999999 -0.00549944999999998" quat="0.707106781186548 0 0 0.707106781186547" rgba="0.12 0.35 0.48 1" contype="0" conaffinity="0" group="2" mass="0" />
-                                  <body name="right_d405_link" pos="0.0685511593227615 0.005044999979658 0.0110170843268919" quat="-0.448539195394488 -3.9438007792313e-10 0.893763162249858 1.97921474393687e-10">
-                                    <geom name="right_d405_body_visual" mesh="d405_body" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
-                                    <geom name="right_d405_window_visual" mesh="d405_window" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" mass="0" />
-                                    <body name="right_d405_optical_frame" pos="0 0 0" quat="-0.5 0.5 -0.5 0.5">
-                                      <camera name="right_d405_preview" quat="0 1 0 0" fovy="60" />
-                                    </body>
                                   </body>
                                 </body>
                               </body>
@@ -1133,24 +1107,6 @@
               <geom name="cad_reference_02" type="mesh" mesh="cad_reference_02" rgba="1 .2 .1 .3" contype="0" conaffinity="0" group="4" />
               <geom name="cad_reference_03" type="mesh" mesh="cad_reference_03" rgba="1 .2 .1 .3" contype="0" conaffinity="0" group="4" />
               <geom name="central_column_collision" type="box" pos="-1.25719747112729e-12 -4.33398456012313e-12 0.885103364930545" size="0.0300000000000008 0.0300000000000002 0.0609999999999993" rgba=".8 .25 .1 .25" group="3" contype="1" conaffinity="1" friction="1 .01 .01" solref=".005 1" />
-              <geom name="d455_supplied_mount_visual" mesh="d455_supplied_mount" type="mesh" pos="0.0487681029383123 0.0584678 0.789965081542505" quat="0.657904571655185 0.259155502729939 -0.259155502729939 -0.657904571655185" rgba="0.13 0.16 0.18 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_companion_base" mesh="d455_companion_base" type="mesh" pos="0.03 -0.03 0.791153455017534" quat="-0.5 0.5 0.5 0.5" rgba="0.13 0.2 0.24 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_pivot_bolt" mesh="d455_m5x25_pivot" type="mesh" pos="0.05 0.01 0.804103455017534" quat="-2.16489014058873e-17 -2.16489014058873e-17 0.707106781186547 0.707106781186548" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_pivot_washer" mesh="d455_m5_washer" type="mesh" pos="0.05 -0.01 0.804103455017534" quat="-2.16489014058873e-17 2.16489014058873e-17 -0.707106781186547 0.707106781186548" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_pivot_nut" mesh="d455_m5_hex_nut" type="mesh" pos="0.05 -0.011 0.804103455017534" quat="-2.16489014058873e-17 2.16489014058873e-17 -0.707106781186547 0.707106781186548" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_slot_washer_0" mesh="d455_m5_washer" type="mesh" pos="0.0339 -0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_slot_bolt_0" mesh="d455_m5x12_column_bolt" type="mesh" pos="0.0349 -0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_slot_nut_0" mesh="d455_m5_slot_nut" type="mesh" pos="0.03 -0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_slot_washer_1" mesh="d455_m5_washer" type="mesh" pos="0.0339 0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_slot_bolt_1" mesh="d455_m5x12_column_bolt" type="mesh" pos="0.0349 0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <geom name="d455_slot_nut_1" mesh="d455_m5_slot_nut" type="mesh" pos="0.03 0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
-              <body name="central_d455_link" pos="0.0742109417822187 0 0.778140398610053" quat="0.917060074385124 0 0.398749068925246 0">
-                <geom name="central_d455_body_visual" mesh="d455_body" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
-                <geom name="central_d455_window_visual" mesh="d455_window" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" mass="0" />
-                <body name="central_d455_optical_frame" pos="0 0 0" quat="-0.5 0.5 -0.5 0.5">
-                  <camera name="central_d455_preview" quat="0 1 0 0" fovy="60" />
-                </body>
-              </body>
             </body>
           </body>
           <geom name="structure_moving_507" pos="7.147060721024445e-16 -0.13399999999999998 1.1151999999999997" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.059000000000000705 0.015000000000000097 0.09599999999999997" />

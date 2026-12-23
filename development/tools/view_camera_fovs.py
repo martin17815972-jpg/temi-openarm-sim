@@ -4,7 +4,7 @@ os.environ['MUJOCO_GL']='glfw'
 from pathlib import Path
 import time,queue
 import mujoco,mujoco.viewer
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 def main():
  m=mujoco.MjModel.from_xml_path(str(ROOT/'ros2_workspace/src/temi_mujoco/models/temi.xml'));d=mujoco.MjData(m)
  for side,sign in [('left',-1),('right',1)]:
