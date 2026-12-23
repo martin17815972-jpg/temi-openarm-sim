@@ -20,7 +20,7 @@ URDF 有 50 links、29 個活動關節，透過 `package://temi_description/mesh
 
 ## 安裝與共用層檢查
 
-以下以 Ubuntu 22.04 x86_64、ROS 2 Humble 為操作環境。先依 [完整專案的 ROS 安裝步驟](https://github.com/martin17815972-jpg/temi-openarm-sim#4-安裝-ros-2-humble) 安裝 ROS，再把 `temi_openarm_shared.zip` 放到家目錄：
+以下以 Ubuntu 22.04 x86_64、ROS 2 Humble 為操作環境。先依 [完整專案的 ROS 安裝步驟](https://github.com/martin17815972-jpg/temi-openarm-sim/blob/main/docs/操作指南.md#4-安裝-ros-2-humble) 安裝 ROS，再把 `temi_openarm_shared.zip` 放到家目錄：
 
 ```bash
 sudo apt-get install -y unzip

@@ -20,7 +20,7 @@
 
 完整清單以 `src/temi_control/config/interface_contract.yaml` 與 `src/temi_interfaces/` 為準。
 
-測試包的實際操作見根目錄 README 第 7 節；共用包先依根目錄 README 完成後端對接。方向鍵面板只控制底盤；自訂手臂軌跡透過公開的 `arms/follow_joint_trajectory` 送出。
+測試包的實際操作見 [操作指南第 7 節](https://github.com/martin17815972-jpg/temi-openarm-sim/blob/main/docs/操作指南.md#7-控制手臂升降與完整任務)；共用包先依根目錄 README 完成後端對接。方向鍵面板只控制底盤；自訂手臂軌跡透過公開的 `arms/follow_joint_trajectory` 送出。
 
 | 介面 | 型別／用途 |
 |---|---|
