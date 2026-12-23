@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -eo pipefail
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 if [[ "$(uname -s)" != Linux ]]; then
   echo '請在 Ubuntu 22.04 或 WSL2 Ubuntu-22.04 執行。'; exit 1
 fi
@@ -9,8 +9,8 @@ if [[ "$(uname -m)" != x86_64 ]] || ! python3 -c 'import sys; sys.exit(sys.versi
 fi
 python3 -m venv .preview_venv
 if compgen -G 'vendor/wheels/*.whl' > /dev/null; then
-  .preview_venv/bin/python -m pip install --no-index --find-links vendor/wheels -r requirements-preview.txt
+  .preview_venv/bin/python -m pip install --no-index --find-links vendor/wheels -r tools/preview/requirements.txt
 else
-  .preview_venv/bin/python -m pip install -r requirements-preview.txt
+  .preview_venv/bin/python -m pip install -r tools/preview/requirements.txt
 fi
-echo '安裝完成。執行 bash preview.sh --check，再執行 bash preview.sh。'
+echo '安裝完成。執行 bash scripts/preview.sh --check，再執行 bash scripts/preview.sh。'

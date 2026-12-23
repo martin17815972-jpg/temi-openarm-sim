@@ -49,7 +49,7 @@ python3 tools/package_deliveries.py --output ~/temi_deliveries --wheels-from ~/t
 
 ## 更新 Releases
 
-開啟既有 Release，確認標籤對應本次提交，替換兩個 ZIP 及各自的校驗檔，並同步更新說明中的模型路徑與下載用途。上傳後檢查下載連結及 SHA256。
+為已合併且驗證通過的提交建立新版本標籤與 Release，附上兩個 ZIP 及各自的校驗檔，並設定為 Latest。保留舊版供追溯；上傳後檢查預設下載連結及 SHA256。
 
 GitHub 自動提供的 Source code 壓縮檔只有儲存庫內容；離線 Python 套件在另附的測試包中。
 
