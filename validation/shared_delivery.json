@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "environment": {
+    "os": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "ros": "Humble",
+    "python": "3.10",
+    "execution": "WSL Ubuntu-22.04 as ty"
+  },
+  "delivery": "temi_openarm_shared.zip",
+  "model": "camera-equipped temi, lift, dual OpenArm, original two-finger grippers; no OmniHand O10",
+  "urdf_sha256": "ea33b77051048d18165ec23f19e64d5dba2273061b14510ee7f67b796391005f",
+  "fresh_extraction": true,
+  "fresh_common_python_environment": true,
+  "installer_without_system_flag_passed": true,
+  "compiled_packages": [
+    "temi_description",
+    "temi_interfaces",
+    "temi_control"
+  ],
+  "description": {
+    "passed": true,
+    "links": 50,
+    "active_joints": 29,
+    "mesh_references": 573,
+    "joint_metadata_matches": true
+  },
+  "independence": {
+    "passed": true,
+    "common_only_install": true,
+    "engine_imports_blocked": true,
+    "links": 50,
+    "active_joints": 29,
+    "mesh_paths_resolve": true,
+    "engine_tags_in_shared_urdf": false
+  },
+  "runtime": {
+    "passed": true,
+    "robot_description_received": true,
+    "published_joint_positions": 29,
+    "tf_children_received": 49,
+    "simulator_started": false
+  },
+  "limits": [
+    "System apt installation not executed: existing Ubuntu/ROS system dependencies used.",
+    "No target-engine import, hardware interface or physics acceptance is claimed.",
+    "Native Ubuntu recipient-machine acceptance remains to be performed."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "deliveries": [
+    "temi_openarm_test.zip",
+    "temi_openarm_shared.zip"
+  ],
+  "test_package": {
+    "fresh_extraction": true,
+    "offline_wheels": 12,
+    "fresh_preview_and_control_venvs": true,
+    "compiled_ros_packages": 5,
+    "preview_check_passed": true,
+    "camera_geometry_and_fov_checks_passed": true,
+    "ready": true,
+    "actions": {
+      "bringup_29_joints_50_tf": true,
+      "actual_standard_controllers": [
+        {
+          "name": "joint_state_broadcaster",
+          "type": "joint_state_broadcaster/JointStateBroadcaster",
+          "state": "active"
+        },
+        {
+          "name": "arms_controller",
+          "type": "joint_trajectory_controller/JointTrajectoryController",
+          "state": "active"
+        },
+        {
+          "name": "left_gripper_controller",
+          "type": "joint_trajectory_controller/JointTrajectoryController",
+          "state": "active"
+        },
+        {
+          "name": "right_gripper_controller",
+          "type": "joint_trajectory_controller/JointTrajectoryController",
+          "state": "active"
+        },
+        {
+          "name": "lift_controller",
+          "type": "joint_trajectory_controller/JointTrajectoryController",
+          "state": "active"
+        },
+        {
+          "name": "base_controller",
+          "type": "diff_drive_controller/DiffDriveController",
+          "state": "active"
+        }
+      ],
+      "actual_hardware_components": [
+        {
+          "name": "TemiMuJoCo",
+          "state": "active"
+        }
+      ],
+      "rejection_reason_correlated": true,
+      "lift_feedback_cancel_hold_busy_and_manual_exclusion": true,
+      "manual_drive_and_watchdog": true,
+      "follow_joint_trajectory": true,
+      "complete_navigation_lift_arm_home_mission": [
+        "ARM_ACTION",
+        "ARM_HOME",
+        "LIFT_HOME",
+        "LIFT_POSITION",
+        "LIFT_REFERENCE",
+        "NAVIGATE",
+        "PREPARE_HOME"
+      ],
+      "mission_cancel": true,
+      "action_timeout_holds": true,
+      "feedback_loss_abort_and_recovery": true,
+      "clock_monotonic_asserted": true,
+      "passed": true
+    },
+    "keyboard_events_passed": true
+  },
+  "shared_package_report": "shared_delivery.json",
+  "limits": [
+    "Tests ran in WSL Ubuntu 22.04, not a new native Ubuntu installation.",
+    "Full tests used previously prepared official ROS dependency overlay for host-missing packages; it is not included in either delivery. Recipients install dependencies with install.sh --system.",
+    "Other simulator integration remains the recipient task."
+  ]
+}

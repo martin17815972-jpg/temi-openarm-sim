@@ -72,17 +72,25 @@ git push -u origin main
 
 ## 5. 放上可直接下載的交付版
 
-原本已驗收的附件位於這台電腦桌面「組裝」：
+兩份交付包位於這台電腦桌面「組裝」：
 
-- `temi_openarm_camera_ubuntu22.zip`
-- `temi_openarm_camera_ubuntu22.zip.sha256`
+- `temi_openarm_test.zip` 與 `.zip.sha256`：完整測試環境與離線 Python 套件。
+- `temi_openarm_shared.zip` 與 `.zip.sha256`：URDF、網格、共用介面與上層控制程式，不含 MuJoCo 後端。
+
+重新打包時，先將交付修改加入 Git，再執行下面指令。`--wheels-from` 指向一份已驗收、含 `vendor/wheels` 的測試包；輸出請放在儲存庫外。
+
+```bash
+python3 tools/package_deliveries.py --output ~/temi_deliveries --wheels-from ~/temi_openarm_test.zip
+```
+
+每包內有 `SHA256SUMS`，旁邊有 ZIP 校驗檔。對外發布前要從輸出包重新解壓、編譯並驗證，而非直接帶入本機的安裝結果。
 
 到儲存庫的 Releases → Draft a new release：
 
 1. 建立 tag：`camera-ubuntu22`，Target 選 main。
 2. 標題填 `Ubuntu 22.04 相機模型與控制程式`。
 3. 說明寫清楚含 D455／雙 D405、Ubuntu 22.04／ROS 2 Humble、離線 Python 套件與驗收紀錄。
-4. 附上上述 ZIP 與 `.sha256` 兩個檔案。
+4. 附上兩個 ZIP 及各自 `.sha256`，共四個檔案；說明區列出兩包用途與直接下載連結。
 5. 確認附件上傳完成，再按 Publish release。
 
 GitHub 自動提供的 Source code ZIP 只有儲存庫內容，不含 vendor/wheels。要離線 Python 安裝套件的同學，應下載你另外附上的完整交付 ZIP。發布方式見 [GitHub Releases 官方說明](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)。

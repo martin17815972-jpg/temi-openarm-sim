@@ -22,9 +22,9 @@ ros2_workspace/src/temi_description/
 └── README.md           此模型套件的使用說明
 ```
 
-**主檔是 [temi.urdf](../ros2_workspace/src/temi_description/urdf/temi.urdf)。** 外觀引用 `package://temi_description/meshes/...`，所以只傳一個 `.urdf` 不足以保證對方看到完整模型。請提供整個 `temi_description/` 套件或 [URDF 專用壓縮包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_urdf.zip)。
+**主檔是 [temi.urdf](../ros2_workspace/src/temi_description/urdf/temi.urdf)。** 外觀引用 `package://temi_description/meshes/...`，所以只傳一個 `.urdf` 不足以保證對方看到完整模型。請提供整個 `temi_description/` 套件或 [跨模擬器共用包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_shared.zip)。
 
-URDF 專用包解壓後就是 `temi_description/`；它不含 MuJoCo 後端、控制任務程式或離線 Python 安裝套件。
+共用包解壓後為 `temi-openarm-shared/`；模型在 `ros2_workspace/src/temi_description/`，另有 `temi_interfaces` 與 `temi_control` 供對接共用控制程式。它不含 MuJoCo 後端或離線 Python 套件。只需要模型時，取出整個 `temi_description/` 即可。
 
 ## 與 MuJoCo 檔案的差別
 
@@ -42,7 +42,9 @@ URDF 專用包解壓後就是 `temi_description/`；它不含 MuJoCo 後端、�
 ```bash
 sudo apt-get install -y unzip python3-colcon-common-extensions ros-humble-ament-cmake ros-humble-robot-state-publisher ros-humble-launch-ros
 mkdir -p ~/temi_urdf_ws/src
-unzip ~/temi_openarm_urdf.zip -d ~/temi_urdf_ws/src
+mkdir -p ~/temi_projects
+unzip ~/temi_openarm_shared.zip -d ~/temi_projects
+cp -a ~/temi_projects/temi-openarm-shared/ros2_workspace/src/temi_description ~/temi_urdf_ws/src/
 cd ~/temi_urdf_ws
 source /opt/ros/humble/setup.bash
 colcon build --packages-select temi_description

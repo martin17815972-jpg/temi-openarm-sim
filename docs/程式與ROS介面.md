@@ -10,6 +10,8 @@
 | temi_mujoco | MuJoCo MJCF、原生致動器設定、後端啟動 |
 | temi_mujoco_plugins | 實際底盤、被動關節與接觸回授，不自行執行控制迴路 |
 
+測試包有上述五個套件；共用包只有前三個套件。以下 MuJoCo 路徑與後端說明只適用測試包，目標引擎的工作見 [跨模擬器對接](跨模擬器對接.md)。
+
 控制路徑：任務／手動命令 → coordinator → controller_adapter → controller_manager → 標準控制器 → mujoco_ros2_control → MuJoCo。
 
 19 組命令介面涵蓋 14 個手臂關節、2 個主夾爪指、升降與2個驅動輪。公開 joint_states 包含 29 個量測關節；URDF 有 50 links，包含新增的六個相機固定框架。MuJoCo 的 30 個 joint 額外包含自由底盤 joint，不等同 ROS 的標量關節數。
@@ -18,7 +20,7 @@
 
 完整清單以 `src/temi_control/config/interface_contract.yaml` 與 `src/temi_interfaces/` 為準。
 
-第一次實際操作請依 [README 第 7 節](../README.md) 的單軸往返、升降與任務範例執行。方向鍵面板只控制底盤；自訂手臂軌跡透過公開的 `arms/follow_joint_trajectory` 送出。
+測試包的實際操作見根目錄 README 第 7 節；共用包先依根目錄 README 完成後端對接。方向鍵面板只控制底盤；自訂手臂軌跡透過公開的 `arms/follow_joint_trajectory` 送出。
 
 | 介面 | 型別／用途 |
 |---|---|
@@ -51,6 +53,8 @@ ros2 topic echo /robot/status --once
 ros2 control list_controllers
 ros2 interface show temi_interfaces/action/RunMission
 ```
+
+上面 `install/setup.bash` 用於測試包；共用包改成 `source install_common/setup.bash`。查控制器或執行動作前，必須先啟動已對接的後端與共用控制層。
 
 預設 domain 為 80。可在每個使用 `run.sh` 的終端設定相同的 `AMR_DOMAIN_ID`；原生 ROS CLI 則設定相同的 `ROS_DOMAIN_ID`。預設只允許本機通訊。同一台電腦的不同終端可直接連線；跨電腦通訊需另設 `TEMI_LOCALHOST_ONLY=0` 並處理 DDS 網路設定。
 

@@ -1,6 +1,13 @@
 # temi + OpenArm 相機版：Ubuntu 22.04 操作說明
 
-[下載完整交付版（含離線 Python 套件）](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest)
+## 先選擇下載包
+
+| 使用目的 | 一次下載 | 內容與入口 |
+|---|---|---|
+| 使用我們的環境開模型、控制及測試 | [測試包：temi_openarm_test.zip](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_test.zip) | 完整 MuJoCo＋ROS 2 工作區、測試檔、離線 Python 套件；依本頁操作 |
+| 匯入其他模擬軟體並接上自己的控制後端 | [共用包：temi_openarm_shared.zip](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_shared.zip) | URDF、全部網格、設定、ROS 2 介面與上層控制程式；解壓後看包內 README |
+
+兩包使用相同的相機版 URDF 與原兩指夾爪。共用包不包含 MuJoCo 後端；接手者仍需完成目標模擬器的匯入、控制接口與實際狀態回授，詳見 [跨模擬器對接](docs/跨模擬器對接.md)。下載後先解壓，不需逐一下載資料夾。
 
 [資料夾內容與程式入口](docs/資料夾說明.md)
 
@@ -10,7 +17,7 @@
 
 | 需要的內容 | 位置 |
 |---|---|
-| 一次下載 URDF 與全部網格 | [URDF 專用壓縮包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_urdf.zip) |
+| 一次下載 URDF、全部網格及共用控制程式 | [跨模擬器共用包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_shared.zip) |
 | 主 URDF 檔 | [`ros2_workspace/src/temi_description/urdf/temi.urdf`](ros2_workspace/src/temi_description/urdf/temi.urdf) |
 | URDF 引用的 STL／OBJ | [`ros2_workspace/src/temi_description/meshes/`](ros2_workspace/src/temi_description/meshes/) |
 | 完整 ROS 模型套件 | [`temi_description/`](ros2_workspace/src/temi_description/) |
@@ -58,7 +65,18 @@ cd ~/temi_projects/temi-openarm-sim
 
 ### 使用已交付的完整版本
 
-到 [Releases](https://github.com/martin17815972-jpg/temi-openarm-sim/releases) 下載維護者附上的 `temi_openarm_camera_ubuntu22.zip` 與 `.zip.sha256`，依 ZIP 裡的 README 操作。完整 ZIP 附有離線 Python 安裝套件與 SHA256SUMS；GitHub 自動產生的 Source code ZIP 不包含這些安裝套件。首次安裝 Ubuntu／ROS 的系統套件仍需連網。
+到 [Releases](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest) 下載 `temi_openarm_test.zip` 與 `temi_openarm_test.zip.sha256`，把兩檔放到家目錄，執行：
+
+```bash
+cd ~
+sha256sum -c temi_openarm_test.zip.sha256
+mkdir -p ~/temi_projects
+unzip temi_openarm_test.zip -d ~/temi_projects
+cd ~/temi_projects/temi-openarm-sim
+sha256sum -c SHA256SUMS
+```
+
+檢查通過後繼續第 3 節。測試包附離線 Python 套件；GitHub 自動產生的 Source code ZIP 不含這些套件。首次安裝 Ubuntu／ROS 的系統套件仍需連網。要放進其他模擬軟體，改下載共用包並依包內 README 操作。
 
 ## 3. 先開模型與相機預覽
 
@@ -308,6 +326,7 @@ bash verify.sh --gui
 | `mechanical/` | D455 基座與 D405 安裝件的 STEP／STL，供機構檢視與製作參考 |
 | `model_sources/` | 驗證組裝位置時使用的相機原始幾何參考檔 |
 | `tools/` | 不依賴 ROS 的模型預覽、相機幾何、投影與模型引用檢查工具 |
+| `packaging/shared/` | 共用包的 README 與安裝、編譯、啟動、檢查腳本範本 |
 | `results/` | 相機組裝與視角預覽圖、檢查結果，以及驗證需要的基準模型 |
 | `validation/` | 交付時的測試結果、環境紀錄與操作指令驗收紀錄 |
 | `vendor/` | 離線套件使用說明；完整下載包另附 `wheels/` 與套件版本清單 |
