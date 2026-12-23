@@ -46,5 +46,53 @@
     "Native Ubuntu recipient-machine acceptance remains to be performed."
   ],
   "main_urdf": "ros2_workspace/src/temi_description/urdf/temi_openarm.urdf",
-  "urdf_renamed_without_model_changes": true
+  "urdf_renamed_without_model_changes": true,
+  "review_fixes_validation": {
+    "base_commit": "f208537732d37903c68169c79c311e15787bf391",
+    "scope": "Local working tree on fix/isaac-handoff-review; WSL Ubuntu-22.04, existing project Python and ROS dependencies",
+    "all_five_package_manifests_pass_official_xsd": true,
+    "full_and_shared_build_hints_verified": true,
+    "common_build_passed": true,
+    "full_build_passed": true,
+    "fresh_isolated_shared_source_build_and_verify_passed": true,
+    "fresh_python_environment_created": false,
+    "old_0_08_stopping_tolerance_rejected": true,
+    "runtime_lift_stopped_velocity_tolerance_m_s": 0.002,
+    "runtime_standard_controllers": [
+      {
+        "name": "joint_state_broadcaster",
+        "type": "joint_state_broadcaster/JointStateBroadcaster",
+        "state": "active"
+      },
+      {
+        "name": "arms_controller",
+        "type": "joint_trajectory_controller/JointTrajectoryController",
+        "state": "active"
+      },
+      {
+        "name": "left_gripper_controller",
+        "type": "joint_trajectory_controller/JointTrajectoryController",
+        "state": "active"
+      },
+      {
+        "name": "right_gripper_controller",
+        "type": "joint_trajectory_controller/JointTrajectoryController",
+        "state": "active"
+      },
+      {
+        "name": "lift_controller",
+        "type": "joint_trajectory_controller/JointTrajectoryController",
+        "state": "active"
+      },
+      {
+        "name": "base_controller",
+        "type": "diff_drive_controller/DiffDriveController",
+        "state": "active"
+      }
+    ],
+    "complete_mission_cancel_timeout_feedback_loss_passed": true,
+    "original_urdf_unchanged": true,
+    "isaac_sim_execution_tested": false,
+    "native_ubuntu_system_installation_tested": false
+  }
 }

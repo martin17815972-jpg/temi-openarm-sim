@@ -122,7 +122,8 @@ lift_controller:
     open_loop_control: false
     constraints:
       goal_time: 3.0
-      stopped_velocity_tolerance: 0.08
+      # m/s; match settings.yaml lift.velocity_tolerance (lift speed is 0.008).
+      stopped_velocity_tolerance: 0.002
       lift_preview_joint:
         goal: 0.0003
 base_controller:

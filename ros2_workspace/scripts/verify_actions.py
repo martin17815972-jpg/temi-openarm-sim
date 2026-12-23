@@ -17,6 +17,8 @@ from temi_interfaces.action import MoveLift,RunMission
 from temi_interfaces.srv import SetMode,Stop,CheckLift
 from temi_interfaces.msg import RobotStatus,CommandEvent
 from controller_manager_msgs.srv import ListControllers,ListHardwareComponents
+from rcl_interfaces.srv import GetParameters
+from temi_control.config import defaults
 W=Path(__file__).resolve().parents[1];out=W/'results';out.mkdir(exist_ok=True);log=(out/'action_launch.log').open('w');namespace=os.environ.get('TEMI_TEST_NAMESPACE','');process=subprocess.Popen(['bash',str(W/'run.sh'),'headless',*(['namespace:='+namespace] if namespace else [])],stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
 rclpy.init();n=Node('temi_acceptance',namespace=namespace);status=[];states={};odom=[];events=[];clock=[];frames=set();report={};paused=None
 n.create_subscription(RobotStatus,'robot/status',status.append,QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL));n.create_subscription(JointState,'joint_states',lambda m:states.update(zip(m.name,m.position)),1);n.create_subscription(Odometry,'temi/odom',odom.append,1);n.create_subscription(CommandEvent,'control/events',events.append,100);n.create_subscription(Clock,'clock',lambda m:clock.append(m.clock.sec+m.clock.nanosec*1e-9),1)
@@ -52,6 +54,10 @@ try:
  assert any(c.name=='TemiMuJoCo' and c.state.label=='active' for c in hardware)
  report['actual_standard_controllers']=[{'name':c.name,'type':c.type,'state':c.state} for c in controllers]
  report['actual_hardware_components']=[{'name':c.name,'state':c.state.label} for c in hardware]
+ parameters=n.create_client(GetParameters,'lift_controller/get_parameters')
+ lift_stop=service(parameters,GetParameters.Request(names=['constraints.stopped_velocity_tolerance'])).values[0].double_value
+ assert 0<lift_stop<=defaults()['lift.velocity_tolerance']<defaults()['lift.speed'],lift_stop
+ report['lift_stopped_velocity_tolerance_m_s']=lift_stop
  assert service(check,CheckLift.Request(position=.009)).code=='LIMIT'
  bad=lift_goal(.009);assert not goal(lift,bad).accepted;until(lambda:any(e.request_id==bad.request_id and e.code=='LIMIT' for e in events));report['rejection_reason_correlated']=True
  fb=[];h=goal(lift,lift_goal(-.06),lambda m:fb.append(m.feedback));assert h.accepted

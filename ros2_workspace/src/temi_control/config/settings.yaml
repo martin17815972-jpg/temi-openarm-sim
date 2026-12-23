@@ -18,6 +18,8 @@
     arm.position_tolerance: 0.035
     arm.velocity_tolerance: 0.08
     arm.waypoint_shoulder_elbow_speed: 1.0
+    # Existing right-joint6 wave-demo setting; left joint6 keeps arm.speed.
+    # These simulation limits are not measured hardware ratings.
     arm.waypoint_wrist_speed: 1.2
     lift.lower: -0.17
     lift.upper: 0.008

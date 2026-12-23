@@ -64,3 +64,17 @@ ros2 launch temi_description description.launch.py use_sim_time:=false
 - 相機與支架包含外觀與名義座標；沒有新增附件動態／碰撞或相機影像發布器。
 
 匯入器需支援 `package://` 資源、關節與 mimic 設定；若要求其他資源路徑或碰撞格式，依目標軟體調整。
+
+## 目前保留的模擬設定
+
+- `meshes/` 保留本版完整資產目錄，含 28 個主 URDF 未引用的舊版／留存網格；這不代表漏掛零件。精簡交付包前須另核對其他設定與驗證場景，不能直接從完整專案刪除。
+- `openarm_left_joint6` 速度上限為 0.35 rad/s，`openarm_right_joint6` 為 1.2 rad/s。右腕用於既有 `wave_goal()` 揮手示範，轉接程式也只對右 `joint6` 使用 `arm.waypoint_wrist_speed`；本版保留此行為。這是模擬示範設定，不是左右硬體額定速度的量測結論。若接手者需要對稱規劃，先確定共同速度，再同步調整 URDF、`robot_profile.yaml`、控制速度與軌跡計時，不能只改成 `endswith('joint6')`。
+- 29 個活動關節中，19 個直接受控，另外 8 個為被動腳輪關節、2 個為夾爪 mimic 關節。不要對全部活動關節套用獨立位置驅動。
+- 4 個 `fov_*.obj` 是名義視角輔助幾何，僅有 visual、沒有 collision。匯入 Isaac Sim 後應在感測器渲染中隱藏或排除這些 mesh，保留原 optical frame 及其變換。
+- 本版 573 次 mesh 引用中，23 次 scale 為 `.001 .001 .001`，其餘為 `1 1 1`。保留每次引用的 scale，不能再對全機做一次毫米轉公尺。
+
+## Isaac Sim 交付邊界
+
+目前驗收包含 WSL Ubuntu-22.04 的模型資源、共用套件編譯與 ROS 描述載入；未完成目標 Isaac Sim 的匯入、物理、相機影像與動作控制驗收，也未完成全新原生 Ubuntu 22.04 的系統安裝驗收。
+
+接手者應記錄 Isaac Sim、URDF Importer、物理引擎、ROS 2 Bridge 與 ROS 2 版本，再依 [跨模擬器對接](跨模擬器對接.md#isaac-sim-匯入與驗收) 驗證。URDF 能載入不代表 Drive 已設定，ROS 2 Bridge 也不會自動提供本專案的 `ros2_control` 硬體接口與控制器。
