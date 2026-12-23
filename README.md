@@ -4,6 +4,22 @@
 
 [資料夾內容與程式入口](docs/資料夾說明.md)
 
+## 只需要 URDF 的接手者
+
+**主 URDF：[temi.urdf](ros2_workspace/src/temi_description/urdf/temi.urdf)**
+
+| 需要的內容 | 位置 |
+|---|---|
+| 一次下載 URDF 與全部網格 | [URDF 專用壓縮包](https://github.com/martin17815972-jpg/temi-openarm-sim/releases/latest/download/temi_openarm_urdf.zip) |
+| 主 URDF 檔 | [`ros2_workspace/src/temi_description/urdf/temi.urdf`](ros2_workspace/src/temi_description/urdf/temi.urdf) |
+| URDF 引用的 STL／OBJ | [`ros2_workspace/src/temi_description/meshes/`](ros2_workspace/src/temi_description/meshes/) |
+| 完整 ROS 模型套件 | [`temi_description/`](ros2_workspace/src/temi_description/) |
+| 交付內容與載入方式 | [URDF 交付說明](docs/URDF交付說明.md) |
+
+交付模型是 **temi 底盤＋升降柱＋OpenArm 雙臂＋原兩指夾爪＋中央 D455／左右 D405**，尚未包含 OmniHand O10。這份 URDF 是共用機器人描述，不需要先安裝 MuJoCo 才能使用。
+
+URDF 使用 `package://temi_description/meshes/...` 引用外觀與碰撞網格，請連同 `meshes/` 一起取得。若對方只收到單一 `.urdf`，可能看不到完整外觀。匯入其他軟體時需讓它找到 `temi_description` 套件；目標引擎的控制、感測及物理設定仍需另行對接。
+
 交付日期：2026-12-22。適用於原生 Ubuntu 22.04 桌面版、Intel／AMD x86_64 電腦、Python 3.10。模型包含 temi 底盤、升降柱、雙臂、中央 D455 與左右手腕 D405，控制環境使用 ROS 2 Humble。
 
 以下指令都在 Ubuntu 的 Bash 終端執行。第一次使用請依序完成環境準備、模型預覽、ROS 安裝及控制測試。只想看模型可做到第 3 節；要讓手臂動起來，繼續完成第 4～7 節。本文操作的是模擬器。

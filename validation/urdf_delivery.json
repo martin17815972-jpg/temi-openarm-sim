@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "description_published": true,
+  "tf_child_frames": 49,
+  "model_links": 50,
+  "standalone_model_package": true,
+  "mujoco_process_started": false,
+  "all_installed_meshes_resolve": true,
+  "root": "base_footprint",
+  "links": 50,
+  "joints": 49,
+  "active_joints": 29,
+  "unique_meshes": 541,
+  "all_meshes_present": true,
+  "urdf_unchanged": true,
+  "omnihand_included": false
+}
