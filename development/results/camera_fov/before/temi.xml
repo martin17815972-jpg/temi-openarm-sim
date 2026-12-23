@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="Temi standard ros2_control backend">
-  <compiler angle="radian" meshdir="../../ros2_workspace/src/temi_mujoco/models" inertiafromgeom="false" fusestatic="false" />
+  <compiler angle="radian" meshdir="../../../../ros2_workspace/src/temi_mujoco/models" inertiafromgeom="false" fusestatic="false" />
   <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast" iterations="100" tolerance="1e-9" />
   <default>
     <joint stiffness="0" ref="0.0" />
@@ -593,14 +593,11 @@
     <mesh name="right_hand_hardware_without_rail" file="assets/right_hand_hardware_without_rail.stl" scale=".001 .001 .001" />
     <mesh name="d455_supplied_mount" file="assets/d455_supplied_mount.stl" scale=".001 .001 .001" />
     <mesh name="d455_companion_base" file="assets/d455_companion_base.stl" scale=".001 .001 .001" />
-    <mesh name="d455_m4_spacer" file="assets/d455_m4_spacer.stl" scale=".001 .001 .001" />
-    <mesh name="d455_m4_washer" file="assets/d455_m4_washer.stl" scale=".001 .001 .001" />
-    <mesh name="d455_m4x20_slot_bolt" file="assets/d455_m4x20_slot_bolt.stl" scale=".001 .001 .001" />
-    <mesh name="d455_m4_slot_nut" file="assets/d455_m4_slot_nut.stl" scale=".001 .001 .001" />
     <mesh name="d455_m5x25_pivot" file="assets/d455_m5x25_pivot.stl" scale=".001 .001 .001" />
     <mesh name="d455_m5_washer" file="assets/d455_m5_washer.stl" scale=".001 .001 .001" />
     <mesh name="d455_m5_hex_nut" file="assets/d455_m5_hex_nut.stl" scale=".001 .001 .001" />
-    <mesh name="d455_new_user_base" file="../../../../model_sources/camera_installation/user_d455_base_mm.stl" scale=".001 .001 .001" />
+    <mesh name="d455_m5x12_column_bolt" file="assets/d455_m5x12_column_bolt.stl" scale=".001 .001 .001" />
+    <mesh name="d455_m5_slot_nut" file="assets/d455_m5_slot_nut.stl" scale=".001 .001 .001" />
   </asset>
   <visual>
     <global offwidth="1200" offheight="900" azimuth="135" elevation="-18" />
@@ -1137,9 +1134,16 @@
               <geom name="cad_reference_03" type="mesh" mesh="cad_reference_03" rgba="1 .2 .1 .3" contype="0" conaffinity="0" group="4" />
               <geom name="central_column_collision" type="box" pos="-1.25719747112729e-12 -4.33398456012313e-12 0.885103364930545" size="0.0300000000000008 0.0300000000000002 0.0609999999999993" rgba=".8 .25 .1 .25" group="3" contype="1" conaffinity="1" friction="1 .01 .01" solref=".005 1" />
               <geom name="d455_supplied_mount_visual" mesh="d455_supplied_mount" type="mesh" pos="0.0487681029383123 0.0584678 0.789965081542505" quat="0.657904571655185 0.259155502729939 -0.259155502729939 -0.657904571655185" rgba="0.13 0.16 0.18 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_companion_base" mesh="d455_companion_base" type="mesh" pos="0.03 -0.03 0.791153455017534" quat="-0.5 0.5 0.5 0.5" rgba="0.13 0.2 0.24 1" contype="0" conaffinity="0" group="2" mass="0" />
               <geom name="d455_pivot_bolt" mesh="d455_m5x25_pivot" type="mesh" pos="0.05 0.01 0.804103455017534" quat="-2.16489014058873e-17 -2.16489014058873e-17 0.707106781186547 0.707106781186548" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
               <geom name="d455_pivot_washer" mesh="d455_m5_washer" type="mesh" pos="0.05 -0.01 0.804103455017534" quat="-2.16489014058873e-17 2.16489014058873e-17 -0.707106781186547 0.707106781186548" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
               <geom name="d455_pivot_nut" mesh="d455_m5_hex_nut" type="mesh" pos="0.05 -0.011 0.804103455017534" quat="-2.16489014058873e-17 2.16489014058873e-17 -0.707106781186547 0.707106781186548" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_washer_0" mesh="d455_m5_washer" type="mesh" pos="0.0339 -0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_bolt_0" mesh="d455_m5x12_column_bolt" type="mesh" pos="0.0349 -0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_nut_0" mesh="d455_m5_slot_nut" type="mesh" pos="0.03 -0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_washer_1" mesh="d455_m5_washer" type="mesh" pos="0.0339 0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_bolt_1" mesh="d455_m5x12_column_bolt" type="mesh" pos="0.0349 0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
+              <geom name="d455_slot_nut_1" mesh="d455_m5_slot_nut" type="mesh" pos="0.03 0.015 0.844103455017534" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.66 0.7 1" contype="0" conaffinity="0" group="2" mass="0" />
               <body name="central_d455_link" pos="0.0742109417822187 0 0.778140398610053" quat="0.917060074385124 0 0.398749068925246 0">
                 <geom name="central_d455_body_visual" mesh="d455_body" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.65 0.65 0.68 1" contype="0" conaffinity="0" group="2" mass="0" />
                 <geom name="central_d455_window_visual" mesh="d455_window" type="mesh" pos="0 0 0" quat="0.5 0.5 0.5 0.5" rgba="0.035 0.04 0.05 1" contype="0" conaffinity="0" group="2" mass="0" />
@@ -1147,7 +1151,6 @@
                   <camera name="central_d455_preview" quat="0 1 0 0" fovy="60" />
                 </body>
               </body>
-              <geom name="d455_new_user_base_visual" type="mesh" mesh="d455_new_user_base" pos="0.03 -0.03 0.791153455017534" quat="-0.5 0.5 0.5 0.5" rgba=".16 .45 .55 1" mass="0" contype="0" conaffinity="0" group="2" />
             </body>
           </body>
           <geom name="structure_moving_507" pos="7.147060721024445e-16 -0.13399999999999998 1.1151999999999997" group="3" rgba="1 .4 .1 .25" density="0" contype="2" conaffinity="1" friction=".8 .01 .001" type="box" size="0.059000000000000705 0.015000000000000097 0.09599999999999997" />

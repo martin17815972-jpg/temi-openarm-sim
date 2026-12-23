@@ -29,8 +29,8 @@ if [[ -z "${TEMI_PYTHON:-}" ]]; then
   export TEMI_PYTHON="$PWD/.venv/bin/python"
 fi
 pip_source=()
-if compgen -G '../vendor/wheels/*.whl' > /dev/null; then
-  pip_source=(--no-index --find-links ../vendor/wheels)
+if compgen -G '../development/vendor/wheels/*.whl' > /dev/null; then
+  pip_source=(--no-index --find-links ../development/vendor/wheels)
 fi
 "$TEMI_PYTHON" -m pip install "${pip_source[@]}" -r requirements-common.txt
 if $common; then

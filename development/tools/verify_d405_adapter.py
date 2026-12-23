@@ -8,10 +8,10 @@ import mujoco
 import xml.etree.ElementTree as ET
 from verify_d405_mounts import mesh_world, mesh_edges, urdf_frames, transform
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT/'ros2_workspace'
-OUT = ROOT/'results/d405_mount'
-CAD = ROOT/'model_sources/d405_wrist_adapter'
+OUT = ROOT/'development/results/d405_mount'
+CAD = ROOT/'development/model_sources/d405_wrist_adapter'
 
 
 def read_stl(path):

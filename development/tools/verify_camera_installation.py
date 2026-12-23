@@ -6,7 +6,7 @@ import mujoco
 from camera_geometry import read_stl
 from verify_d405_mounts import mesh_world,mesh_edges,urdf_frames,transform
 from verify_d405_adapter import surface_crossings
-ROOT=Path(__file__).resolve().parents[1];W=ROOT/'ros2_workspace';OUT=ROOT/'results/camera_installation'
+ROOT=Path(__file__).resolve().parents[2];W=ROOT/'ros2_workspace';OUT=ROOT/'development/results/camera_installation'
 scene=W/'src/temi_mujoco/models/temi.xml';desc=W/'src/temi_description'
 m=mujoco.MjModel.from_xml_path(str(scene));d=mujoco.MjData(m)
 before=ET.parse(OUT/'before/temi.xml').getroot();before.find('compiler').set('meshdir',str(scene.parent))

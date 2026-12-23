@@ -17,7 +17,7 @@ log_common/
 *.log
 
 # Offline dependencies and release archives
-/vendor/wheels/
+/development/vendor/wheels/
 /dist/
 *.zip
 *.zip.sha256

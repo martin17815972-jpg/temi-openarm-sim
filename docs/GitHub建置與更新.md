@@ -40,10 +40,10 @@ git push
 先將新增檔案加入 Git，再執行：
 
 ```bash
-python3 tools/package_deliveries.py --output ~/temi_deliveries --wheels-from ~/temi_openarm_test.zip
+python3 development/tools/package_deliveries.py --output ~/temi_deliveries --wheels-from ~/temi_openarm_test.zip
 ```
 
-`--wheels-from` 指向已驗收、含 `vendor/wheels` 的測試包。輸出目錄會有兩份 ZIP、各自的 `.zip.sha256` 與打包報告；每個 ZIP 內另有 `SHA256SUMS`。
+`--wheels-from` 指向已驗收、含 `development/vendor/wheels` 的測試包。輸出目錄會有兩份 ZIP、各自的 `.zip.sha256` 與打包報告；每個 ZIP 內另有 `SHA256SUMS`。
 
 發布前從新 ZIP 解壓，依各包 README 重新編譯與驗證，並確認主檔為 `ros2_workspace/src/temi_description/urdf/temi_openarm.urdf`。
 
@@ -53,4 +53,4 @@ python3 tools/package_deliveries.py --output ~/temi_deliveries --wheels-from ~/t
 
 GitHub 自動提供的 Source code 壓縮檔只有儲存庫內容；離線 Python 套件在另附的測試包中。
 
-共同開發與 Pull Request 流程見 [CONTRIBUTING](../CONTRIBUTING.md)。
+共同開發與 Pull Request 流程見 [CONTRIBUTING](CONTRIBUTING.md)。

@@ -9,7 +9,7 @@ import subprocess
 import zipfile
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PACKAGES = {"temi_description", "temi_interfaces", "temi_control"}
 SHARED_DOCS = {"跨模擬器對接.md", "URDF交付說明.md", "程式與ROS介面.md"}
 SHARED_FILES = {
@@ -30,7 +30,7 @@ def shared_path(path: str) -> bool:
     return (
         path in SHARED_FILES
         or (len(parts) > 3 and parts[:2] == ("ros2_workspace", "src") and parts[2] in PACKAGES)
-        or parts[0] == "mechanical"
+        or parts[:2] == ("docs", "mechanical")
         or (len(parts) == 2 and parts[0] == "docs" and parts[1] in SHARED_DOCS)
     )
 
@@ -62,23 +62,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--wheels-from", required=True, type=Path,
-                        help="Previously verified full delivery ZIP containing vendor/wheels")
+                        help="Previously verified full delivery ZIP containing offline vendor/wheels")
     args = parser.parse_args()
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
     files = {path: (ROOT / path).read_bytes() for path in paths if path}
-    assert "packaging/shared/README.md" in files, "Stage newly added packaging files before building"
+    assert "development/packaging/shared/README.md" in files, "Stage newly added packaging files before building"
     shared = {name: data for name, data in files.items() if shared_path(name)}
-    shared["README.md"] = files["packaging/shared/README.md"].replace(b"../../docs/", b"docs/")
+    shared["README.md"] = files["development/packaging/shared/README.md"].replace(b"../../../docs/", b"docs/")
     for script in ("install.sh", "build.sh", "run.sh", "verify.sh"):
-        shared[f"ros2_workspace/{script}"] = files[f"packaging/shared/{script}"]
+        shared[f"ros2_workspace/{script}"] = files[f"development/packaging/shared/{script}"]
     # Track the last isolated-package checks when available, and preserve results/ for new runs.
     for name in ("shared_delivery.json",):
-        path = f"validation/{name}"
+        path = f"development/validation/{name}"
         if path in files:
-            shared[path] = files[path]
+            shared[f"docs/validation/{name}"] = files[path]
     shared["ros2_workspace/results/.gitkeep"] = b""
     assert not any("temi_mujoco" in PurePosixPath(name).parts for name in shared)
-    assert not any(name.startswith("vendor/") for name in shared)
+    assert not any(name.startswith("development/vendor/") for name in shared)
 
     wheel_count = 0
     with zipfile.ZipFile(args.wheels_from) as source:
@@ -87,7 +87,9 @@ def main() -> None:
             if len(parts) < 3:
                 continue
             relative = "/".join(parts[1:])
-            if (relative.startswith("vendor/wheels/") and name.endswith(".whl")) or relative == "vendor/requirements-resolved.txt":
+            if relative.startswith("vendor/"):
+                relative = "development/" + relative
+            if (relative.startswith("development/vendor/wheels/") and name.endswith(".whl")) or relative == "development/vendor/requirements-resolved.txt":
                 files[relative] = source.read(name)
                 wheel_count += relative.endswith(".whl")
     assert wheel_count > 0, "Offline wheels missing"

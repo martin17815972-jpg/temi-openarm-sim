@@ -12,9 +12,9 @@
 | `ros2_workspace/src/temi_interfaces/` | 任務與升降 Action、服務和狀態訊息 |
 | `ros2_workspace/src/temi_control/` | 上層協調、任務、client、標準控制器轉接與設定 |
 | `ros2_workspace/scripts/` | 共用層與模型引用驗證 |
-| `mechanical/` | 相機支架 CAD 參考 |
+| `docs/mechanical/` | 相機支架 CAD 參考 |
 | `docs/` | ROS 接口、URDF 交付及跨模擬器對接說明 |
-| `validation/` | 此共用包的隔離驗證結果 |
+| `docs/validation/` | 此共用包的隔離驗證結果 |
 
 URDF 有 50 links、29 個活動關節，透過 `package://temi_description/meshes/...` 引用網格。只需模型時，可取用整個 `temi_description/`。
 
@@ -45,7 +45,7 @@ bash run.sh description use_sim_time:=false
 
 ## 接到自己的模擬軟體
 
-先閱讀 [跨模擬器對接](../../docs/跨模擬器對接.md)。目標引擎需要提供控制接口、六組控制器、實際關節與底盤回授、時鐘及相應監控資料。這些就緒後，在共用包的 `ros2_workspace/` 執行：
+先閱讀 [跨模擬器對接](../../../docs/跨模擬器對接.md)。目標引擎需要提供控制接口、六組控制器、實際關節與底盤回授、時鐘及相應監控資料。這些就緒後，在共用包的 `ros2_workspace/` 執行：
 
 ```bash
 bash run.sh control mode:=auto
@@ -58,4 +58,4 @@ bash run.sh client mission 0.60 0.00 --lift -0.02 --arm right
 bash run.sh client stop
 ```
 
-模型載入細節見 [URDF 交付說明](../../docs/URDF交付說明.md)，訊息與單位見 [程式與 ROS 介面](../../docs/程式與ROS介面.md)。要使用我們已完成的模擬測試流程，請下載另一份 `temi_openarm_test.zip`。
+模型載入細節見 [URDF 交付說明](../../../docs/URDF交付說明.md)，訊息與單位見 [程式與 ROS 介面](../../../docs/程式與ROS介面.md)。要使用我們已完成的模擬測試流程，請下載另一份 `temi_openarm_test.zip`。
